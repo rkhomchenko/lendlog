@@ -9,3 +9,24 @@
 #
 # Re-evaluate quarterly via `bun run update` to drop entries that newer
 # transitive versions have patched.
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = "2027-01-15T00:00:00Z"
+reason = """
+css-what 7 is held by css-select 6 and svgo; build-time only, static output ships no copy.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = "2027-01-15T00:00:00Z"
+reason = """
+css-what 7 is held by css-select 6 and svgo; build-time only, static output ships no copy.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = "2027-01-15T00:00:00Z"
+reason = """
+css-what 7 is held by css-select 6 and svgo; build-time only, static output ships no copy.
+"""
