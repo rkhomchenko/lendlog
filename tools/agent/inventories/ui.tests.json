@@ -452,6 +452,7 @@
     "[\"src/features/notifications/components/NotificationBell/NotificationBell.hooks.test.tsx\",\"useNotificationBell &gt; renders zero unread when the count endpoint has not resolved yet\"]",
     "[\"src/features/notifications/components/NotificationBell/NotificationBell.hooks.test.tsx\",\"useNotificationBell &gt; uses the unread-zero aria label key when count is 0\"]",
     "[\"src/features/notifications/components/NotificationBell/NotificationBell.test.tsx\",\"NotificationBell &gt; caps the badge at 99+\"]",
+    "[\"src/features/notifications/components/NotificationBell/NotificationBell.test.tsx\",\"NotificationBell &gt; opens the notification center once it has loaded\"]",
     "[\"src/features/notifications/components/NotificationBell/NotificationBell.test.tsx\",\"NotificationBell &gt; renders the unread count badge\"]",
     "[\"src/features/notifications/components/NotificationBell/NotificationBell.test.tsx\",\"NotificationBell &gt; renders without a badge when there are no unread notifications\"]",
     "[\"src/features/notifications/components/NotificationBell/NotificationBell.utils.test.ts\",\"formatBadgeCount &gt; formats counts at or below the cap as a literal number\"]",
