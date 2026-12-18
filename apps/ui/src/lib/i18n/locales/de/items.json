@@ -1,0 +1,43 @@
+{
+  "features": {
+    "items": {
+      "title": "Gegenstände",
+      "subtitle": "Was dir gehört und wer es hat.",
+      "empty": "Noch keine Gegenstände.",
+      "addTitle": "Gegenstand hinzufügen",
+      "editTitle": "Gegenstand bearbeiten",
+      "name": "Name",
+      "category": "Kategorie",
+      "note": "Notiz (optional)",
+      "add": "Hinzufügen",
+      "save": "Änderungen speichern",
+      "cancel": "Abbrechen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "deleteQuestion": "{{name}} löschen?",
+      "confirmDelete": "Ja, löschen",
+      "checkOut": "Verleihen",
+      "confirmCheckOut": "Jetzt verleihen",
+      "checkIn": "Zurücknehmen",
+      "borrower": "Ausgeliehen an",
+      "dueDate": "Fällig am",
+      "available": "Verfügbar",
+      "lent": "Verliehen an {{borrower}}, fällig am {{date}}",
+      "retry": "Erneut versuchen",
+      "pages": "Seiten",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "pageOf": "Seite {{page}} von {{total}}",
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "tooLong": "Zu lang.",
+        "date": "Wähle ein Datum.",
+        "save": "Das hat nicht geklappt. Prüfe die Liste und versuche es erneut.",
+        "load": "Gegenstände konnten nicht geladen werden."
+      }
+    }
+  },
+  "common": {
+    "loading": "Wird geladen…"
+  }
+}

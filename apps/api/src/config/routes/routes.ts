@@ -1,3 +1,4 @@
+import itemsRoutes from "../../api/items/items.routes";
 import {
   accountSessionRoutes,
   accountsRoutes,
@@ -18,6 +19,7 @@ import usersRoutes from "../../api/users/users.routes";
 import webhookRoutes from "../../api/webhooks/webhooks.routes";
 
 export const routes = {
+  items: itemsRoutes,
   auth: authRoutes,
   users: usersRoutes,
   billing: billingRoutes,

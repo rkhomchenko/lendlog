@@ -61,6 +61,7 @@ export const ROBOT_COVERAGE: Readonly<Record<string, IRobotCoverage>> = {
     ]
   },
   "/invitations/accept": { journeys: [MEMBERS_ONLY] },
+  "/items": { journeys: ["lends an item and takes it back"] },
   "/login": {
     journeys: [
       "log in refuses an unknown account with a message",

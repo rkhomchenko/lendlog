@@ -39,7 +39,7 @@ describe("AppSidebar", () => {
     renderSidebar();
 
     expect(screen.getByText("app.name")).toBeInTheDocument();
-    expect(screen.getAllByRole("link")).toHaveLength(6);
+    expect(screen.getAllByRole("link")).toHaveLength(7);
     expect(
       screen.getByRole("link", { name: /nav\.dashboard/i })
     ).toHaveAttribute("href", "/dashboard");

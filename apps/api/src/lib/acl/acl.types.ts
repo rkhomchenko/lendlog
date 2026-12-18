@@ -45,8 +45,12 @@ export interface IAccountSubject extends ForcedSubject<"Account"> {
   readonly id: string;
 }
 
+export interface IItemSubject extends ForcedSubject<"Item"> {
+  readonly accountId: string;
+}
+
 export type SubjectInstance =
-  ITeamMemberSubject | ISiteSubject | IAccountSubject;
+  IItemSubject | ITeamMemberSubject | ISiteSubject | IAccountSubject;
 
 /*
  * CASL's `subject(name, obj)` helper returns `obj & ForcedSubject<name>`

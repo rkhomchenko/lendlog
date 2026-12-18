@@ -97,4 +97,9 @@ export const AUDIT_ACTIONS = {
   ADMIN_CAMPAIGN_EMAIL_SENT: "admin.campaign_email_sent",
   ADMIN_FEED_ITEM_RESOLVED: "admin.feed_item_resolved",
   ADMIN_FEED_ITEM_SNOOZED: "admin.feed_item_snoozed",
+  ITEM_CREATED: "item.created",
+  ITEM_UPDATED: "item.updated",
+  ITEM_DELETED: "item.deleted",
+  ITEM_CHECKED_OUT: "item.checked_out",
+  ITEM_CHECKED_IN: "item.checked_in",
 } as const;

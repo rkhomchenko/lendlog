@@ -1,0 +1,4 @@
+export const ITEM_NAME_MAX_LENGTH = 100;
+export const ITEM_CATEGORY_MAX_LENGTH = 50;
+export const ITEM_NOTE_MAX_LENGTH = 500;
+export const ITEM_BORROWER_MAX_LENGTH = 100;

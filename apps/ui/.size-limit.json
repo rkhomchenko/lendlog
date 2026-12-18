@@ -161,5 +161,12 @@
     "limit": "2 KB",
     "gzip": true,
     "running": false
+  },
+  {
+    "name": "Items translations (all locales)",
+    "path": "dist/assets/items-*.js",
+    "limit": "10 KB",
+    "gzip": true,
+    "running": false
   }
 ]

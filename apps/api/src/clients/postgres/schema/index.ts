@@ -9,3 +9,5 @@ export * from "./product-events.schema";
 export * from "./notifications.schema";
 export * from "./pg-schemas";
 export * from "./relations";
+
+export * from "./items.schema";

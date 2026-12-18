@@ -21,6 +21,7 @@ const PROFILE = "renames itself on the profile page and the name sticks";
 const RENAME = "renames the workspace in settings";
 const EXPIRED = "stays signed in when its short-lived sign-in runs out";
 const NOTIFICATIONS = "opens notifications and their preferences";
+const ITEMS = "lends an item and takes it back";
 const OWNER_PAGES = "opens the audit log and the join requests as the owner";
 const BILLING = "opens billing on the free plan";
 const CHECKOUT = "is offered checkout on billing, and Stripe opens";
@@ -62,6 +63,13 @@ export const ROBOT_API_COVERAGE: Readonly<Record<string, IRobotCoverage>> = {
   "GET /health": { notChecked: PROBE },
   "GET /ready": { notChecked: PROBE },
   "GET /metrics": { notChecked: PROBE },
+  "GET /api/v1/items/": { journeys: [ITEMS] },
+  "POST /api/v1/items/": { journeys: [ITEMS] },
+  "GET /api/v1/items/{id}": { journeys: [ITEMS] },
+  "PATCH /api/v1/items/{id}": { journeys: [ITEMS] },
+  "DELETE /api/v1/items/{id}": { journeys: [ITEMS] },
+  "POST /api/v1/items/{id}/check-out": { journeys: [ITEMS] },
+  "POST /api/v1/items/{id}/check-in": { journeys: [ITEMS] },
   "GET /api/v1/capabilities/": { journeys: [UNVERIFIED, FIRST_LOGIN] },
   "POST /api/v1/auth/register": { journeys: [SIGN_UP] },
   "POST /api/v1/auth/login": { journeys: [UNVERIFIED, FIRST_LOGIN, UNKNOWN] },

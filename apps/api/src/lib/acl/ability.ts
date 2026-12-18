@@ -16,6 +16,12 @@ export function buildAbility(
   );
   const { accountId } = membership;
 
+  can("read", "Item", { accountId });
+
+  if (membership.role === ROLE.owner || membership.role === ROLE.admin) {
+    can("manage", "Item", { accountId });
+  }
+
   switch (membership.role) {
     case ROLE.owner:
       can("manage", "TeamMember", { accountId });

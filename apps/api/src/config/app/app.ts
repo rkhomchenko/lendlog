@@ -56,6 +56,7 @@ export const createApp = () => {
        * prefix) so orchestrators and the scrape pipeline hit the
        * conventional URLs.
        */
+      .group("/api/v1/items", (group) => group.use(routes.items))
       .use(routes.health)
       .use(routes.metrics)
       .group("/api/v1/capabilities", (group) => group.use(routes.capabilities))
