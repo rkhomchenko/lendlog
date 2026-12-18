@@ -161,7 +161,7 @@ describe("business metrics: queries against the template schema", () => {
   test("queries are primary-only and target the application database", () => {
     for (const [name, query] of Object.entries(queries)) {
       expect({ name, primary: query.primary }).toEqual({ name, primary: true });
-      expect(query.target_databases).toEqual(["boringstack"]);
+      expect(query.target_databases).toEqual(["lendlog"]);
     }
   });
 
@@ -233,23 +233,23 @@ describe("business metrics: rendered production overlay", () => {
   };
 
   test("the CNPG cluster loads the default and business query sets", () => {
-    const names = resource("Cluster", "boringstack-db").spec.monitoring
+    const names = resource("Cluster", "lendlog-db").spec.monitoring
       .customQueriesConfigMap.map((ref: { name: string }) => ref.name);
     expect(names).toEqual([
       "cnpg-default-monitoring",
-      "boringstack-db-business-metrics",
+      "lendlog-db-business-metrics",
     ]);
     expect(
-      resource("ConfigMap", "boringstack-db-business-metrics").metadata.labels[
+      resource("ConfigMap", "lendlog-db-business-metrics").metadata.labels[
         "cnpg.io/reload"
       ],
     ).toBe("");
   });
 
   test("the PodMonitor scrapes every CNPG instance of the cluster", () => {
-    const monitor = resource("PodMonitor", "boringstack-db");
+    const monitor = resource("PodMonitor", "lendlog-db");
     expect(monitor.spec.selector.matchLabels).toEqual({
-      "cnpg.io/cluster": "boringstack-db",
+      "cnpg.io/cluster": "lendlog-db",
     });
     expect(monitor.spec.podMetricsEndpoints[0].port).toBe("metrics");
   });
@@ -257,7 +257,7 @@ describe("business metrics: rendered production overlay", () => {
   test("the rendered queries match the source file", () => {
     const rendered = resource(
       "ConfigMap",
-      "boringstack-db-business-metrics",
+      "lendlog-db-business-metrics",
     ).data.queries;
     expect(Object.keys(YAML.parse(rendered))).toEqual(
       Object.keys(businessQueries()),
@@ -265,14 +265,14 @@ describe("business metrics: rendered production overlay", () => {
   });
 
   test("the dashboard ConfigMap is picked up by the Grafana sidecar", () => {
-    const dashboard = resource("ConfigMap", "boringstack-business-dashboard");
+    const dashboard = resource("ConfigMap", "lendlog-business-dashboard");
     expect(dashboard.metadata.labels.grafana_dashboard).toBe("1");
   });
 
   test("every dashboard query reads a metric the queries produce, grouped by its labels", () => {
     const dashboard = JSON.parse(
-      resource("ConfigMap", "boringstack-business-dashboard").data[
-        "boringstack-business.json"
+      resource("ConfigMap", "lendlog-business-dashboard").data[
+        "lendlog-business.json"
       ],
     ) as {
       panels: Array<{

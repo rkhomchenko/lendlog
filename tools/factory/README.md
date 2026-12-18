@@ -86,7 +86,7 @@ when the preview proxy runs, its proxy URL (`http://s<N>.<domain>:8600`). The pr
 is optional and not started by the factory:
 
 ```bash
-docker compose -p boringstack-preview -f infra/compose/compose/preview-proxy.yml \
+docker compose -p lendlog-preview -f infra/compose/compose/preview-proxy.yml \
   --env-file <shared>/preview/proxy.vars up -d --wait
 ```
 

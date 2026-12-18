@@ -1,4 +1,4 @@
-# osv-scanner accepted-risk allowlist for the BoringStack public site.
+# osv-scanner accepted-risk allowlist for the Lendlog public site.
 #
 # The site is a static build (Astro output: "static") served by nginx. Its
 # runtime has no server-side code, no database and no user-input handling.

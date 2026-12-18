@@ -54,11 +54,11 @@ rebuilds the image.
 The container writes only to `/tmp`. Build it and run it read-only:
 
 ```bash
-docker build -t boringstack-site \
+docker build -t lendlog-site \
   --build-arg SITE_URL=https://example.com \
   --build-arg APP_URL=https://app.example.com \
   --build-arg CONTACT_EMAIL=hello@example.com .
-docker run --rm --read-only --tmpfs /tmp -p 8080:8080 boringstack-site
+docker run --rm --read-only --tmpfs /tmp -p 8080:8080 lendlog-site
 curl -si http://localhost:8080/healthz
 ```
 
@@ -103,7 +103,7 @@ from Traefik and DNS egress only.
 
 The prod overlay routes:
 
-- `Host(<domain>)` to `site:8080` (IngressRoute `boringstack-site`).
+- `Host(<domain>)` to `site:8080` (IngressRoute `lendlog-site`).
 - `Host(app.<domain>)` to `api` for `/api` and `/health`, and to `ui` for everything else.
 - The certificate covers the apex, `app.<domain>` and the GlitchTip host.
 

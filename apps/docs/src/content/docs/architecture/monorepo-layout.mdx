@@ -1,19 +1,19 @@
 ---
 title: Monorepo layout
-description: How the BoringStack monorepo is organized, apps, infra, docs, and cross-app contracts.
+description: How the Lendlog monorepo is organized, apps, infra, docs, and cross-app contracts.
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-BoringStack ships as a single monorepo. API, UI, docs site, and Compose infrastructure live in one tree with path-filtered CI and root-level `bun run regen` / `bun run check` for cross-app contracts. Click **Use this template** on the boringstack-xyz/boringstack GitHub repo to create your fork; all pieces come in one clone.
+Lendlog ships as a single monorepo. API, UI, docs site, and Compose infrastructure live in one tree with path-filtered CI and root-level `bun run regen` / `bun run check` for cross-app contracts. Click **Use this template** on the rkhomchenko/lendlog GitHub repo to create your fork; all pieces come in one clone.
 
 ## Top-level directories
 
 ```
-boringstack/
+lendlog/
   apps/api/               Bun + Elysia HTTP API; Drizzle schema + migrations
   apps/ui/               Vite + React SPA; OpenAPI client generated from /swagger/json
-  apps/docs/             Astro Starlight site (boringstack.xyz)
+  apps/docs/             Astro Starlight site (lendlog.xyz)
   apps/site/             Astro static marketing site on the apex domain (see Public site)
   packages/              Shared code used by more than one app (optional; see below)
   infra/compose/         Docker Compose runtime; services, env vars, profiles, overlays
@@ -65,7 +65,7 @@ scripts and runbooks.
 
 ### apps/docs
 
-boringstack.xyz Starlight site. Generated lint-meta and scripts
+lendlog.xyz Starlight site. Generated lint-meta and scripts
 tooling catalogs.
 
 ### apps/site
@@ -82,7 +82,7 @@ Hetzner provisioning, Cloudflare DNS, cloud-init.
 
 Code used by two or more apps goes in `packages/<name>/`. Code used by one app stays in
 that app. A package holds no secrets and no app-specific routes or pages. The full
-convention is in [`apps/ui/docs/agents/shared-packages.md`](https://github.com/boringstack-xyz/boringstack/blob/main/apps/ui/docs/agents/shared-packages.md).
+convention is in [`apps/ui/docs/agents/shared-packages.md`](https://github.com/rkhomchenko/lendlog/blob/main/apps/ui/docs/agents/shared-packages.md).
 
 Each package has `package.json` with `"private": true`, `src/index.ts` as its public
 entry, a `tsconfig.json` that extends the UI config, and an `eslint.config.mjs` that
@@ -138,5 +138,5 @@ In prod the default `image:` reference pulls a pre-built image from GHCR, publis
 ## Related
 
 - [Separation of concerns](/architecture/separation-of-concerns/)
-- [Why BoringStack](/architecture/why-boringstack/)
+- [Why Lendlog](/architecture/why-lendlog/)
 - [Commands cheatsheet](/reference/commands/)

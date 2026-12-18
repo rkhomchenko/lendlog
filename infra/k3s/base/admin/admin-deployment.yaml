@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: admin
-  namespace: boringstack
+  namespace: lendlog
 spec:
   replicas: 1
   strategy:
@@ -35,7 +35,7 @@ spec:
             capabilities:
               drop:
                 - ALL
-          image: ghcr.io/boringstack-xyz/boringstack-admin:latest
+          image: ghcr.io/rkhomchenko/lendlog-admin:latest
           imagePullPolicy: Always
           ports:
             - name: http

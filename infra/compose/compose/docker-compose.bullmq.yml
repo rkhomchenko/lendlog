@@ -25,7 +25,7 @@ services:
     environment:
       # Listen on 7332 instead of bull-board's default 3000. Port 3000 is
       # the universal "default Node app" port and collides with most
-      # other dev tooling; staying in the BoringStack 733x range
+      # other dev tooling; staying in the Lendlog 733x range
       # (api=7330, ui=7331, bullmq=7332) keeps the host's port table
       # legible.
       PORT: "7332"

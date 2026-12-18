@@ -3,7 +3,7 @@ title: Operator dashboard
 description: apps/admin, the LAN-only operator dashboard. What it shows, what it can change, how it is kept off the public internet, and how it is released.
 ---
 
-`apps/admin` is a small operator dashboard for the BoringStack API. It is opt-in
+`apps/admin` is a small operator dashboard for the Lendlog API. It is opt-in
 (`WITH_ADMIN=1`), it has no login, and it is meant to be reached only from a
 private network. It talks to a separate admin process (`apps/api/src/admin.ts`),
 which acts as the platform admin resolved when the process boots.
@@ -33,7 +33,7 @@ routes. Access is controlled by where the process runs:
   policies let only the dashboard pod reach the API, and the dashboard accepts
   private address ranges only.
 
-Two guards still apply on every request. Reads need the `x-boringstack-admin: 1`
+Two guards still apply on every request. Reads need the `x-lendlog-admin: 1`
 header, which a cross-site page cannot add. Writes also need a JSON body and no
 cross-site `sec-fetch-site`, so a plain form on another site cannot change data.
 

@@ -49,7 +49,7 @@ allows ingress from Traefik and DNS egress only.
 
 The prod overlay routes:
 
-- `Host(<apex>)` to `site:8080` (`boringstack-site` IngressRoute).
+- `Host(<apex>)` to `site:8080` (`lendlog-site` IngressRoute).
 - `Host(app.<apex>)` to `api` for `/api` and `/health`, and to `ui` for everything else.
 - The certificate covers the apex, `app.<apex>` and the GlitchTip host.
 - `site-pdb` keeps one replica available. `patches/site-replicas.yaml` runs two replicas

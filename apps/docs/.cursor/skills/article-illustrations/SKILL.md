@@ -1,15 +1,15 @@
 ---
 name: article-illustrations
 description: >-
-  Generate and integrate cover and section illustrations for the BoringStack
-  docs site (boringstack.xyz, Astro Starlight MDX). Use when asked to illustrate
+  Generate and integrate cover and section illustrations for the Lendlog
+  docs site (lendlog.xyz, Astro Starlight MDX). Use when asked to illustrate
   a docs page, add images to a guide or runbook, or generate visuals for
   src/content/docs.
 ---
 
-# Article illustrations (BoringStack docs)
+# Article illustrations (Lendlog docs)
 
-This repo is **boringstack-docs**: an [Astro Starlight](https://starlight.astro.build) site under `.github/`. Documentation pages live as **MDX** in `src/content/docs/` (mirrored in the sidebar from `astro.config.mjs`). Use the workflow below with normal static assets and `bun run build` to verify.
+This repo is **lendlog-docs**: an [Astro Starlight](https://starlight.astro.build) site under `.github/`. Documentation pages live as **MDX** in `src/content/docs/` (mirrored in the sidebar from `astro.config.mjs`). Use the workflow below with normal static assets and `bun run build` to verify.
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ This repo is **boringstack-docs**: an [Astro Starlight](https://starlight.astro.
 | Static images (preferred) | `public/images/docs/` | `![alt text](/images/docs/your-file.webp)` |
 | Optional co-located assets | e.g. `public/images/docs/quickstart/` | Same, with subpath in URL |
 
-Starlight serves `public/` at the site root, so `/images/docs/...` is the stable URL on https://boringstack.xyz/.
+Starlight serves `public/` at the site root, so `/images/docs/...` is the stable URL on https://lendlog.xyz/.
 
 ## Workflow
 

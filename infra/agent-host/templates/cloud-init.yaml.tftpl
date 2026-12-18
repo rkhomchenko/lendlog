@@ -1,6 +1,6 @@
 #cloud-config
 #
-# BoringStack agent host, first boot. Off by default (see ../main.tf).
+# Lendlog agent host, first boot. Off by default (see ../main.tf).
 #
 # Installs the minimum here, then runs agent-host.sh, which does the rest
 # (Bun, gh, Claude Code, the agent user, the checkout, systemd timers). The
@@ -48,14 +48,14 @@ write_files:
     owner: root:root
     content: |
       [Unit]
-      Description=BoringStack factory sweep (removes stacks whose checkout is gone)
+      Description=Lendlog factory sweep (removes stacks whose checkout is gone)
       After=network-online.target docker.service
       Wants=network-online.target
 
       [Service]
       Type=oneshot
       User=${agent_user}
-      WorkingDirectory=/home/${agent_user}/boringstack
+      WorkingDirectory=/home/${agent_user}/lendlog
       Environment=FACTORY_SHARED_CHECKOUT=true
       ExecStart=/usr/local/bin/bun run factory sweep
 
@@ -78,14 +78,14 @@ write_files:
     owner: root:root
     content: |
       [Unit]
-      Description=BoringStack fleet page (127.0.0.1 only; read through an SSH tunnel)
+      Description=Lendlog fleet page (127.0.0.1 only; read through an SSH tunnel)
       After=network-online.target docker.service
       Wants=network-online.target
 
       [Service]
       Type=simple
       User=${agent_user}
-      WorkingDirectory=/home/${agent_user}/boringstack
+      WorkingDirectory=/home/${agent_user}/lendlog
       Environment=FACTORY_SHARED_CHECKOUT=true
       ExecStart=/usr/local/bin/bun run factory fleet serve
       Restart=on-failure

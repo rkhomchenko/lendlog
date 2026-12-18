@@ -12,7 +12,7 @@ import { ApiError } from "../../../src/lib/errors";
 import { env } from "../../../src/config/env";
 
 const EXPECTED_API_ERROR = "expected ApiError";
-const SENDER_ADDRESS = "noreply@example.com";
+const SENDER_ADDRESS = "noreply@lendlog.example";
 
 describe("formatSender", () => {
   test("returns the bare address when there is no name", () => {
@@ -59,7 +59,7 @@ describe("withEmailTimeout", () => {
 });
 
 describe("validateEmailMessage", () => {
-  const VALID_FROM = "noreply@example.com";
+  const VALID_FROM = "noreply@lendlog.example";
   const VALID_TO = "user@example.com";
   const HELLO_HTML = "<p>Hi</p>";
 

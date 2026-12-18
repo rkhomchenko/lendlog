@@ -132,7 +132,7 @@ describe("dev containers", () => {
   test("refuses checks inside a running dev container", () => {
     expect(denied("docker compose exec api-dev bun run test")).toBe(true);
     expect(
-      denied('docker exec boringstack-api-dev-1 sh -c "cd /app && bunx tsc"')
+      denied('docker exec lendlog-api-dev-1 sh -c "cd /app && bunx tsc"')
     ).toBe(true);
     expect(denied("docker compose exec -w /app ui-dev npx vitest")).toBe(true);
   });

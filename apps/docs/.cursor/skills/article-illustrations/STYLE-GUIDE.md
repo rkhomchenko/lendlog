@@ -1,6 +1,6 @@
-# Article illustrations for BoringStack docs: style guide
+# Article illustrations for Lendlog docs: style guide
 
-Prompt patterns and examples for **boringstack.xyz** (Astro Starlight, MDX under `.github/src/content/docs/`). Pair with [SKILL.md](SKILL.md).
+Prompt patterns and examples for **lendlog.xyz** (Astro Starlight, MDX under `.github/src/content/docs/`). Pair with [SKILL.md](SKILL.md).
 
 ## Optional hero / mood images
 
@@ -65,7 +65,7 @@ After the first page, pass an existing sketch from `public/images/docs/` as `ref
 
 ## Worked examples (technical docs)
 
-Each example matches a plausible `##` on boringstack.xyz. **Do not** put words inside the image.
+Each example matches a plausible `##` on lendlog.xyz. **Do not** put words inside the image.
 
 ### Example: “Prerequisites” on a quickstart
 

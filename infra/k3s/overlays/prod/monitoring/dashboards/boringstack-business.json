@@ -15,7 +15,7 @@
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [
         { "refId": "A", "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "max(cnpg_boringstack_active_users_last_1d)", "instant": true }
+          "expr": "max(cnpg_lendlog_active_users_last_1d)", "instant": true }
       ],
       "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
       "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "none", "graphMode": "none", "textMode": "auto" }
@@ -28,7 +28,7 @@
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [
         { "refId": "A", "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "max(cnpg_boringstack_active_users_last_7d)", "instant": true }
+          "expr": "max(cnpg_lendlog_active_users_last_7d)", "instant": true }
       ],
       "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
       "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "none", "graphMode": "none", "textMode": "auto" }
@@ -41,7 +41,7 @@
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [
         { "refId": "A", "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "max(cnpg_boringstack_active_users_last_30d)", "instant": true }
+          "expr": "max(cnpg_lendlog_active_users_last_30d)", "instant": true }
       ],
       "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
       "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "none", "graphMode": "none", "textMode": "auto" }
@@ -55,7 +55,7 @@
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [
         { "refId": "A", "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "max by (day) (cnpg_boringstack_signups_daily_users)", "instant": true, "format": "table" }
+          "expr": "max by (day) (cnpg_lendlog_signups_daily_users)", "instant": true, "format": "table" }
       ],
       "fieldConfig": { "defaults": {}, "overrides": [] },
       "options": { "showHeader": true, "sortBy": [{ "displayName": "day", "desc": true }] },
@@ -72,7 +72,7 @@
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [
         { "refId": "A", "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "max by (day) (cnpg_boringstack_churn_daily_canceled)", "instant": true, "format": "table" }
+          "expr": "max by (day) (cnpg_lendlog_churn_daily_canceled)", "instant": true, "format": "table" }
       ],
       "fieldConfig": { "defaults": {}, "overrides": [] },
       "options": { "showHeader": true, "sortBy": [{ "displayName": "day", "desc": true }] },
@@ -89,7 +89,7 @@
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [
         { "refId": "A", "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "sum by (plan, status) (cnpg_boringstack_account_plans_accounts)", "instant": true, "legendFormat": "{{plan}} / {{status}}" }
+          "expr": "sum by (plan, status) (cnpg_lendlog_account_plans_accounts)", "instant": true, "legendFormat": "{{plan}} / {{status}}" }
       ],
       "fieldConfig": { "defaults": { "unit": "short", "min": 0 }, "overrides": [] },
       "options": { "orientation": "horizontal", "displayMode": "gradient", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } }
@@ -103,7 +103,7 @@
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [
         { "refId": "A", "datasource": { "type": "prometheus", "uid": "${datasource}" },
-          "expr": "sum by (type) (cnpg_boringstack_stripe_webhooks_events)", "instant": true, "legendFormat": "{{type}}" }
+          "expr": "sum by (type) (cnpg_lendlog_stripe_webhooks_events)", "instant": true, "legendFormat": "{{type}}" }
       ],
       "fieldConfig": { "defaults": { "unit": "short", "min": 0 }, "overrides": [] },
       "options": { "orientation": "horizontal", "displayMode": "gradient", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false } }
@@ -111,7 +111,7 @@
   ],
   "refresh": "5m",
   "schemaVersion": 39,
-  "tags": ["boringstack", "business"],
+  "tags": ["lendlog", "business"],
   "templating": {
     "list": [
       {
@@ -134,6 +134,6 @@
   "timepicker": {},
   "timezone": "utc",
   "title": "Business metrics",
-  "uid": "boringstack-business",
+  "uid": "lendlog-business",
   "version": 1
 }

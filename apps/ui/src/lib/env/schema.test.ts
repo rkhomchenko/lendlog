@@ -12,7 +12,7 @@ describe("envSchema", () => {
       return;
     }
 
-    expect(result.data.VITE_APP_NAME).toBe("BoringStack");
+    expect(result.data.VITE_APP_NAME).toBe("Lendlog");
     expect(result.data.VITE_API_URL).toBe("");
     expect(result.data.VITE_LOCALES).toEqual(["en"]);
   });

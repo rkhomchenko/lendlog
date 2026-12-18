@@ -1,7 +1,7 @@
 # Secrets backend: plain Secret from a gitignored .env
 
 The simplest option, with no controller and no Vault. Kustomize's
-`secretGenerator` builds the `boringstack-secrets` Secret from a local
+`secretGenerator` builds the `lendlog-secrets` Secret from a local
 `secret.env` that is gitignored (never committed). Good for a private cluster you
 apply to yourself; less ideal for pure GitOps since the secret values live
 outside git.
@@ -14,7 +14,7 @@ outside git.
 
    ```bash
    kubectl create secret docker-registry ghcr-registry-secret \
-     --namespace boringstack-prod \
+     --namespace lendlog-prod \
      --docker-server=ghcr.io \
      --docker-username=<github-user> \
      --docker-password=<github-pat-read:packages>

@@ -2,13 +2,13 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 # All prod resources land in their own namespace.
-namespace: boringstack-prod
+namespace: lendlog-prod
 
 resources:
   - ../../base
 
   # --- Secrets backend (pick ONE) ------------------------------------------
-  # Produces the `boringstack-secrets` + `ghcr-registry-secret` Secrets that
+  # Produces the `lendlog-secrets` + `ghcr-registry-secret` Secrets that
   # the workloads consume. Vault is the default; swap the line for one of the
   # alternatives in ./secrets/ (see each dir's README).
   - secrets/vault
@@ -46,13 +46,13 @@ resources:
 # The all-zero digests are a bootstrap placeholder: pulls fail closed until the
 # first release has run.
 images:
-  - name: ghcr.io/boringstack-xyz/boringstack-api
+  - name: ghcr.io/rkhomchenko/lendlog-api
     digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
-  - name: ghcr.io/boringstack-xyz/boringstack-migrations
+  - name: ghcr.io/rkhomchenko/lendlog-migrations
     digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
-  - name: ghcr.io/boringstack-xyz/boringstack-ui
+  - name: ghcr.io/rkhomchenko/lendlog-ui
     digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
-  - name: ghcr.io/boringstack-xyz/boringstack-site
+  - name: ghcr.io/rkhomchenko/lendlog-site
     digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
 
 patches:
@@ -120,14 +120,14 @@ patches:
   - path: patches/postgres-ha.yaml
     target:
       kind: Cluster
-      name: boringstack-db
+      name: lendlog-db
   # Business metrics: loads the CNPG custom queries from monitoring/.
   - path: patches/postgres-monitoring.yaml
     target:
       kind: Cluster
-      name: boringstack-db
+      name: lendlog-db
   # Opt-in barman backup store (enable with scheduled-backup.yaml above):
   # - path: patches/postgres-backup.yaml
   #   target:
   #     kind: Cluster
-  #     name: boringstack-db
+  #     name: lendlog-db

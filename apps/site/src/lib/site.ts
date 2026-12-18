@@ -1,5 +1,5 @@
 // Brand and navigation. Replace the placeholder copy before launch.
-export const siteName = "BoringStack";
+export const siteName = "Lendlog";
 export const siteTagline =
   "An AI-agent-first, production-grade template, with its own software factory.";
 

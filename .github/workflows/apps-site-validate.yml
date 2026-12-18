@@ -85,9 +85,9 @@ jobs:
             --build-arg CONTACT_EMAIL="$CONTACT_EMAIL" \
             --build-arg ANALYTICS_SCRIPT_URL="$ANALYTICS_SCRIPT_URL" \
             --build-arg ANALYTICS_WEBSITE_ID="$ANALYTICS_WEBSITE_ID" \
-            -t boringstack-site:ci .
+            -t lendlog-site:ci .
           docker run -d --name site-smoke --read-only --tmpfs /tmp:rw,mode=1777 \
-            -p 8080:8080 boringstack-site:ci
+            -p 8080:8080 lendlog-site:ci
           for _attempt in $(seq 1 20); do
             if curl --fail --silent http://127.0.0.1:8080/healthz > /dev/null; then break; fi
             sleep 1

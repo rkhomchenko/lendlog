@@ -2,12 +2,12 @@ apiVersion: v1
 kind: Service
 metadata:
   name: admin
-  namespace: boringstack
+  namespace: lendlog
   labels:
     app: admin
 spec:
   # ClusterIP and no Ingress: the dashboard is not published. Reach it with
-  #   kubectl -n boringstack-prod port-forward svc/admin 8080:8080
+  #   kubectl -n lendlog-prod port-forward svc/admin 8080:8080
   # (see infra/k3s/README.md, "Operator dashboard").
   type: ClusterIP
   ports:

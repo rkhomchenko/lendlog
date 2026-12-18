@@ -33,7 +33,7 @@ flowchart LR
 
 Host `:3010`. Credentials: `admin` with a random password `dev.sh` generates and persists to `compose/.env` as `GRAFANA_ADMIN_PASSWORD` on first boot (there is deliberately no published default; prod requires an explicit value). Datasources for Prometheus and Loki are auto-provisioned. Five baseline dashboards auto-load (see "Default dashboards" section below).
 
-**Verify:** Open `http://localhost:3010`. You should see the BoringStack folder with the five dashboards listed.
+**Verify:** Open `http://localhost:3010`. You should see the Lendlog folder with the five dashboards listed.
 
 ### Prometheus
 
@@ -57,13 +57,13 @@ Sidecar service. Two pipelines: a generic pipeline labels everything by `compose
 
 Exports host metrics: CPU, memory, disk, network. Prometheus scrapes every 15 seconds.
 
-**Verify:** In Grafana, open the "BoringStack Host" dashboard. The CPU, memory, and disk panels should show data.
+**Verify:** In Grafana, open the "Lendlog Host" dashboard. The CPU, memory, and disk panels should show data.
 
 ### postgres-exporter
 
 Exports Postgres metrics: connections, transactions, table sizes, cache hit ratio, replication lag. Prometheus scrapes every 15 seconds.
 
-**Verify:** In Grafana, open the "BoringStack Postgres" dashboard. The connections and cache-hit-ratio panels should show data.
+**Verify:** In Grafana, open the "Lendlog Postgres" dashboard. The connections and cache-hit-ratio panels should show data.
 
 ### Alertmanager
 
@@ -97,31 +97,31 @@ keep cardinality bounded. Add new domain metrics by creating
 
 Event loop lag and ELU rank above CPU/memory as Node health signals because Node's runtime is single-threaded for JavaScript. The event loop can be blocked by a sync FS call, large `JSON.parse`, regex catastrophe, or CPU-bound work that should be in a worker thread, while CPU shows 30% and memory shows 200MB. Looks healthy, but isn't. Three alert rules cover the failure modes: `NodeEventLoopLagging` (warn, p99 > 200ms), `NodeEventLoopBlocked` (page, p99 > 1s), and `NodeEventLoopSaturated` (warn, ELU > 90% sustained). See [Alerts](/topics/alerts/) for the full table.
 
-Prometheus scrapes the api on the `boringstack-api` job (dev profile
+Prometheus scrapes the api on the `lendlog-api` job (dev profile
 hits `api-dev:7330`, prod profile hits `api:7330`); each target is
 labelled with its `profile`.
 
 ## Default dashboards
 
-Five dashboards auto-load from `compose/grafana/dashboards/` via the provisioning provider. Open them at `http://localhost:3010` under the BoringStack folder.
+Five dashboards auto-load from `compose/grafana/dashboards/` via the provisioning provider. Open them at `http://localhost:3010` under the Lendlog folder.
 
-### BoringStack API
+### Lendlog API
 
 Top row shows "is-Node-healthy-right-now" stats: ELU current, event-loop lag p99, 5xx rate, total req/s. These are colour-coded so a glance answers the question. Below: per-route request rate and p95 latency, a dedicated event-loop row (lag p50/p99 timeseries and ELU over time), then memory (RSS and heap), CPU, and requests by status. Every panel includes a WHAT/WHY/WATCH-FOR description in the info tooltip.
 
-### BoringStack API logs
+### Lendlog API logs
 
 Error, warn, and info counts (stats). Log volume per minute stacked by level (colour-coded). Top error/warn events aggregated by Pino `event` field. Top routes producing errors. Two live log streams: application events (Drizzle SQL filtered out) and raw database queries. Structured-metadata fields on each line are clickable: `trace_id` and `userId` open GlitchTip search, `requestId` opens Loki Explore pre-filtered to that request's lines.
 
-### BoringStack UI logs
+### Lendlog UI logs
 
 Vite and nginx output. Substring-matched error count (heuristic, since Vite isn't structured). HMR and reload activity. Per-container log volume. Per-minute error timeseries. Live filterable stream.
 
-### BoringStack Postgres
+### Lendlog Postgres
 
 Connections vs `max_connections`. Cache hit ratio (target >95%). Transactions per second (commits and rollbacks). Database size. Longest-running transaction. Deadlocks per minute. Quick answer: "Is the DB hot?"
 
-### BoringStack Host
+### Lendlog Host
 
 CPU by mode (user, system, iowait, etc.). iowait stat (red when sustained indicates disk-bound). Memory used, cached, available. Filesystem percentage per mount (red at >85%). Network rx/tx. Quick answer: "Is the box itself the problem?"
 
@@ -144,11 +144,11 @@ The source is `infra/k3s/overlays/prod/monitoring/`.
 
 | Metric | What it counts |
 | ------ | -------------- |
-| `cnpg_boringstack_signups_daily_users` | Accounts created per UTC day (90 days) |
-| `cnpg_boringstack_active_users_last_{1d,7d,30d}` | Distinct users with a successful sign-in |
-| `cnpg_boringstack_account_plans_accounts` | Paid or granted plans by plan, status and source |
-| `cnpg_boringstack_churn_daily_canceled` | Subscriptions canceled per UTC day (approximate) |
-| `cnpg_boringstack_stripe_webhooks_events` | Stored Stripe webhook events by type |
+| `cnpg_lendlog_signups_daily_users` | Accounts created per UTC day (90 days) |
+| `cnpg_lendlog_active_users_last_{1d,7d,30d}` | Distinct users with a successful sign-in |
+| `cnpg_lendlog_account_plans_accounts` | Paid or granted plans by plan, status and source |
+| `cnpg_lendlog_churn_daily_canceled` | Subscriptions canceled per UTC day (approximate) |
+| `cnpg_lendlog_stripe_webhooks_events` | Stored Stripe webhook events by type |
 
 **Only aggregates leave the database.** The exporter does not connect as a superuser. It
 reads through the built-in `pg_monitor` role, and migration
@@ -170,7 +170,7 @@ label. Like the ServiceMonitor, it needs a label that your Prometheus
 `podMonitorSelector` matches (often `release: <helm-release>`). Otherwise install the
 stack with `podMonitorSelectorNilUsesHelmValues=false`.
 
-**Dashboard.** `dashboards/boringstack-business.json` ("Business metrics") is turned into a
+**Dashboard.** `dashboards/lendlog-business.json` ("Business metrics") is turned into a
 ConfigMap labelled `grafana_dashboard: "1"` on every render, so the Grafana sidecar imports
 it without a copy step.
 
@@ -225,10 +225,10 @@ Disk grows with retention windows; tune them in
 
 ## Source
 
-[`compose/docker-compose.observability.yml`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/compose/compose/docker-compose.observability.yml) ·
-[`compose/prometheus/`](https://github.com/boringstack-xyz/boringstack/tree/main/infra/compose/compose/prometheus) ·
-[`compose/grafana/`](https://github.com/boringstack-xyz/boringstack/tree/main/infra/compose/compose/grafana) ·
-[`compose/promtail/`](https://github.com/boringstack-xyz/boringstack/tree/main/infra/compose/compose/promtail).
+[`compose/docker-compose.observability.yml`](https://github.com/rkhomchenko/lendlog/blob/main/infra/compose/compose/docker-compose.observability.yml) ·
+[`compose/prometheus/`](https://github.com/rkhomchenko/lendlog/tree/main/infra/compose/compose/prometheus) ·
+[`compose/grafana/`](https://github.com/rkhomchenko/lendlog/tree/main/infra/compose/compose/grafana) ·
+[`compose/promtail/`](https://github.com/rkhomchenko/lendlog/tree/main/infra/compose/compose/promtail).
 
 ## Related
 

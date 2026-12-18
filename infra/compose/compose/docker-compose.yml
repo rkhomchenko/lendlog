@@ -1,4 +1,4 @@
-name: boringstack-infra
+name: lendlog-infra
 
 x-default-logging: &default-logging
   driver: json-file
@@ -94,7 +94,7 @@ services:
 
   traefik:
     image: traefik:v3.7@sha256:6b9cbca6fac42ab0075f5437d8dc1685cfd188626d8d515839ea94f8b6271c42
-    container_name: boringstack-traefik
+    container_name: lendlog-traefik
     profiles: [prod]
     # Root is required: the docker provider reads /var/run/docker.sock,
     # whose group id varies per host, an unprivileged uid would need a
@@ -324,7 +324,7 @@ services:
       # SDK then no-ops). Resolves to the observability overlay's
       # `tempo` service over the shared `backend` network.
       OTEL_EXPORTER_OTLP_ENDPOINT: ${API_DEV_OTEL_EXPORTER_OTLP_ENDPOINT:-}
-      OTEL_SERVICE_NAME: ${API_DEV_OTEL_SERVICE_NAME:-boringstack-api-dev}
+      OTEL_SERVICE_NAME: ${API_DEV_OTEL_SERVICE_NAME:-lendlog-api-dev}
       # Auto-wired by scripts/glitchtip-fetch-dsn.sh after first up; empty
       # until that script writes a value into compose/.env. Sentry init
       # is a no-op when empty, so an unwired stack still boots cleanly.
@@ -455,7 +455,7 @@ services:
 
   api:
     profiles: [prod]
-    image: ${API_IMAGE:-ghcr.io/${IMAGE_OWNER:-boringstack-xyz}/${API_IMAGE_NAME:-boringstack-api}:${API_IMAGE_TAG:-latest}}
+    image: ${API_IMAGE:-ghcr.io/${IMAGE_OWNER:-rkhomchenko}/${API_IMAGE_NAME:-lendlog-api}:${API_IMAGE_TAG:-latest}}
     build:
       context: ../../../apps/api
       dockerfile: Dockerfile.prod
@@ -527,7 +527,7 @@ services:
       # the shared `backend` network; override (or set empty) to point
       # at a different collector or disable export entirely.
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
-      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-boringstack-api}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-lendlog-api}
     security_opt:
       - no-new-privileges:true
     deploy:
@@ -541,7 +541,7 @@ services:
 
   ui:
     profiles: [prod]
-    image: ${UI_IMAGE:-ghcr.io/${IMAGE_OWNER:-boringstack-xyz}/${UI_IMAGE_NAME:-boringstack-ui}:${UI_IMAGE_TAG:-latest}}
+    image: ${UI_IMAGE:-ghcr.io/${IMAGE_OWNER:-rkhomchenko}/${UI_IMAGE_NAME:-lendlog-ui}:${UI_IMAGE_TAG:-latest}}
     build:
       context: ../../../apps/ui
       dockerfile: Dockerfile.prod
@@ -554,7 +554,7 @@ services:
         # Used by Stripe checkout return URLs + share links. Must equal the
         # API's FRONTEND_URL or `assertAllowedBillingRedirectUrl` rejects it.
         VITE_PUBLIC_URL: ${FRONTEND_URL:-}
-        VITE_APP_NAME: ${VITE_APP_NAME:-BoringStack}
+        VITE_APP_NAME: ${VITE_APP_NAME:-Lendlog}
         VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
         VITE_VAPID_PUBLIC_KEY: ${VITE_VAPID_PUBLIC_KEY:-}
         VITE_GA_MEASUREMENT_ID: ${VITE_GA_MEASUREMENT_ID:-}

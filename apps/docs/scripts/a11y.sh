@@ -29,7 +29,7 @@ done
 URLS=(
   "http://127.0.0.1:$PORT/"
   "http://127.0.0.1:$PORT/quickstart/"
-  "http://127.0.0.1:$PORT/architecture/why-boringstack/"
+  "http://127.0.0.1:$PORT/architecture/why-lendlog/"
   "http://127.0.0.1:$PORT/architecture/decisions/"
   "http://127.0.0.1:$PORT/recipes/add-stripe/"
   "http://127.0.0.1:$PORT/reference/cost-methodology/"

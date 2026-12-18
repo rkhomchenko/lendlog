@@ -1,6 +1,6 @@
 #cloud-config
 #
-# BoringStack first-boot bootstrap.
+# Lendlog first-boot bootstrap.
 #
 # Strategy: install the bare minimum (Docker, git, a couple of utilities) and
 # then run a versioned bash script. Stack-specific wiring lives in
@@ -17,19 +17,19 @@ packages:
   - jq
 
 write_files:
-  - path: /opt/boringstack/compose.env
+  - path: /opt/lendlog/compose.env
     permissions: "0600"
     owner: root:root
     content: |
       ${indent(6, env_file_contents)}
 
-  - path: /opt/boringstack/bootstrap.sh
+  - path: /opt/lendlog/bootstrap.sh
     permissions: "0755"
     owner: root:root
     content: |
       ${indent(6, bootstrap_script)}
 
-  - path: /etc/boringstack/config.json
+  - path: /etc/lendlog/config.json
     permissions: "0644"
     owner: root:root
     content: |
@@ -60,11 +60,11 @@ runcmd:
   - [apt-get, update]
   - [apt-get, install, -y, docker-ce, docker-ce-cli, containerd.io, docker-buildx-plugin, docker-compose-plugin]
   - [systemctl, enable, --now, docker]
-  # Run the bootstrap script. Output goes to /var/log/boringstack-bootstrap.log.
-  - [bash, -o, pipefail, -c, "/opt/boringstack/bootstrap.sh 2>&1 | tee /var/log/boringstack-bootstrap.log"]
+  # Run the bootstrap script. Output goes to /var/log/lendlog-bootstrap.log.
+  - [bash, -o, pipefail, -c, "/opt/lendlog/bootstrap.sh 2>&1 | tee /var/log/lendlog-bootstrap.log"]
 
 final_message: |
-  Cloud-init finished. BoringStack bootstrap log:
-    /var/log/boringstack-bootstrap.log
+  Cloud-init finished. Lendlog bootstrap log:
+    /var/log/lendlog-bootstrap.log
   Check service status with:
-    cd /opt/boringstack/infra && ./scripts/compose-up.sh ps
+    cd /opt/lendlog/infra && ./scripts/compose-up.sh ps

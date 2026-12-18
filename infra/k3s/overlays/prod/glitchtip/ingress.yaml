@@ -2,12 +2,12 @@ apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: glitchtip-http-redirect
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   entryPoints:
     - web
   routes:
-    - match: Host(`glitchtip.boringstack.example.com`)
+    - match: Host(`glitchtip.lendlog.example.com`)
       kind: Rule
       middlewares:
         - name: redirect-https
@@ -19,12 +19,12 @@ apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: glitchtip
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`glitchtip.boringstack.example.com`)
+    - match: Host(`glitchtip.lendlog.example.com`)
       kind: Rule
       middlewares:
         - name: security-headers
@@ -32,4 +32,4 @@ spec:
         - name: glitchtip-web
           port: 8000
   tls:
-    secretName: boringstack-tls
+    secretName: lendlog-tls

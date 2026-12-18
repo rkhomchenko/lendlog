@@ -5,8 +5,8 @@ This directory is a vendored copy of
 
 ## Why vendored
 
-BoringStack treats the spec-loop as a first-class part of the
-template, not an external dependency. A forker who clones BoringStack
+Lendlog treats the spec-loop as a first-class part of the
+template, not an external dependency. A forker who clones Lendlog
 must get a working spec-loop on disk — no `npm install`, no marketplace
 fetch, no Python package — so the artifacts live inside the repo.
 
@@ -25,7 +25,7 @@ tests/            stdlib-only tests for the gate
 
 ## Keeping it in sync
 
-When upstream lands a fix that matters to BoringStack:
+When upstream lands a fix that matters to Lendlog:
 
 1. From the upstream repo (`~/code/solo-spec-loop` or your clone),
    pin to the tag you want to track.
@@ -42,7 +42,7 @@ cp -r "$SRC"/.claude-plugin "$SRC"/.cursor-plugin "$DST"/
 3. Diff `tools/spec-loop/` against the previous state, run the gate
    tests, and commit with the upstream commit SHA in the message.
 
-The plan is to keep this manual until it diverges. If the BoringStack
+The plan is to keep this manual until it diverges. If the Lendlog
 copy ever needs project-specific changes (e.g. acceptance-check
 examples that reference `apps/api` / `apps/ui`), keep them inside
 `tools/spec-loop/` and patch them on top of each upstream pull.

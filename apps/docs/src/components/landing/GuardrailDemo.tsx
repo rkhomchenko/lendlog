@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const repo = "https://github.com/boringstack-xyz/boringstack/blob/main/";
+const repo = "https://github.com/rkhomchenko/lendlog/blob/main/";
 const examples = [
   {
     title: "Remove tenant scope",

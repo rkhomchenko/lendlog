@@ -204,7 +204,7 @@ const PLAN: IPlan[] = [
 function preflight(): void {
   if (!existsSync(join(REPO_ROOT, "tools/spec-loop/templates/next.md"))) {
     fail(
-      `tools/spec-loop/templates/next.md is missing — is this a BoringStack checkout?`
+      `tools/spec-loop/templates/next.md is missing — is this a Lendlog checkout?`
     );
   }
 }

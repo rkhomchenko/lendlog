@@ -28,7 +28,7 @@ const toSourceString = (source: string | Uint8Array): string =>
   typeof source === "string" ? source : Buffer.from(source).toString("utf8");
 
 const bundleStatsPlugin = (): PluginOption => ({
-  name: "boringstack-bundle-stats",
+  name: "lendlog-bundle-stats",
   generateBundle(_options, bundle) {
     const assets = Object.entries(bundle)
       .map(([fileName, output]) => {
@@ -63,7 +63,7 @@ const bundleStatsPlugin = (): PluginOption => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>BoringStack bundle stats</title>
+    <title>Lendlog bundle stats</title>
     <style>
       body { color: #101828; font-family: Inter, ui-sans-serif, system-ui, sans-serif; margin: 2rem; }
       table { border-collapse: collapse; width: 100%; }
@@ -73,7 +73,7 @@ const bundleStatsPlugin = (): PluginOption => ({
     </style>
   </head>
   <body>
-    <h1>BoringStack bundle stats</h1>
+    <h1>Lendlog bundle stats</h1>
     <p>${assets.length} emitted assets, ${formatBytes(totalBytes)} raw total.</p>
     <table>
       <thead>

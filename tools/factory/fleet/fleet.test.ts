@@ -32,18 +32,8 @@ const stackRunner = () =>
       return {
         status: 0,
         stdout: [
-          psLine(
-            "boringstack-s1-api-1",
-            "boringstack-s1",
-            "api",
-            "Up (healthy)"
-          ),
-          psLine(
-            "boringstack-s1-ui-1",
-            "boringstack-s1",
-            "ui",
-            "Up (unhealthy)"
-          ),
+          psLine("lendlog-s1-api-1", "lendlog-s1", "api", "Up (healthy)"),
+          psLine("lendlog-s1-ui-1", "lendlog-s1", "ui", "Up (unhealthy)"),
           psLine("tinkercaster-api-1", "tinkercaster", "api", "Up (healthy)"),
         ].join("\n"),
         stderr: "",
@@ -54,7 +44,7 @@ const stackRunner = () =>
       return {
         status: 0,
         stdout: JSON.stringify({
-          Name: "boringstack-s1-api-1",
+          Name: "lendlog-s1-api-1",
           MemUsage: "200MiB / 1GiB",
           CPUPerc: "4%",
         }),
@@ -168,7 +158,7 @@ describe("factory fleet", () => {
 
   test("a stack's address and status are escaped in the table and the page", () => {
     const stack: IStackSummary = {
-      project: "boringstack-s2",
+      project: "lendlog-s2",
       slot: 2,
       workspace: null,
       issue: "<b>APP-2</b>",

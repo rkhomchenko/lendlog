@@ -26,7 +26,7 @@ install:
 | Probing a _running_ ui for live vulnerabilities (DAST) | `/ghost-validate`            |
 | AI-driven SAST sweep over the diff                     | `/ghost-scan-code`           |
 
-## Full BoringStack review
+## Full Lendlog review
 
 For the stack-specific sweep (no raw `fetch`, no
 `dangerouslySetInnerHTML`, no `import.meta.env` outside

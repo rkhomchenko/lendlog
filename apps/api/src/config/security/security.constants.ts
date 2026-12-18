@@ -4,7 +4,7 @@
  * `infra/compose/compose/docker-compose.production-labels.yml`
  * for the single source of truth.
  *
- * In same-origin deployments (BoringStack's default), ALLOWED_ORIGINS is
+ * In same-origin deployments (Lendlog's default), ALLOWED_ORIGINS is
  * empty and the CORS middleware below is not mounted at all.
  */
 

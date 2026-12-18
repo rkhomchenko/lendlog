@@ -30,7 +30,7 @@ vi.mock("react-i18next", async () => {
 const me: IMe = {
   user: {
     id: "u1",
-    email: "demo@example.com",
+    email: "demo@lendlog.example",
     firstName: "Ada",
     lastName: "Lovelace",
     emailVerified: true,
@@ -99,7 +99,7 @@ describe("ProfilePage", () => {
       screen.getByLabelText("accounts.profile.fields.lastName")
     ).toHaveValue("Lovelace");
     expect(screen.getByLabelText("accounts.profile.fields.email")).toHaveValue(
-      "demo@example.com"
+      "demo@lendlog.example"
     );
     expect(
       screen.getByRole("button", { name: "accounts.profile.save" })

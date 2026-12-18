@@ -15,7 +15,7 @@ test("a new person signs up and reaches the dashboard", async ({
   const signup = new SignUpPage(page);
   const dashboard = new DashboardPage(page);
   // A reserved address: no mail can reach it, so the step below verifies it.
-  const email = `walk-${randomUUID()}@robot.boringstack.invalid`;
+  const email = `walk-${randomUUID()}@robot.lendlog.invalid`;
 
   await walk.step("Open the sign-up page", async () => {
     await signup.goto();

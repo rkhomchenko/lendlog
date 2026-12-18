@@ -4,7 +4,7 @@ import { CloudflareEmailService } from "../../../../src/lib/email/providers/clou
 
 const ACCOUNT_ID = "test-account-id-1234";
 const API_TOKEN = "test-token-deadbeef";
-const FROM = "noreply@example.com";
+const FROM = "noreply@lendlog.example";
 const TO = "user@example.com";
 
 const successBody = (id: string): string =>

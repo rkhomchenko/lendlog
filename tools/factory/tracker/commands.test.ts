@@ -60,7 +60,7 @@ beforeAll(() => {
     "remote",
     "add",
     "origin",
-    "git@github.com:boringstack-xyz/boringstack.git",
+    "git@github.com:rkhomchenko/lendlog.git",
   ]);
   git(root, ["commit", "-q", "--allow-empty", "-m", "feat: base"]);
   git(root, ["checkout", "-q", "-b", BRANCH]);
@@ -96,7 +96,7 @@ const issueJson = (comments: { id: string; body: string }[]): string =>
     number: 12,
     title: "Billing button copy",
     body: "## Acceptance criteria\n- the button says Pay now",
-    url: "https://github.com/boringstack-xyz/boringstack/issues/12",
+    url: "https://github.com/rkhomchenko/lendlog/issues/12",
     labels: [],
     comments,
   });
@@ -231,9 +231,7 @@ describe("factory pr", () => {
       }
 
       if (command === "gh" && args[1] === "create") {
-        return okResult(
-          "https://github.com/boringstack-xyz/boringstack/pull/30\n"
-        );
+        return okResult("https://github.com/rkhomchenko/lendlog/pull/30\n");
       }
 
       return ghIssueView()(command, args);
@@ -243,7 +241,7 @@ describe("factory pr", () => {
 
     expect(outcome.code).toBe(0);
     expect(outcome.summary).toBe(
-      "opened pull request https://github.com/boringstack-xyz/boringstack/pull/30 as a draft"
+      "opened pull request https://github.com/rkhomchenko/lendlog/pull/30 as a draft"
     );
     expect(create?.args).toContain("--draft");
     expect(create?.args).toContain("feat: Billing button copy");

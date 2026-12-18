@@ -23,7 +23,7 @@ const withShared = (run: (shared: string) => void): void => {
 };
 
 const work = {
-  workspace: "/work/boringstack-workspaces/demo-1",
+  workspace: "/work/lendlog-workspaces/demo-1",
   issue: "demo-1",
   branch: "factory/demo-1",
 };

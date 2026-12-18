@@ -33,7 +33,7 @@ fails. The weekly cron exists so this surfaces even when no one pushes.
 
 ## Repo settings hardening
 
-The `main` branch on the BoringStack monorepo enforces:
+The `main` branch on the Lendlog monorepo enforces:
 
 - Signed commits (configure local signing before pushing)
 - Linear history (squash-merges only)
@@ -89,7 +89,7 @@ upgrade-insecure-requests;
 
 `connect-src` is `'self'` plus `https:` for compatibility with the
 `https://api.example.com`-style cross-origin deployments. For
-production-locked deploys (BoringStack's default same-origin path routing),
+production-locked deploys (Lendlog's default same-origin path routing),
 narrow it to `'self'` and your exact observability origin.
 
 If you host the SPA on Cloudflare Pages instead (no Traefik), recreate the

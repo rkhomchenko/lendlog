@@ -3,7 +3,7 @@ import type { Job } from "bullmq";
 
 import { getErrorMessage } from "../errors";
 
-const tracer = trace.getTracer("boringstack-api/queue");
+const tracer = trace.getTracer("lendlog-api/queue");
 
 /*
  * Wrap a BullMQ job processor in an OpenTelemetry span so queue work

@@ -50,7 +50,7 @@ jobs:
             type=sha,prefix=sha-,format=short
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.title=BoringStack operator dashboard
+            org.opencontainers.image.title=Lendlog operator dashboard
             org.opencontainers.image.description=LAN-only operator dashboard served by nginx
             wud.watch=true
 

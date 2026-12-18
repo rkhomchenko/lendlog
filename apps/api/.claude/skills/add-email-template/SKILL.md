@@ -108,7 +108,7 @@ it("renders auth/confirm-your-email with the firstName substituted", () => {
     subject: "Confirm your email",
     firstName: "Ada",
     confirmationUrl: "https://example.com/verify?token=test",
-    appName: "BoringStack",
+    appName: "Lendlog",
   });
   expect(html).toContain("Ada");
   expect(html).toContain("https://example.com/verify?token=test");

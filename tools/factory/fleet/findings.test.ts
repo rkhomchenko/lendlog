@@ -15,11 +15,11 @@ import { type IFinding, parseLedger } from "./findings.utils";
 
 const psLine = (service: string): string =>
   JSON.stringify({
-    Names: `boringstack-s1-${service}-1`,
+    Names: `lendlog-s1-${service}-1`,
     State: "running",
     Status: "Up (healthy)",
     Ports: "",
-    Labels: `com.docker.compose.project=boringstack-s1,com.docker.compose.service=${service}`,
+    Labels: `com.docker.compose.project=lendlog-s1,com.docker.compose.service=${service}`,
   });
 
 const logs = [

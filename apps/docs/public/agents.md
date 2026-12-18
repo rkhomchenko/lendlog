@@ -1,4 +1,4 @@
-# BoringStack for agents
+# Lendlog for agents
 
 A production-grade full-stack template: Bun + Elysia API, React + Vite SPA, Postgres,
 Valkey, Docker Compose, OpenTofu. MIT. One monorepo.
@@ -24,7 +24,7 @@ rather than merely plausible.
 ## Set it up
 
 ```sh
-curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme
+curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project acme
 ```
 
 Flags: `--project <name>` (required), `--ghcr-owner <owner>`, `--domain <domain>`,
@@ -44,11 +44,11 @@ If you will not pipe curl into sh, this is the same thing:
 
 ```sh
 # 1. scaffold: the repo is a GitHub template
-gh repo create acme --template boringstack-xyz/boringstack --private --clone
+gh repo create acme --template rkhomchenko/lendlog --private --clone
 cd acme
 
 # ...or without gh, then detach from upstream
-git clone --depth 1 https://github.com/boringstack-xyz/boringstack acme
+git clone --depth 1 https://github.com/rkhomchenko/lendlog acme
 cd acme && rm -rf .git && git init
 
 # 2. rebrand (idempotent, self-verifying; DRY_RUN=1 to preview)
@@ -134,7 +134,7 @@ docker compose logs --tail=100
 ## Configure it
 
 The full config surface is machine-readable:
-<https://boringstack.xyz/scaffold-manifest.json>
+<https://lendlog.xyz/scaffold-manifest.json>
 
 It lists every field with its `kind`, per-`STACK` defaults, the services each toggle spawns
 (`addsServices`), the secrets each one requires (`requiresSecrets`), and 6 `crossRules`
@@ -204,12 +204,12 @@ them; apply them wherever no rule exists yet.
 | Dependencies are input too      | Packages, GitHub Actions and container images are someone else's code. Exact pins, a 7-day quarantine, actions pinned by SHA. Fix a vulnerable dependency; do not suppress the alert.                                                                                                             |
 | Leave a trail, leak nothing     | Every mutation records an audit event. Logs and audit metadata never carry PII, tokens or secrets.                                                                                                                                                                                                |
 | Use the stack's crypto and auth | Passwords, tokens, JWTs and sessions go through the stack's own modules. Do not hand-roll hashing, comparison or session logic.                                                                                                                                                                   |
-| Secrets stay out of files       | Production secrets come from a secret manager at process start, never from a plaintext `.env` on the host and never from git. See <https://boringstack.xyz/infra/secrets/>.                                                                                                                       |
+| Secrets stay out of files       | Production secrets come from a secret manager at process start, never from a plaintext `.env` on the host and never from git. See <https://lendlog.xyz/infra/secrets/>.                                                                                                                       |
 
 ## Build an issue through the factory
 
 For a change that starts from an issue, use the factory rather than an ad hoc branch. Its
-contract is [tools/factory/README.md](https://github.com/boringstack-xyz/boringstack/blob/main/tools/factory/README.md),
+contract is [tools/factory/README.md](https://github.com/rkhomchenko/lendlog/blob/main/tools/factory/README.md),
 and the `build-issue` skill runs the whole loop. Tracker: GitHub Issues by default, Linear
 with `FACTORY_TRACKER=linear` and `LINEAR_API_KEY`.
 
@@ -268,7 +268,7 @@ Dependencies and production checks run without a person:
   (`deps-automerge.yml`, `deps-steward.yml`). Do not hand-merge or batch them.
 - The dependency agent that fixes a failing update, and the security autofix, are off until
   `DEPS_AUTOFIX_ENABLED` (and `AGENTS_ENABLED` for the agent) are set. See
-  [docs/operations/dependency-updates.md](https://github.com/boringstack-xyz/boringstack/blob/main/docs/operations/dependency-updates.md).
+  [docs/operations/dependency-updates.md](https://github.com/rkhomchenko/lendlog/blob/main/docs/operations/dependency-updates.md).
 - The production robot (`production-verification.yml`) signs up a new user, walks the product
   and removes the account, after each production release and every six hours. It is off until
   the repository variable `ROBOT_APP_URL` names the deployed app.
@@ -282,16 +282,16 @@ Verbs, not nouns. Find what you are about to do:
 | When you are doing this                  | Read                                                                     |
 | ---------------------------------------- | ------------------------------------------------------------------------ |
 | Setting the stack up                     | this file, then `/quickstart/`                                           |
-| Deciding whether it fits                 | <https://boringstack.xyz/architecture/why-boringstack/>                  |
-| Wondering why lint blocked you           | <https://boringstack.xyz/architecture/lint-as-contract/>                 |
-| Looking for a command                    | <https://boringstack.xyz/reference/commands/>                            |
-| Looking for an env var                   | <https://boringstack.xyz/reference/env-vars/>                            |
-| Adding a job, upload, service, or Stripe | <https://boringstack.xyz/recipes/add-background-job/> and siblings       |
-| Deploying                                | <https://boringstack.xyz/topics/deployment/>                             |
-| Changing the public marketing site       | <https://boringstack.xyz/site/overview/>                                 |
-| Building an issue through the factory    | <https://boringstack.xyz/factory/>                                       |
-| Running agents in the cloud or from a phone | <https://boringstack.xyz/factory/remote-agents/>                      |
-| Giving the agent runtime visibility      | <https://boringstack.xyz/reference/mcp-servers/>                         |
+| Deciding whether it fits                 | <https://lendlog.xyz/architecture/why-lendlog/>                  |
+| Wondering why lint blocked you           | <https://lendlog.xyz/architecture/lint-as-contract/>                 |
+| Looking for a command                    | <https://lendlog.xyz/reference/commands/>                            |
+| Looking for an env var                   | <https://lendlog.xyz/reference/env-vars/>                            |
+| Adding a job, upload, service, or Stripe | <https://lendlog.xyz/recipes/add-background-job/> and siblings       |
+| Deploying                                | <https://lendlog.xyz/topics/deployment/>                             |
+| Changing the public marketing site       | <https://lendlog.xyz/site/overview/>                                 |
+| Building an issue through the factory    | <https://lendlog.xyz/factory/>                                       |
+| Running agents in the cloud or from a phone | <https://lendlog.xyz/factory/remote-agents/>                      |
+| Giving the agent runtime visibility      | <https://lendlog.xyz/reference/mcp-servers/>                         |
 | Working inside the repo                  | `AGENTS.md` at the root, then `apps/api/AGENTS.md` / `apps/ui/AGENTS.md` |
 
 Inside a clone, `apps/api/AGENTS.md` and `apps/ui/AGENTS.md` are one-table navigation
@@ -300,23 +300,23 @@ your task matches, not the whole tree.
 
 Bulk documentation, for when you need it:
 
-- <https://boringstack.xyz/llms.txt>: index
-- <https://boringstack.xyz/llms-small.txt>: the essentials, roughly a sixth of the full set
-- <https://boringstack.xyz/llms-full.txt>: everything, large enough to be worth fetching on purpose
+- <https://lendlog.xyz/llms.txt>: index
+- <https://lendlog.xyz/llms-small.txt>: the essentials, roughly a sixth of the full set
+- <https://lendlog.xyz/llms-full.txt>: everything, large enough to be worth fetching on purpose
 
-Repo: <https://github.com/boringstack-xyz/boringstack> · MIT
+Repo: <https://github.com/rkhomchenko/lendlog> · MIT
 
 ## After setup: account-owned features
 
 In the cloned repository, run `bun run agent:inspect -- account-resource --json`.
-The published [account-resource recipe](https://boringstack.xyz/account-resource.json)
+The published [account-resource recipe](https://lendlog.xyz/account-resource.json)
 lists the required decisions, source paths and verification commands; the local
 command validates those references against your checkout.
 Read `tools/agent/README.md` for owned test infrastructure and structured verification.
 Use the feature profile for feature work and release-local for the broader local gate;
 GitHub security scans remain separate.
 
-Public guides: [verified workflow](https://boringstack.xyz/skills/verified-workflow/),
-[account resources](https://boringstack.xyz/recipes/add-account-resource/),
-[security specification](https://boringstack.xyz/topics/security-spec/), and
-[security upgrade](https://boringstack.xyz/runbooks/security-upgrade/).
+Public guides: [verified workflow](https://lendlog.xyz/skills/verified-workflow/),
+[account resources](https://lendlog.xyz/recipes/add-account-resource/),
+[security specification](https://lendlog.xyz/topics/security-spec/), and
+[security upgrade](https://lendlog.xyz/runbooks/security-upgrade/).

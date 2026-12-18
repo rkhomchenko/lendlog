@@ -72,14 +72,14 @@ describe("linearStateId", () => {
 
 describe("repoSlugOf", () => {
   test("reads https and ssh GitHub remotes, with or without .git", () => {
-    expect(
-      repoSlugOf("https://github.com/boringstack-xyz/boringstack.git")
-    ).toBe("boringstack-xyz/boringstack");
-    expect(repoSlugOf("git@github.com:boringstack-xyz/boringstack.git")).toBe(
-      "boringstack-xyz/boringstack"
+    expect(repoSlugOf("https://github.com/rkhomchenko/lendlog.git")).toBe(
+      "rkhomchenko/lendlog"
     );
-    expect(repoSlugOf("https://github.com/boringstack-xyz/boringstack")).toBe(
-      "boringstack-xyz/boringstack"
+    expect(repoSlugOf("git@github.com:rkhomchenko/lendlog.git")).toBe(
+      "rkhomchenko/lendlog"
+    );
+    expect(repoSlugOf("https://github.com/rkhomchenko/lendlog")).toBe(
+      "rkhomchenko/lendlog"
     );
   });
 

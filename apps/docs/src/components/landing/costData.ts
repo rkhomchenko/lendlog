@@ -49,7 +49,7 @@ export const tiers: Tier[] = [
   },
 ];
 
-export type ColumnId = "boringstack" | "paas" | "saas";
+export type ColumnId = "lendlog" | "paas" | "saas";
 
 export interface CostColumn {
   id: ColumnId;
@@ -62,8 +62,8 @@ export interface CostColumn {
 
 export const columns: CostColumn[] = [
   {
-    id: "boringstack",
-    label: "BoringStack",
+    id: "lendlog",
+    label: "Lendlog",
     shorthand: "VPS + Cloudflare + B2",
     costs: { side: 5, early: 8, growth: 16, scale: 35 },
     tradeOff: "You own the box. You own the pager.",

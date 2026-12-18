@@ -1,6 +1,6 @@
 # infra/k3s: Kubernetes / GitOps deployment target
 
-A portable, opinionated way to ship BoringStack to any ArgoCD-managed
+A portable, opinionated way to ship Lendlog to any ArgoCD-managed
 k3s/Kubernetes cluster. This is the cluster alternative to the single-host
 [`infra/compose`](../compose) and [`infra/bootstrap`](../bootstrap) targets.
 Pick the one that fits; you don't need all three.
@@ -13,14 +13,14 @@ runs in one namespace with HA, autoscaling, and TLS.
 ## Domain split
 
 The public site (`apps/site`, static Astro) answers on the apex domain
-(`boringstack.example.com`) so it can be indexed. The authenticated app answers
-on `app.boringstack.example.com`: the UI at `/` and the API at `/api` and
+(`lendlog.example.com`) so it can be indexed. The authenticated app answers
+on `app.lendlog.example.com`: the UI at `/` and the API at `/api` and
 `/health`. Set `FRONTEND_URL` and the UI's public URL to the app origin. The
 site makes no API calls, so `ALLOWED_ORIGINS` does not change. Both hosts are on
 the one certificate in `overlays/prod/certificate.yaml`, and the site's
 build-time values live in `overlays/prod/site-build.env`.
 
-> This target is Compose-first BoringStack's opt-in cluster path. It is kept in
+> This target is Compose-first Lendlog's opt-in cluster path. It is kept in
 > its own `infra/k3s/` subtree precisely so it never blurs the simpler Compose
 > deployment flow.
 
@@ -52,17 +52,17 @@ The target cluster must provide these (all common, operator-installable):
 ## The knobs to edit (per fork)
 
 1. Rebrand. `scripts/rename-project.sh <project> <ghcr-owner> <domain>` from the
-   repo root rewrites every `boringstack` / `boringstack-api` / `boringstack-ui`
-   / `boringstack-xyz` token across the repo, including these manifests.
-2. Domain. Replace `boringstack.example.com` (and
-   `glitchtip.boringstack.example.com`) in `overlays/prod/ingress.yaml`,
+   repo root rewrites every `lendlog` / `lendlog-api` / `lendlog-ui`
+   / `rkhomchenko` token across the repo, including these manifests.
+2. Domain. Replace `lendlog.example.com` (and
+   `glitchtip.lendlog.example.com`) in `overlays/prod/ingress.yaml`,
    `certificate.yaml`, and `glitchtip/`.
 3. ClusterIssuer. Set `issuerRef.name` in `overlays/prod/certificate.yaml` to
    the DNS-01 issuer for your zone (`kubectl get clusterissuer`). See
    [the issuer pitfall](#clusterissuer-pitfall) below.
 4. StorageClass. Uncomment/set `storageClass` in `base/postgres/cluster.yaml` and
    `base/valkey/statefulset.yaml` if you don't want the cluster default.
-5. Repo URL. Set `source.repoURL` in `argocd/boringstack-prod.yaml` to your fork,
+5. Repo URL. Set `source.repoURL` in `argocd/lendlog-prod.yaml` to your fork,
    and add it to ArgoCD as a repo credential.
 6. Public UI settings. `VITE_PUBLIC_URL`, `VITE_SENTRY_DSN` and
    `VITE_VAPID_PUBLIC_KEY` and `VITE_GA_MEASUREMENT_ID` (optional, empty turns
@@ -82,15 +82,15 @@ sync.
 
 ## Secrets
 
-Workloads only ever read two k8s Secrets, `boringstack-secrets` (app env) and
-`ghcr-registry-secret` (GHCR pull), plus the CNPG-generated `boringstack-db-app`
-(`DATABASE_URL`) and `boringstack-db-ca` (the CNPG CA, `ca.crt`). How those get
+Workloads only ever read two k8s Secrets, `lendlog-secrets` (app env) and
+`ghcr-registry-secret` (GHCR pull), plus the CNPG-generated `lendlog-db-app`
+(`DATABASE_URL`) and `lendlog-db-ca` (the CNPG CA, `ca.crt`). How those get
 populated is the swappable component in `overlays/prod/secrets/`:
 
 - `vault` (default). Vault + Vault Secrets Operator. Seed KV-v2 paths
-  `secret/boringstack`, `secret/boringstack-registry` (and `secret/boringstack-backup`
-  for backups), and bind a Vault role `boringstack-prod-role` to the
-  `boringstack-prod/default` ServiceAccount. The VSO secrets set `excludeRaw`, so
+  `secret/lendlog`, `secret/lendlog-registry` (and `secret/lendlog-backup`
+  for backups), and bind a Vault role `lendlog-prod-role` to the
+  `lendlog-prod/default` ServiceAccount. The VSO secrets set `excludeRaw`, so
   the `_raw` Vault response is not added as one JSON env var.
 - `sealed`. Bitnami SealedSecrets (commit encrypted manifests). See its README.
 - `plain`. Kustomize `secretGenerator` over a gitignored `secret.env`. See its README.
@@ -98,19 +98,19 @@ populated is the swappable component in `overlays/prod/secrets/`:
 Swap by editing the one active line under `# Secrets backend (pick ONE)` in
 `overlays/prod/kustomization.yaml`.
 
-### App secret keys (`boringstack-secrets`)
+### App secret keys (`lendlog-secrets`)
 
 The authoritative key list is the api's env validator, documented on the
-[Environment variables](https://boringstack.xyz/reference/env-vars/) reference.
+[Environment variables](https://lendlog.xyz/reference/env-vars/) reference.
 Populate from there rather than copying a list that drifts. The k3s-specific
 points:
 
 - `DATABASE_URL` is injected by CloudNativePG, so it is NOT a key here.
-- `DATABASE_SSL_CA` is injected from `boringstack-db-ca`, so it is not a key here
+- `DATABASE_SSL_CA` is injected from `lendlog-db-ca`, so it is not a key here
   either. The API and the migration Job verify the database certificate against
   it. Leave `DATABASE_SSL_REJECT_UNAUTHORIZED` at its default (`true`).
 - `VALKEY_PASSWORD` is shared: the api, GlitchTip, and the Valkey StatefulSet's
-  `--requirepass` all read it. Valkey reads it from its own `boringstack-valkey`
+  `--requirepass` all read it. Valkey reads it from its own `lendlog-valkey`
   Secret, so editing other app keys does not restart Valkey.
 - The GlitchTip overlay needs `GLITCHTIP_SECRET_KEY` plus `GLITCHTIP_SUPERUSER_EMAIL`
   / `GLITCHTIP_SUPERUSER_PASSWORD` (and optional `GLITCHTIP_EMAIL_URL`).
@@ -126,8 +126,8 @@ this target. On every push to `main` that touches the app or this target, it:
 1. Waits, up to 45 minutes, for every applicable push workflow at the same
    commit to succeed. Missing, cancelled, failed and timed-out checks block the
    release. A newer `main` commit supersedes an older one.
-2. Builds four **candidate** images for that commit: `boringstack-api`,
-   `boringstack-migrations`, `boringstack-ui` and `boringstack-site`, tagged
+2. Builds four **candidate** images for that commit: `lendlog-api`,
+   `lendlog-migrations`, `lendlog-ui` and `lendlog-site`, tagged
    `candidate-<sha>`. Nothing moves `latest` or `sha-*` for this target.
 3. Only after all four builds succeed, makes **one** commit that pins all four
    digests in `overlays/prod/kustomization.yaml`. A failed or interrupted build
@@ -183,13 +183,13 @@ data it writes lands on a live database. For that reason:
 
   ```bash
   SHA=<promoted source commit>
-  kubectl -n boringstack-prod run superuser-bootstrap --rm -i --restart=Never \
-    --image=ghcr.io/boringstack-xyz/boringstack-migrations:candidate-$SHA \
-    --overrides='{"spec":{"serviceAccountName":"api","nodeSelector":{"kubernetes.io/arch":"amd64"},"imagePullSecrets":[{"name":"ghcr-registry-secret"}],"containers":[{"name":"superuser-bootstrap","image":"ghcr.io/boringstack-xyz/boringstack-migrations:candidate-'"$SHA"'","envFrom":[{"secretRef":{"name":"boringstack-secrets"}}],"env":[{"name":"NODE_ENV","value":"production"},{"name":"DATABASE_URL","valueFrom":{"secretKeyRef":{"name":"boringstack-db-app","key":"uri"}}},{"name":"DATABASE_SSL_CA","valueFrom":{"secretKeyRef":{"name":"boringstack-db-ca","key":"ca.crt"}}}]}]}}' \
+  kubectl -n lendlog-prod run superuser-bootstrap --rm -i --restart=Never \
+    --image=ghcr.io/rkhomchenko/lendlog-migrations:candidate-$SHA \
+    --overrides='{"spec":{"serviceAccountName":"api","nodeSelector":{"kubernetes.io/arch":"amd64"},"imagePullSecrets":[{"name":"ghcr-registry-secret"}],"containers":[{"name":"superuser-bootstrap","image":"ghcr.io/rkhomchenko/lendlog-migrations:candidate-'"$SHA"'","envFrom":[{"secretRef":{"name":"lendlog-secrets"}}],"env":[{"name":"NODE_ENV","value":"production"},{"name":"DATABASE_URL","valueFrom":{"secretKeyRef":{"name":"lendlog-db-app","key":"uri"}}},{"name":"DATABASE_SSL_CA","valueFrom":{"secretKeyRef":{"name":"lendlog-db-ca","key":"ca.crt"}}}]}]}}' \
     -- bun run db:seed
   ```
 
-  It needs `SUPERUSER_EMAIL` and `SUPERUSER_PASSWORD` in `boringstack-secrets`.
+  It needs `SUPERUSER_EMAIL` and `SUPERUSER_PASSWORD` in `lendlog-secrets`.
   It creates the admin only if that user does not exist. Without those values it
   does nothing, and users can sign up instead.
 - A from-scratch rebuild of reference data is also a one-off run of the seed
@@ -200,7 +200,7 @@ data it writes lands on a live database. For that reason:
 1. Rebrand and edit the knobs above.
 2. Populate secrets via your chosen backend.
 3. Register with ArgoCD, either:
-   - `kubectl apply -f infra/k3s/argocd/boringstack-prod.yaml`, or
+   - `kubectl apply -f infra/k3s/argocd/lendlog-prod.yaml`, or
    - add `argocd/app-of-apps-registration.example.yaml` to your app-of-apps repo.
 4. Complete [activation](#activation-required-before-the-first-release).
 5. Merge to `main`. The release workflow publishes the four candidates and
@@ -223,7 +223,7 @@ kubectl kustomize infra/k3s/overlays/prod | head
 bun test infra/k3s/tests scripts/release
 
 # Live
-kubectl -n boringstack-prod get pods
+kubectl -n lendlog-prod get pods
 curl -sI https://app.<domain>/health    # 200 from the api
 curl -sI https://app.<domain>/          # 200 from the ui (SPA)
 curl -sI https://<domain>/              # 200 from the public site
@@ -251,16 +251,16 @@ kubectl apply -k infra/k3s/overlays/admin
   LAN or a VPN):
 
   ```bash
-  kubectl -n boringstack-prod port-forward svc/admin 8080:8080
+  kubectl -n lendlog-prod port-forward svc/admin 8080:8080
   # then open http://127.0.0.1:8080
   ```
 
 - **Who the operator is.** `admin-api` resolves one platform admin at boot
   (`users.is_platform_admin = true`). Set `ADMIN_OPERATOR_USER_ID` in
-  `boringstack-secrets` when more than one exists. It aborts when the choice is
+  `lendlog-secrets` when more than one exists. It aborts when the choice is
   ambiguous. Restart `admin-api` after you change platform admins.
 - **Trust assumption.** Anyone who can reach the dashboard acts as the operator.
-  The protection is network reach plus the request guard (`x-boringstack-admin`,
+  The protection is network reach plus the request guard (`x-lendlog-admin`,
   same-origin only). Do not publish the Service.
 
 ## Runtime notes

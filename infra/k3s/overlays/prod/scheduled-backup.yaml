@@ -3,10 +3,10 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
 metadata:
-  name: boringstack-db-scheduled
-  namespace: boringstack-prod
+  name: lendlog-db-scheduled
+  namespace: lendlog-prod
 spec:
   schedule: "0 0 */4 * * *"
   backupOwnerReference: self
   cluster:
-    name: boringstack-db
+    name: lendlog-db

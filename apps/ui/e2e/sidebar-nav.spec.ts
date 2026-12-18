@@ -11,7 +11,7 @@ test.describe("Sidebar navigation", () => {
     const sidebar = page.getByTestId("app-sidebar").first();
 
     await expect(sidebar).toBeVisible();
-    await expect(sidebar.getByText(/boringstack/i)).toBeVisible();
+    await expect(sidebar.getByText(/lendlog/i)).toBeVisible();
   });
 
   test("sidebar links navigate to each protected route", async ({

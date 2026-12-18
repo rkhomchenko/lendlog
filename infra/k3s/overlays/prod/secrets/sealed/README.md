@@ -10,27 +10,27 @@ decrypts committed `SealedSecret` manifests into real `Secret`s in-cluster.
 2. Author the three Secrets this stack needs, then seal them:
 
    ```bash
-   # App env -> boringstack-secrets (one key per env var)
-   kubectl create secret generic boringstack-secrets \
-     --namespace boringstack-prod \
+   # App env -> lendlog-secrets (one key per env var)
+   kubectl create secret generic lendlog-secrets \
+     --namespace lendlog-prod \
      --from-literal=JWT_SECRET="$(openssl rand -base64 48)" \
      --from-literal=MFA_ENCRYPTION_KEY="$(openssl rand -base64 32)" \
      --from-literal=VALKEY_PASSWORD="$(openssl rand -base64 24)" \
      --from-literal=GLITCHTIP_SECRET_KEY="$(openssl rand -base64 50)" \
      # ...all other keys from infra/k3s/README.md... \
      --dry-run=client -o yaml \
-     | kubeseal --format yaml > boringstack-secrets.sealedsecret.yaml
+     | kubeseal --format yaml > lendlog-secrets.sealedsecret.yaml
 
    # Valkey reads its password from its own Secret; use the same value.
-   kubectl create secret generic boringstack-valkey \
-     --namespace boringstack-prod \
+   kubectl create secret generic lendlog-valkey \
+     --namespace lendlog-prod \
      --from-literal=VALKEY_PASSWORD="<same as above>" \
      --dry-run=client -o yaml \
-     | kubeseal --format yaml > boringstack-valkey.sealedsecret.yaml
+     | kubeseal --format yaml > lendlog-valkey.sealedsecret.yaml
 
    # GHCR pull creds -> ghcr-registry-secret
    kubectl create secret docker-registry ghcr-registry-secret \
-     --namespace boringstack-prod \
+     --namespace lendlog-prod \
      --docker-server=ghcr.io \
      --docker-username=<github-user> \
      --docker-password=<github-pat-read:packages> \

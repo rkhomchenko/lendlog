@@ -11,7 +11,7 @@
 # this file (and backend.hcl) stay safe to keep on disk. The bucket name and
 # account id are not secrets, but backend.hcl is gitignored anyway.
 
-bucket = "boringstack-tfstate"
+bucket = "lendlog-tfstate"
 key    = "bootstrap/terraform.tfstate"
 
 endpoints = {

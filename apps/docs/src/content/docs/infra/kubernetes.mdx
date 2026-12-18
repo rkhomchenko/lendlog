@@ -7,12 +7,12 @@ description: Optional GitOps deployment target for any ArgoCD-managed k3s/Kubern
 [`infra/compose`](/infra/overview/) and [OpenTofu/Hetzner](/topics/provisioning-with-tofu/)
 paths. Pick the one that fits your operating model; you don't need all three.
 
-It ships BoringStack to any ArgoCD-managed k3s/Kubernetes cluster as GitOps: push
+It ships Lendlog to any ArgoCD-managed k3s/Kubernetes cluster as GitOps: push
 code, one release workflow builds the API, migration and UI images and pins their
 digests together, and ArgoCD syncs that set. The whole app runs in one namespace
 with HA, autoscaling, and TLS.
 
-BoringStack is Compose-first on purpose, so this target lives in its own
+Lendlog is Compose-first on purpose, so this target lives in its own
 `infra/k3s/` subtree and is entirely opt-in. It never sits in the default deploy
 path.
 
@@ -59,8 +59,8 @@ ServiceMonitor and Grafana dashboards) and your chosen secrets backend.
 
 ## Secrets are pluggable
 
-Every workload reads two plain k8s Secrets, `boringstack-secrets` (app env) and
-`ghcr-registry-secret` (GHCR pull), plus the CNPG-generated `boringstack-db-app`
+Every workload reads two plain k8s Secrets, `lendlog-secrets` (app env) and
+`ghcr-registry-secret` (GHCR pull), plus the CNPG-generated `lendlog-db-app`
 that carries `DATABASE_URL`. The manifests never reference Vault directly, so how
 those Secrets are produced is a swappable Kustomize component under
 `overlays/prod/secrets/`:

@@ -2,28 +2,28 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: api
-  namespace: boringstack
+  namespace: lendlog
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: api-role
-  namespace: boringstack
+  namespace: lendlog
 rules:
   - apiGroups: [""]
     resources: ["secrets"]
     verbs: ["get"]
-    resourceNames: ["boringstack-secrets", "boringstack-db-app"]
+    resourceNames: ["lendlog-secrets", "lendlog-db-app"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: api-rolebinding
-  namespace: boringstack
+  namespace: lendlog
 subjects:
   - kind: ServiceAccount
     name: api
-    namespace: boringstack
+    namespace: lendlog
 roleRef:
   kind: Role
   name: api-role

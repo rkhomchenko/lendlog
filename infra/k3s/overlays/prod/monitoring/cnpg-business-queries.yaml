@@ -17,13 +17,13 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: boringstack-db-business-metrics
+  name: lendlog-db-business-metrics
   labels:
     # Tells CNPG to reload the queries when this ConfigMap changes.
     cnpg.io/reload: ""
 data:
   queries: |
-    boringstack_signups_daily:
+    lendlog_signups_daily:
       query: |
         SELECT to_char(u.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS day,
                count(*) AS users
@@ -31,7 +31,7 @@ data:
         WHERE u.created_at >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC' - interval '89 days'
         GROUP BY 1
       primary: true
-      target_databases: ["boringstack"]
+      target_databases: ["lendlog"]
       metrics:
         - day:
             usage: "LABEL"
@@ -40,7 +40,7 @@ data:
             usage: "GAUGE"
             description: "Accounts created on this day (last 90 days)"
 
-    boringstack_active_users:
+    lendlog_active_users:
       query: |
         SELECT count(DISTINCT al.user_id) FILTER (WHERE al.created_at >= now() - interval '1 day') AS last_1d,
                count(DISTINCT al.user_id) FILTER (WHERE al.created_at >= now() - interval '7 days') AS last_7d,
@@ -50,7 +50,7 @@ data:
           AND al.user_id IS NOT NULL
           AND al.action IN ('auth.login_success', 'auth.oauth_login', 'auth.mfa_login_success')
       primary: true
-      target_databases: ["boringstack"]
+      target_databases: ["lendlog"]
       metrics:
         - last_1d:
             usage: "GAUGE"
@@ -62,7 +62,7 @@ data:
             usage: "GAUGE"
             description: "Distinct users who signed in during the last 30 days"
 
-    boringstack_account_plans:
+    lendlog_account_plans:
       query: |
         SELECT p.name AS plan, ap.status AS status, ap.source AS source, count(*) AS accounts
         FROM billing.account_plans ap
@@ -70,7 +70,7 @@ data:
         WHERE ap.revoked_at IS NULL
         GROUP BY 1, 2, 3
       primary: true
-      target_databases: ["boringstack"]
+      target_databases: ["lendlog"]
       metrics:
         - plan:
             usage: "LABEL"
@@ -85,7 +85,7 @@ data:
             usage: "GAUGE"
             description: "Accounts currently holding this plan"
 
-    boringstack_churn_daily:
+    lendlog_churn_daily:
       # Approximation: updated_at on a canceled row is the day it was last
       # written, which for a cancellation is the day it was canceled.
       query: |
@@ -96,7 +96,7 @@ data:
           AND ap.updated_at >= date_trunc('day', now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC' - interval '89 days'
         GROUP BY 1
       primary: true
-      target_databases: ["boringstack"]
+      target_databases: ["lendlog"]
       metrics:
         - day:
             usage: "LABEL"
@@ -105,13 +105,13 @@ data:
             usage: "GAUGE"
             description: "Paid subscriptions canceled on this day (last 90 days, approximate)"
 
-    boringstack_stripe_webhooks:
+    lendlog_stripe_webhooks:
       query: |
         SELECT swe.type AS type, count(*) AS events
         FROM billing.stripe_webhook_events swe
         GROUP BY 1
       primary: true
-      target_databases: ["boringstack"]
+      target_databases: ["lendlog"]
       metrics:
         - type:
             usage: "LABEL"

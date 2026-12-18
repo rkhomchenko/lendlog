@@ -11,7 +11,7 @@ import {
 } from "../../helpers/db";
 
 const PASSWORD = "Hunter2Strong!";
-const ROBOT_DOMAIN = "robot.boringstack.invalid";
+const ROBOT_DOMAIN = "robot.lendlog.invalid";
 
 const findAuthCookie = (setCookies: readonly string[]): string => {
   const raw = setCookies.find((value) => value.startsWith("auth_token="));

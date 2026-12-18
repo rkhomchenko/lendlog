@@ -23,7 +23,7 @@ export function StackFlowSection() {
         </div>
         <div className="bs-repo-workspace">
           <div className="bs-repo-tree" aria-label="Explore repository layers">
-            <div className="bs-repo-root">⌂ boringstack/</div>
+            <div className="bs-repo-root">⌂ lendlog/</div>
             {stackLayers.map((item, index) => (
               <button
                 key={item.path}

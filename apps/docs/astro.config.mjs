@@ -92,7 +92,7 @@ function lastmodForUrl(absoluteUrl) {
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://boringstack.xyz",
+  site: "https://lendlog.xyz",
   /*
    * Fully static build. Every page in this Starlight site is
    * prerendered at build time and served by Cloudflare Pages as
@@ -132,7 +132,7 @@ export default defineConfig({
       autoTheme: true,
       mermaidConfig: {
         // Clean vector look: sharper, "futuristic" reads better than rough.js sketch
-        // for the BoringStack brand. CSS in custom.css adds neon glow + gradient
+        // for the Lendlog brand. CSS in custom.css adds neon glow + gradient
         // border chrome on top of the mermaid output.
         look: "classic",
         flowchart: {
@@ -171,7 +171,7 @@ export default defineConfig({
           clusterBkg: "rgba(0, 210, 211, 0.04)",
           clusterBorder: "rgba(0, 210, 211, 0.38)",
 
-          // Primary palette: cyan, the BoringStack accent.
+          // Primary palette: cyan, the Lendlog accent.
           primaryColor: "rgba(0, 210, 211, 0.14)",
           primaryBorderColor: "#00d2d3",
           primaryTextColor: "#eef2f9",
@@ -230,7 +230,7 @@ export default defineConfig({
       },
     }),
     starlight({
-      title: "BoringStack",
+      title: "Lendlog",
       description:
         "The AI-agent-first, production-grade SaaS template, with its own software factory: an isolated stack per agent, a verify gate agents cannot skip, and remote agents you steer from a phone. Auth, billing, queues, email and observability already wired, with the architecture enforced by lint and CI. MIT, open source.",
       favicon: "/favicon.svg",
@@ -279,30 +279,30 @@ export default defineConfig({
          * leakage on every build, so none of this can regress silently.
          */
         starlightLlmsTxt({
-          projectName: "BoringStack",
+          projectName: "Lendlog",
           description:
-            "A production-grade full-stack template: Bun + Elysia API, React + Vite SPA, Postgres, Valkey, Docker Compose, OpenTofu. Built to be set up by an agent. Run `curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project <name>`. The architecture is enforced rather than documented: 18 custom ESLint plugins, 56 repo-level lint rules, ACL and OpenAPI drift gates, and a multi-tenant scoping rule that refuses an unscoped query. Wrong-shaped code fails the build instead of shipping. MIT.",
-          details: `Start at https://boringstack.xyz/agents.md. It has the setup command, the health checks, and the invariants an agent must not break, on one page.
+            "A production-grade full-stack template: Bun + Elysia API, React + Vite SPA, Postgres, Valkey, Docker Compose, OpenTofu. Built to be set up by an agent. Run `curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project <name>`. The architecture is enforced rather than documented: 18 custom ESLint plugins, 56 repo-level lint rules, ACL and OpenAPI drift gates, and a multi-tenant scoping rule that refuses an unscoped query. Wrong-shaped code fails the build instead of shipping. MIT.",
+          details: `Start at https://lendlog.xyz/agents.md. It has the setup command, the health checks, and the invariants an agent must not break, on one page.
 
-The full config surface is machine-readable at https://boringstack.xyz/scaffold-manifest.json: every field with its kind, per-STACK defaults, the services each toggle spawns, and the secrets each one requires. Read it instead of guessing at env vars.
+The full config surface is machine-readable at https://lendlog.xyz/scaffold-manifest.json: every field with its kind, per-STACK defaults, the services each toggle spawns, and the secrets each one requires. Read it instead of guessing at env vars.
 
 \`bun run check\` is the oracle. If anything in these docs disagrees with what it reports, the lint config wins.`,
           optionalLinks: [
             {
               label: "Agent guide",
-              url: "https://boringstack.xyz/agents.md",
+              url: "https://lendlog.xyz/agents.md",
               description:
                 "setup command, health checks and the invariants, on one page",
             },
             {
               label: "Installer",
-              url: "https://boringstack.xyz/install.sh",
+              url: "https://lendlog.xyz/install.sh",
               description:
                 "preflight, scaffold, rename, boot, health check; never prompts, --json for machine-readable progress",
             },
             {
               label: "Scaffold manifest",
-              url: "https://boringstack.xyz/scaffold-manifest.json",
+              url: "https://lendlog.xyz/scaffold-manifest.json",
               description:
                 "machine-readable config surface: toggles, defaults, spawned services, required secrets",
             },
@@ -315,7 +315,7 @@ The full config surface is machine-readable at https://boringstack.xyz/scaffold-
             "index*",
             "quickstart*",
             "before-you-build*",
-            "architecture/why-boringstack*",
+            "architecture/why-lendlog*",
             "architecture/stack*",
             "architecture/lint-as-contract*",
             "reference/commands*",
@@ -407,7 +407,7 @@ The full config surface is machine-readable at https://boringstack.xyz/scaffold-
           tag: "meta",
           attrs: {
             property: "og:image",
-            content: "https://boringstack.xyz/og-image.png",
+            content: "https://lendlog.xyz/og-image.png",
           },
         },
         {
@@ -423,7 +423,7 @@ The full config surface is machine-readable at https://boringstack.xyz/scaffold-
           attrs: {
             property: "og:image:alt",
             content:
-              "BoringStack: point your agent at this stack. An AI-agent-first, production-grade SaaS template with its own software factory, and auth, billing, queues, email and observability already wired. MIT, open source.",
+              "Lendlog: point your agent at this stack. An AI-agent-first, production-grade SaaS template with its own software factory, and auth, billing, queues, email and observability already wired. MIT, open source.",
           },
         },
         {
@@ -432,13 +432,13 @@ The full config surface is machine-readable at https://boringstack.xyz/scaffold-
         },
         {
           tag: "meta",
-          attrs: { property: "og:site_name", content: "BoringStack" },
+          attrs: { property: "og:site_name", content: "Lendlog" },
         },
         {
           tag: "meta",
           attrs: {
             property: "og:url",
-            content: "https://boringstack.xyz/",
+            content: "https://lendlog.xyz/",
           },
         },
         {
@@ -449,7 +449,7 @@ The full config surface is machine-readable at https://boringstack.xyz/scaffold-
           tag: "meta",
           attrs: {
             name: "twitter:image",
-            content: "https://boringstack.xyz/og-image.png",
+            content: "https://lendlog.xyz/og-image.png",
           },
         },
         {
@@ -457,7 +457,7 @@ The full config surface is machine-readable at https://boringstack.xyz/scaffold-
           attrs: {
             name: "twitter:image:alt",
             content:
-              "BoringStack: point your agent at this stack. An AI-agent-first, production-grade SaaS template with its own software factory, and auth, billing, queues, email and observability already wired. MIT, open source.",
+              "Lendlog: point your agent at this stack. An AI-agent-first, production-grade SaaS template with its own software factory, and auth, billing, queues, email and observability already wired. MIT, open source.",
           },
         },
         {
@@ -581,12 +581,12 @@ The full config surface is machine-readable at https://boringstack.xyz/scaffold-
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/boringstack-xyz",
+          href: "https://github.com/rkhomchenko",
         },
       ],
       editLink: {
         baseUrl:
-          "https://github.com/boringstack-xyz/boringstack/edit/main/apps/docs/",
+          "https://github.com/rkhomchenko/lendlog/edit/main/apps/docs/",
       },
       lastUpdated: true,
       sidebar: [
@@ -609,8 +609,8 @@ The full config surface is machine-readable at https://boringstack.xyz/scaffold-
               link: "/skills/first-feature-tutorial/",
             },
             {
-              label: "Why BoringStack",
-              link: "/architecture/why-boringstack/",
+              label: "Why Lendlog",
+              link: "/architecture/why-lendlog/",
             },
             { label: "Deployment", link: "/topics/deployment/" },
           ],

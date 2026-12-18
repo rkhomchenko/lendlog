@@ -127,7 +127,7 @@ const readCore = (source: EnvSource) => ({
   ADMIN_PORT: toInt(source.ADMIN_PORT, 7340, "ADMIN_PORT"),
   ADMIN_OPERATOR_USER_ID: source.ADMIN_OPERATOR_USER_ID ?? "",
   LOG_LEVEL: source.LOG_LEVEL ?? "info",
-  APP_NAME: source.APP_NAME ?? "API Template",
+  APP_NAME: source.APP_NAME ?? "Lendlog",
 });
 
 const readDatabase = (source: EnvSource) => ({
@@ -225,12 +225,12 @@ const readSentry = (source: EnvSource) => ({
 
 const readOpenTelemetry = (source: EnvSource) => ({
   OTEL_EXPORTER_OTLP_ENDPOINT: source.OTEL_EXPORTER_OTLP_ENDPOINT ?? "",
-  OTEL_SERVICE_NAME: source.OTEL_SERVICE_NAME ?? "boringstack-api",
+  OTEL_SERVICE_NAME: source.OTEL_SERVICE_NAME ?? "lendlog-api",
 });
 
 const readEmail = (source: EnvSource) => ({
   EMAIL_PROVIDER: source.EMAIL_PROVIDER ?? "cloudflare",
-  EMAIL_FROM: source.EMAIL_FROM ?? "noreply@example.com",
+  EMAIL_FROM: source.EMAIL_FROM ?? "noreply@lendlog.example",
   EMAIL_REPLY_TO: source.EMAIL_REPLY_TO ?? "",
   EMAIL_TEMPLATES_DIR: source.EMAIL_TEMPLATES_DIR ?? "",
   CLOUDFLARE_ACCOUNT_ID: source.CLOUDFLARE_ACCOUNT_ID ?? "",
@@ -415,7 +415,7 @@ const checkOrigins = (env: Env): string[] => {
 
   /*
    * Empty ALLOWED_ORIGINS is valid in production: it signals a same-origin
-   * deployment (BoringStack's default, Traefik path-routes /api/* on the
+   * deployment (Lendlog's default, Traefik path-routes /api/* on the
    * same host that serves the SPA). The CORS middleware is then not mounted.
    * If it IS set, every entry must be HTTPS and not a wildcard.
    */

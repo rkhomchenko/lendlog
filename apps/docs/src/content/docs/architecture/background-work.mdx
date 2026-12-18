@@ -3,7 +3,7 @@ title: Background work
 description: Email, notifications, and BullMQ jobs inside the API. Ready on day one, with a clear path when a piece needs its own process.
 ---
 
-Products need work off the HTTP critical path: email, notifications, retries. BoringStack puts that work in the API with BullMQ on Valkey, shared queue patterns, and dispatch helpers. You ship events and mail without standing up a separate job platform first.
+Products need work off the HTTP critical path: email, notifications, retries. Lendlog puts that work in the API with BullMQ on Valkey, shared queue patterns, and dispatch helpers. You ship events and mail without standing up a separate job platform first.
 
 ## What ships
 
@@ -52,5 +52,5 @@ Keep job shapes and contracts stable (payload types, idempotency rules) so API p
 ## Related
 
 - [Queues](/api/queues/)
-- [Why BoringStack](/architecture/why-boringstack/)
+- [Why Lendlog](/architecture/why-lendlog/)
 - [Lint as the contract](/architecture/lint-as-contract/)

@@ -1,4 +1,4 @@
-# osv-scanner accepted-risk allowlist for the boringstack-xyz docs
+# osv-scanner accepted-risk allowlist for the rkhomchenko docs
 # site (Astro Starlight static-site generator).
 #
 # Risk surface: this repo builds a static documentation site (HTML/CSS/JS

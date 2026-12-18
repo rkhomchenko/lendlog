@@ -4,7 +4,7 @@
 #
 # Single-binary mode: all the Tempo components (distributor, ingester,
 # compactor, querier, query-frontend) run in one process. Fine for a
-# single-host BoringStack deployment; scale-out is a separate
+# single-host Lendlog deployment; scale-out is a separate
 # (Kubernetes-shaped) story.
 
 stream_over_http_enabled: true

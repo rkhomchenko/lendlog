@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { useStatusPage } from "./StatusPage.hooks";
 
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: () => "BoringStack" })
+  useTranslation: () => ({ t: () => "Lendlog" })
 }));
 
 describe("useStatusPage", () => {
@@ -13,6 +13,6 @@ describe("useStatusPage", () => {
       useStatusPage({ metaTitle: "Link expired" })
     );
 
-    expect(result.current.documentTitle).toBe("Link expired · BoringStack");
+    expect(result.current.documentTitle).toBe("Link expired · Lendlog");
   });
 });

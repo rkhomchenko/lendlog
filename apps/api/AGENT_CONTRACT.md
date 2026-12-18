@@ -87,12 +87,12 @@ tolerate.
 Configured in [eslint.config.js](eslint.config.js). Plugins ship from
 [`@boring-stack-pkg/eslint-plugin-*`](https://www.npmjs.com/org/boring-stack-pkg)
 on npm; their source and release flow live at
-[`boringstack-xyz/eslint-plugins`](https://github.com/boringstack-xyz/eslint-plugins).
+[`rkhomchenko/eslint-plugins`](https://github.com/rkhomchenko/eslint-plugins).
 
 ## Quick pointers
 
 - Canonical modules: `src/api/auth/`, `src/api/users/`, `src/api/billing/`.
-- Add a lint-meta rule → implement `IMetaRule` under `scripts/lint-meta/rules/<category>/`, register in `registry.ts`, run `bun run generate:lint-meta-docs`, test in `tests/lint-meta/`, then refresh boringstack docs data via `.github` `bun run generate:docs-data`.
+- Add a lint-meta rule → implement `IMetaRule` under `scripts/lint-meta/rules/<category>/`, register in `registry.ts`, run `bun run generate:lint-meta-docs`, test in `tests/lint-meta/`, then refresh lendlog docs data via `.github` `bun run generate:docs-data`.
 - Throw `ApiErrors.*`, never `new Error(...)`.
 - A schema checks shape, not content. Before storing text a person typed, run
   `sanitizeText`; before comparing an identifier (email, slug, handle), run

@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: api-migrations
-  namespace: boringstack
+  namespace: lendlog
   annotations:
     # A Sync hook at wave -1 runs after the database (wave -2) exists and
     # before the API Deployment (wave 0). It runs on every sync, so it must
@@ -42,7 +42,7 @@ spec:
             sizeLimit: 256Mi
       containers:
         - name: migrate
-          image: ghcr.io/boringstack-xyz/boringstack-migrations:latest
+          image: ghcr.io/rkhomchenko/lendlog-migrations:latest
           imagePullPolicy: Always
           # ENTRYPOINT is dumb-init. The migrations image also runs
           # `bun run db:migrate` by default; this is explicit on purpose.
@@ -61,14 +61,14 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-db-app
+                  name: lendlog-db-app
                   key: uri
             # Same CA as the API runtime client, so drizzle-kit verifies the
             # CNPG server certificate the same way (src/lib/postgres/connection.ts).
             - name: DATABASE_SSL_CA
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-db-ca
+                  name: lendlog-db-ca
                   key: ca.crt
           securityContext:
             allowPrivilegeEscalation: false

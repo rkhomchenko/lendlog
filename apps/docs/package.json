@@ -1,9 +1,9 @@
 {
-  "name": "boringstack-docs",
+  "name": "lendlog-docs",
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "boringstack.xyz docs site for the BoringStack project. Astro Starlight, deployed via Cloudflare Pages.",
+  "description": "lendlog.xyz docs site for the Lendlog project. Astro Starlight, deployed via Cloudflare Pages.",
   "engines": {
     "node": ">=24.0.0",
     "bun": "1.4.5"

@@ -1,30 +1,30 @@
-* @agjs
+* @rkhomchenko
 
-/.github/ @agjs
-/AGENTS.md @agjs
-/scripts/ @agjs
+/.github/ @rkhomchenko
+/AGENTS.md @rkhomchenko
+/scripts/ @rkhomchenko
 
-/apps/ui/AGENT_CONTRACT.md @agjs
-/apps/ui/AGENTS.md @agjs
-/apps/ui/AGENT_REVIEW.md @agjs
-/apps/ui/SECURITY.md @agjs
-/apps/ui/eslint.config.mjs @agjs
-/apps/ui/tsconfig.json @agjs
-/apps/ui/vite.config.ts @agjs
-/apps/ui/playwright.config.ts @agjs
-/apps/ui/.lighthouserc.json @agjs
-/apps/ui/.size-limit.json @agjs
-/apps/ui/scripts/lint-meta/ @agjs
-/apps/ui/src/lib/ @agjs
-/apps/ui/src/app/ @agjs
-/apps/ui/src/lib/api/schema.d.ts @agjs
+/apps/ui/AGENT_CONTRACT.md @rkhomchenko
+/apps/ui/AGENTS.md @rkhomchenko
+/apps/ui/AGENT_REVIEW.md @rkhomchenko
+/apps/ui/SECURITY.md @rkhomchenko
+/apps/ui/eslint.config.mjs @rkhomchenko
+/apps/ui/tsconfig.json @rkhomchenko
+/apps/ui/vite.config.ts @rkhomchenko
+/apps/ui/playwright.config.ts @rkhomchenko
+/apps/ui/.lighthouserc.json @rkhomchenko
+/apps/ui/.size-limit.json @rkhomchenko
+/apps/ui/scripts/lint-meta/ @rkhomchenko
+/apps/ui/src/lib/ @rkhomchenko
+/apps/ui/src/app/ @rkhomchenko
+/apps/ui/src/lib/api/schema.d.ts @rkhomchenko
 
-/apps/api/AGENT_CONTRACT.md @agjs
-/apps/api/AGENTS.md @agjs
-/apps/api/SECURITY.md @agjs
-/apps/api/eslint.config.mjs @agjs
-/apps/api/src/config/ @agjs
-/apps/api/src/lib/ @agjs
+/apps/api/AGENT_CONTRACT.md @rkhomchenko
+/apps/api/AGENTS.md @rkhomchenko
+/apps/api/SECURITY.md @rkhomchenko
+/apps/api/eslint.config.mjs @rkhomchenko
+/apps/api/src/config/ @rkhomchenko
+/apps/api/src/lib/ @rkhomchenko
 
-/infra/compose/compose/docker-compose.yml @agjs
-/infra/bootstrap/ @agjs
+/infra/compose/compose/docker-compose.yml @rkhomchenko
+/infra/bootstrap/ @rkhomchenko

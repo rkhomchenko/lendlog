@@ -10,7 +10,7 @@ import pluginSonarjs from "eslint-plugin-sonarjs";
 import pluginUnicorn from "eslint-plugin-unicorn";
 
 // Custom architectural plugins, published from
-// https://github.com/boringstack-xyz/eslint-plugins
+// https://github.com/rkhomchenko/eslint-plugins
 import pluginAuditLog from "@boring-stack-pkg/eslint-plugin-audit-log";
 import pluginBullmq from "@boring-stack-pkg/eslint-plugin-bullmq";
 import pluginCacheKeys from "@boring-stack-pkg/eslint-plugin-cache-keys";

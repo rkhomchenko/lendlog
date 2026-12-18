@@ -2,7 +2,7 @@
 title: "Hello world: an example article"
 description: "A placeholder article showing the blog format. Replace or delete it before launch."
 publishedAt: 2026-10-01
-author: "BoringStack team"
+author: "Lendlog team"
 draft: false
 ---
 

@@ -9,7 +9,7 @@
  * agent asked to "set this up", and it was previously reachable only by
  * cloning, and named after a tool that lives in a different repository.
  *
- * Serving it at https://boringstack.xyz/scaffold-manifest.json makes it the
+ * Serving it at https://lendlog.xyz/scaffold-manifest.json makes it the
  * public agent contract, of which tsforge is one consumer.
  *
  * Copied rather than duplicated by hand, with a --check mode wired into

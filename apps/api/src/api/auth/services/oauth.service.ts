@@ -115,7 +115,7 @@ export class OAuthAuthService {
        * Refuse to issue a session for a user the provider didn't
        * verify: without this guard, an attacker who controls an
        * unverified-email account at an OAuth provider could grab a
-       * BoringStack session for the same address. Keep the user row
+       * Lendlog session for the same address. Keep the user row
        * and the link (so the next verified callback completes the
        * upgrade) and surface a distinct error to the route.
        */

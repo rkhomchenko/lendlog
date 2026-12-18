@@ -8,7 +8,7 @@ cluster's existing [kube-prometheus-stack](https://github.com/prometheus-communi
   1. The ServiceMonitor carries whatever label your Prometheus
      `serviceMonitorSelector` matches (often `release: <helm-release>`), or the
      stack is installed with `serviceMonitorSelectorNilUsesHelmValues=false`.
-  2. Prometheus is allowed to discover ServiceMonitors in `boringstack-prod`
+  2. Prometheus is allowed to discover ServiceMonitors in `lendlog-prod`
      (its `serviceMonitorNamespaceSelector` must match this namespace).
 
 - Database and business metrics. `podmonitor.yaml` scrapes the CloudNativePG
@@ -19,11 +19,11 @@ cluster's existing [kube-prometheus-stack](https://github.com/prometheus-communi
 
   | Metric | What it counts |
   | ------ | -------------- |
-  | `cnpg_boringstack_signups_daily_users` | Accounts created per UTC day (90 days) |
-  | `cnpg_boringstack_active_users_last_{1d,7d,30d}` | Distinct users with a successful sign-in |
-  | `cnpg_boringstack_account_plans_accounts` | Paid or granted plans by plan, status and source |
-  | `cnpg_boringstack_churn_daily_canceled` | Subscriptions canceled per UTC day (approximate) |
-  | `cnpg_boringstack_stripe_webhooks_events` | Stored Stripe webhook events by type |
+  | `cnpg_lendlog_signups_daily_users` | Accounts created per UTC day (90 days) |
+  | `cnpg_lendlog_active_users_last_{1d,7d,30d}` | Distinct users with a successful sign-in |
+  | `cnpg_lendlog_account_plans_accounts` | Paid or granted plans by plan, status and source |
+  | `cnpg_lendlog_churn_daily_canceled` | Subscriptions canceled per UTC day (approximate) |
+  | `cnpg_lendlog_stripe_webhooks_events` | Stored Stripe webhook events by type |
 
   Only aggregates leave the database. The exporter's role is granted specific
   columns in `apps/api/drizzle/0002_metrics_exporter_grants.sql`. It cannot read
@@ -35,9 +35,9 @@ cluster's existing [kube-prometheus-stack](https://github.com/prometheus-communi
 - Logs. Promtail/Alloy in the cluster already scrapes pod stdout by
   namespace/pod labels; no per-app manifest needed. The pods log to stdout.
 
-- Dashboards. `dashboards/boringstack-business.json` ("Business metrics") is
+- Dashboards. `dashboards/lendlog-business.json` ("Business metrics") is
   generated into a ConfigMap by `kustomization.yaml` on every render, so it needs
-  no copy step. The other BoringStack Grafana dashboards live in
+  no copy step. The other Lendlog Grafana dashboards live in
   `infra/compose/compose/grafana/dashboards/`. To auto-import them into the
   cluster Grafana (sidecar discovery), copy the JSON files into
   `./dashboards/` here and uncomment the `configMapGenerator` in
@@ -46,7 +46,7 @@ cluster's existing [kube-prometheus-stack](https://github.com/prometheus-communi
 
   ```bash
   mkdir -p dashboards
-  cp ../../../../compose/compose/grafana/dashboards/boringstack-*.json dashboards/
+  cp ../../../../compose/compose/grafana/dashboards/lendlog-*.json dashboards/
   ```
 
   (We don't reference the compose tree directly because ArgoCD/kustomize block
