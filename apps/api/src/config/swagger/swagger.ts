@@ -3,7 +3,7 @@ import { swagger } from "@elysiajs/swagger";
 export const swaggerConfig = swagger({
   documentation: {
     info: {
-      title: "API Template",
+      title: "Lendlog",
       version: "0.1.0",
       description:
         "Bun + Elysia + Drizzle starter API. Replace this description with your project.",

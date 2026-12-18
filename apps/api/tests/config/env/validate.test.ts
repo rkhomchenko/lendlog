@@ -469,7 +469,7 @@ describe("validateEnv", () => {
     testEnv.ALLOWED_ORIGINS = "";
     testEnv.EMAIL_PROVIDER = "resend";
     testEnv.RESEND_API_KEY = "rk_test";
-    testEnv.EMAIL_FROM = "noreply@boringstack.test";
+    testEnv.EMAIL_FROM = "noreply@lendlog.test";
     testEnv.QUEUES_ENABLED = "false";
     testEnv.VALKEY_PASSWORD = "secret";
     applyProdDefaults(testEnv);
@@ -490,7 +490,7 @@ describe("validateEnv", () => {
   /*
    * `example.com` is the canonical placeholder sender domain. Build the address by
    * interpolation so the scaffold's rebranding step (rename-project.sh rewrites the
-   * literal `noreply@example.com` → the real project domain) can't turn this fixture
+   * literal `noreply@lendlog.example` → the real project domain) can't turn this fixture
    * into a genuine domain and silently defeat the assertion. The bare `example.com`
    * token is not a rename target, so the fixture survives scaffolding intact.
    */
@@ -519,7 +519,7 @@ describe("validateEnv", () => {
   });
 
   it("allows the same placeholder address in development", () => {
-    testEnv.EMAIL_FROM = "noreply@example.com";
+    testEnv.EMAIL_FROM = "noreply@lendlog.example";
     expect(() => validateEnv(testEnv)).not.toThrow();
   });
 

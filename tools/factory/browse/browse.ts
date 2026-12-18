@@ -30,7 +30,7 @@ import {
 } from "./browse.playwright";
 
 /** The reserved domain the API treats as the robot's; these accounts can receive no mail. */
-export const TEST_EMAIL_DOMAIN = "robot.boringstack.invalid";
+export const TEST_EMAIL_DOMAIN = "robot.lendlog.invalid";
 
 const REACHABLE_TIMEOUT_MS = 10_000;
 

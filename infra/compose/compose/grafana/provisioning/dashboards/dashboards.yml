@@ -26,7 +26,7 @@
 apiVersion: 1
 
 providers:
-  - name: "boringstack"
+  - name: "lendlog"
     orgId: 1
     folder: ""
     type: file

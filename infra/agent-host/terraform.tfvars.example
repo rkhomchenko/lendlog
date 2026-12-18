@@ -3,4 +3,4 @@
 enabled         = true
 ssh_public_key  = "ssh-ed25519 AAAA... operator@laptop"
 ssh_allowed_ips = ["203.0.113.10/32"] # your office or home address
-repo_url        = "https://github.com/boringstack-xyz/boringstack.git"
+repo_url        = "https://github.com/rkhomchenko/lendlog.git"

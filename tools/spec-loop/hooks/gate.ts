@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /*
  * PreToolUse gate for the Solo Spec Loop, rewritten in TypeScript so a
- * BoringStack fork does not need Python on the dev machine. Mirrors the
+ * Lendlog fork does not need Python on the dev machine. Mirrors the
  * stdlib-only Python original at solo_spec_gate.py 1:1:
  *
  *   - Walk up from cwd looking for `.specs/next.md`. Stop at the first

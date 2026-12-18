@@ -1,6 +1,6 @@
 # Contributing
 
-BoringStack is a monorepo. Each app has its own contributor guide with the
+Lendlog is a monorepo. Each app has its own contributor guide with the
 patterns and lint rules specific to that surface:
 
 - [apps/api/CONTRIBUTING.md](apps/api/CONTRIBUTING.md) — Elysia routes,
@@ -77,6 +77,6 @@ scoping on every query that touches an account-scoped table.
 ## Reporting bugs
 
 Open an issue at
-[github.com/boringstack-xyz/boringstack/issues](https://github.com/boringstack-xyz/boringstack/issues).
+[github.com/rkhomchenko/lendlog/issues](https://github.com/rkhomchenko/lendlog/issues).
 Security issues go through the [SECURITY.md](SECURITY.md) flow, not the
 public tracker.

@@ -44,7 +44,7 @@ const totpCode = (secretBase32: string, offsetMs = 0): string =>
 test.describe.configure({ mode: "serial" });
 
 test.describe("Member", () => {
-  /* TODO(@boringstack/maintainers): not debt, a setting: runs wherever SYNTHETIC_CHECK_SECRET is set (docs/operations/production-verification.md). */
+  /* TODO(@lendlog/maintainers): not debt, a setting: runs wherever SYNTHETIC_CHECK_SECRET is set (docs/operations/production-verification.md). */
   test.skip(
     robotConfig.secret === undefined,
     "SYNTHETIC_CHECK_SECRET is not set, so the robot cannot verify its sign-up"
@@ -204,7 +204,7 @@ test.describe("Member", () => {
     );
     const billingOn = capabilities.features.billing.enabled;
 
-    /* TODO(@boringstack/maintainers): not debt, a setting: a product may run without billing (BILLING_ENABLED off, as on the PR stack). */
+    /* TODO(@lendlog/maintainers): not debt, a setting: a product may run without billing (BILLING_ENABLED off, as on the PR stack). */
     test.skip(!billingOn, "billing is off on this stack");
     await visit(page, "/account/billing");
     await expect(
@@ -213,7 +213,7 @@ test.describe("Member", () => {
   });
 
   test("is offered checkout on billing, and Stripe opens", async () => {
-    /* TODO(@boringstack/maintainers): not debt, a setting: only production has a real Stripe to open. */
+    /* TODO(@lendlog/maintainers): not debt, a setting: only production has a real Stripe to open. */
     test.skip(
       !robotConfig.liveServices,
       "ROBOT_LIVE_SERVICES is not true: no real Stripe here"

@@ -38,9 +38,9 @@ PROFILE_ARGS=()
 # shared Postgres/Valkey volumes the api test gate then depends on, so tests
 # hit an empty schema ("audit.audit_log does not exist"). A dedicated project
 # means `down -v` can only ever drop smoke's own volumes. dev/prod keep the
-# docker-compose.yml `name:` (boringstack-infra).
+# docker-compose.yml `name:` (lendlog-infra).
 if [[ "$STACK" == "smoke" ]]; then
-  COMPOSE_ARGS+=(-p boringstack-smoke)
+  COMPOSE_ARGS+=(-p lendlog-smoke)
 fi
 
 # Observability + GlitchTip default to ON for dev and prod, you can't build

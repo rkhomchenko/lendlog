@@ -2,7 +2,7 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: redirect-https
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   redirectScheme:
     scheme: https
@@ -12,7 +12,7 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: rate-limit
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   rateLimit:
     average: 100
@@ -23,7 +23,7 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: security-headers
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   headers:
     stsSeconds: 31536000

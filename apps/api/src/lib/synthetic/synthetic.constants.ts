@@ -6,7 +6,7 @@
  * verification link is never delivered, and only a caller holding
  * SYNTHETIC_CHECK_SECRET can verify the address another way.
  */
-export const SYNTHETIC_EMAIL_DOMAIN = "robot.boringstack.invalid";
+export const SYNTHETIC_EMAIL_DOMAIN = "robot.lendlog.invalid";
 
 /** Header carrying SYNTHETIC_CHECK_SECRET on the robot-only routes. */
 export const SYNTHETIC_SECRET_HEADER = "x-synthetic-secret";

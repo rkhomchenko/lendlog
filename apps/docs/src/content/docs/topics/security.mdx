@@ -1,6 +1,6 @@
 ---
 title: Security pipeline
-description: BoringStack ships a layered security pipeline (CI gates, agent skills, repo-settings drift detection, project-aware review skill) running on every PR and on a weekly cron.
+description: Lendlog ships a layered security pipeline (CI gates, agent skills, repo-settings drift detection, project-aware review skill) running on every PR and on a weekly cron.
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -36,7 +36,7 @@ Both honor `osv-scanner.toml` for accepted-risk allowlisting. Every ignored CVE 
 
 ### security-sast (Semgrep)
 
-Runs OWASP and JavaScript rule packs plus repo-specific rules from `.semgrep/`. Findings upload as SARIF to GitHub Code Scanning. Custom rules catch BoringStack-specific footguns: `new Function`-style template eval, logger payloads that include PII, raw SQL string concatenation.
+Runs OWASP and JavaScript rule packs plus repo-specific rules from `.semgrep/`. Findings upload as SARIF to GitHub Code Scanning. Custom rules catch Lendlog-specific footguns: `new Function`-style template eval, logger payloads that include PII, raw SQL string concatenation.
 
 **Verify:** run `semgrep --config=p/owasp-top-ten --config=.semgrep src/` locally. It should match the workflow output.
 
@@ -172,7 +172,7 @@ When the `ignoreUntil` passes, CI fails on the next run. The discipline is "ever
 
 ## What this doesn't replace
 
-This pipeline is designed specifically for the BoringStack template surface. It doesn't replace:
+This pipeline is designed specifically for the Lendlog template surface. It doesn't replace:
 
 - Penetration testing before a production launch
 - Threat modeling for novel surface area you add on top

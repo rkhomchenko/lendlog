@@ -42,7 +42,7 @@ resource "cloudflare_dns_record" "apex_a" {
   content = var.server_ip
   proxied = true
   ttl     = 1 # auto when proxied
-  comment = "BoringStack apex (managed by OpenTofu)"
+  comment = "Lendlog apex (managed by OpenTofu)"
 }
 
 resource "cloudflare_dns_record" "apex_aaaa" {
@@ -52,7 +52,7 @@ resource "cloudflare_dns_record" "apex_aaaa" {
   content = var.server_ip6
   proxied = true
   ttl     = 1
-  comment = "BoringStack apex (managed by OpenTofu)"
+  comment = "Lendlog apex (managed by OpenTofu)"
 }
 
 resource "cloudflare_dns_record" "app_a" {
@@ -62,7 +62,7 @@ resource "cloudflare_dns_record" "app_a" {
   content = var.server_ip
   proxied = true
   ttl     = 1
-  comment = "BoringStack app (managed by OpenTofu)"
+  comment = "Lendlog app (managed by OpenTofu)"
 }
 
 resource "cloudflare_dns_record" "app_aaaa" {
@@ -72,7 +72,7 @@ resource "cloudflare_dns_record" "app_aaaa" {
   content = var.server_ip6
   proxied = true
   ttl     = 1
-  comment = "BoringStack app (managed by OpenTofu)"
+  comment = "Lendlog app (managed by OpenTofu)"
 }
 
 resource "cloudflare_dns_record" "www_cname" {
@@ -135,7 +135,7 @@ resource "cloudflare_zone_setting" "security_header" {
 
 resource "cloudflare_ruleset" "www_redirect" {
   zone_id     = var.zone_id
-  name        = "boringstack-redirects"
+  name        = "lendlog-redirects"
   description = "Redirect www.${var.domain} to apex and HTTP to HTTPS (managed by OpenTofu)"
   kind        = "zone"
   phase       = "http_request_dynamic_redirect"
@@ -213,7 +213,7 @@ resource "cloudflare_ruleset" "bot_block" {
   count = var.enable_bot_blocking ? 1 : 0
 
   zone_id     = var.zone_id
-  name        = "boringstack-bot-block"
+  name        = "lendlog-bot-block"
   description = "Block common bot/scanner probe paths at the edge (managed by OpenTofu)"
   kind        = "zone"
   phase       = "http_request_firewall_custom"
@@ -244,7 +244,7 @@ resource "cloudflare_ruleset" "auth_rate_limit" {
   count = var.enable_auth_rate_limit ? 1 : 0
 
   zone_id     = var.zone_id
-  name        = "boringstack-auth-rate-limit"
+  name        = "lendlog-auth-rate-limit"
   description = "Rate-limit /api/auth/* at the edge (managed by OpenTofu)"
   kind        = "zone"
   phase       = "http_ratelimit"
@@ -279,7 +279,7 @@ resource "cloudflare_ruleset" "edge_cache" {
   count = var.enable_edge_cache ? 1 : 0
 
   zone_id     = var.zone_id
-  name        = "boringstack-cache"
+  name        = "lendlog-cache"
   description = "Edge-cache hashed assets; bypass the API (managed by OpenTofu)"
   kind        = "zone"
   phase       = "http_request_cache_settings"

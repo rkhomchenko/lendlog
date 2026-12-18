@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# BoringStack agent host bootstrap. Runs once from cloud-init, and again by
+# Lendlog agent host bootstrap. Runs once from cloud-init, and again by
 # hand: sudo bash /opt/agent-host/agent-host.sh. Idempotent.
 #
 # Installs Bun (pinned), gh, Claude Code for the agent user, clones the
@@ -28,7 +28,7 @@ source "$CONFIG"
 : "${BUN_VERSION:?missing BUN_VERSION}"
 
 AGENT_HOME="/home/$AGENT_USER"
-CHECKOUT="$AGENT_HOME/boringstack"
+CHECKOUT="$AGENT_HOME/lendlog"
 
 # ---------------------------------------------------------------- the user
 # The agent user is not root. Docker group membership is root-equivalent on

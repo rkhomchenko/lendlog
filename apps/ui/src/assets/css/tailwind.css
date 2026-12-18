@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Brand parity with boringstack.xyz (docs site custom.css).
+ * Brand parity with lendlog.xyz (docs site custom.css).
  * Light: primary #15803d · background #f7f8f4
  * Dark:  primary #4ade80 · accent-strong #86efac · ink #052e16
  * All colors via CSS variables: no `dark:` Tailwind variants (AGENT_CONTRACT).

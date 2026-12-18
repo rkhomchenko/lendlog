@@ -2,7 +2,7 @@
 /*
  * Build-time OG image generator.
  *
- * Renders a 1200x630 BoringStack-branded PNG to `public/og-image.png`.
+ * Renders a 1200x630 Lendlog-branded PNG to `public/og-image.png`.
  * The image is what LinkedIn / Twitter / Slack / iMessage scrape when
  * the URL is shared: without it the preview is the bare title and
  * description, which reads as "nothing made this".
@@ -100,7 +100,7 @@ function buildSvg() {
       font-weight="800"
       fill="${PALETTE.text}"
       letter-spacing="-0.8"
-    >BoringStack</text>
+    >Lendlog</text>
   </g>
 
   <!-- Headline (anti-rebuilding hook, plays on the product name) -->
@@ -149,7 +149,7 @@ function buildSvg() {
     font-size="20"
     font-weight="600"
     fill="${PALETTE.accent}"
-  >boringstack.xyz</text>
+  >lendlog.xyz</text>
 </svg>
   `.trim();
 }

@@ -112,7 +112,7 @@ resource "hcloud_server" "main" {
   }
 
   labels = {
-    role    = "boringstack"
+    role    = "lendlog"
     managed = "opentofu"
   }
 

@@ -51,7 +51,7 @@ services:
 
   site:
     profiles: [prod]
-    image: ${SITE_IMAGE:-ghcr.io/${IMAGE_OWNER:-boringstack-xyz}/${SITE_IMAGE_NAME:-boringstack-site}:${SITE_IMAGE_TAG:-latest}}
+    image: ${SITE_IMAGE:-ghcr.io/${IMAGE_OWNER:-rkhomchenko}/${SITE_IMAGE_NAME:-lendlog-site}:${SITE_IMAGE_TAG:-latest}}
     build:
       context: ../../../apps/site
       dockerfile: Dockerfile
@@ -73,7 +73,7 @@ services:
       - "traefik.http.routers.site.tls=true"
       - "traefik.http.routers.site.tls.certresolver=myresolver"
       - "traefik.http.services.site.loadbalancer.server.port=8080"
-      - "traefik.http.routers.site.middlewares=boringstack-security-headers,boringstack-compress"
+      - "traefik.http.routers.site.middlewares=lendlog-security-headers,lendlog-compress"
       - "traefik.docker.network=frontend"
     restart: unless-stopped
     logging:

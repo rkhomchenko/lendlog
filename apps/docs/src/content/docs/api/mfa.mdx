@@ -64,7 +64,7 @@ same 30-second window.
 
 Three additive columns on `auth.users` plus one new table for
 recovery codes. See
-[`apps/api/src/clients/postgres/schema/auth.schema.ts`](https://github.com/boringstack-xyz/boringstack/tree/main/apps/api/src/clients/postgres/schema/auth.schema.ts)
+[`apps/api/src/clients/postgres/schema/auth.schema.ts`](https://github.com/rkhomchenko/lendlog/tree/main/apps/api/src/clients/postgres/schema/auth.schema.ts)
 for the column definitions and types; the migration is baked into
 `0000_modern_chameleon.sql`.
 
@@ -141,10 +141,10 @@ a follow-up "who turned this off?" investigation has a paper trail.
 
 ## Source
 
-- [`apps/api/src/api/auth/services/mfa.service.ts`](https://github.com/boringstack-xyz/boringstack/tree/main/apps/api/src/api/auth/services/mfa.service.ts), the service.
-- [`apps/api/src/api/auth/mfa.routes.ts`](https://github.com/boringstack-xyz/boringstack/tree/main/apps/api/src/api/auth/mfa.routes.ts), the HTTP layer.
-- [`apps/api/src/lib/crypto/aes-gcm.utils.ts`](https://github.com/boringstack-xyz/boringstack/tree/main/apps/api/src/lib/crypto/aes-gcm.utils.ts), the secret encryption.
-- [`apps/ui/src/features/accounts/components/SettingsPage/MfaSection/`](https://github.com/boringstack-xyz/boringstack/tree/main/apps/ui/src/features/accounts/components/SettingsPage/MfaSection), the SPA settings card.
+- [`apps/api/src/api/auth/services/mfa.service.ts`](https://github.com/rkhomchenko/lendlog/tree/main/apps/api/src/api/auth/services/mfa.service.ts), the service.
+- [`apps/api/src/api/auth/mfa.routes.ts`](https://github.com/rkhomchenko/lendlog/tree/main/apps/api/src/api/auth/mfa.routes.ts), the HTTP layer.
+- [`apps/api/src/lib/crypto/aes-gcm.utils.ts`](https://github.com/rkhomchenko/lendlog/tree/main/apps/api/src/lib/crypto/aes-gcm.utils.ts), the secret encryption.
+- [`apps/ui/src/features/accounts/components/SettingsPage/MfaSection/`](https://github.com/rkhomchenko/lendlog/tree/main/apps/ui/src/features/accounts/components/SettingsPage/MfaSection), the SPA settings card.
 
 ## Related
 

@@ -18,7 +18,7 @@ mounts `/api/v1/admin`, and `tests/config/app/admin-app.test.ts` proves it.
 `src/middleware/admin-request-guard.ts` runs on every request:
 
 - Reads outside `/api/v1/admin` (health, the OpenAPI document) pass.
-- Admin reads need `x-boringstack-admin: 1` and no cross-site
+- Admin reads need `x-lendlog-admin: 1` and no cross-site
   `sec-fetch-site`.
 - Writes also need a JSON body, so a plain form never reaches a handler.
 

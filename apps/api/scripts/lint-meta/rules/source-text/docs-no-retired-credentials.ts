@@ -13,7 +13,7 @@ const RETIRED_CREDENTIALS = [
   "admin123456",
   "admin / change-me",
   "password123",
-  "demo@example.com / password123",
+  "demo@lendlog.example / password123",
 ] as const;
 
 const DOC_EXTENSIONS = new Set([".md", ".mdx"]);

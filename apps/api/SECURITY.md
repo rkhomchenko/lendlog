@@ -44,7 +44,7 @@ rest) are stated in the root [`AGENTS.md`](../../AGENTS.md).
   failure is logged as `auth.jwt.revoke_check_failed` /
   `auth.jwt.revoke_user_check_failed` — alert on those events.
 - `ALLOWED_ORIGINS` is **optional**. Empty = same-origin deployment
-  (BoringStack's default) and CORS is not mounted. When set in
+  (Lendlog's default) and CORS is not mounted. When set in
   production, every entry must be HTTPS with no wildcards.
 - ESLint blocks `process.env.X` outside `src/config/env/**` and
   catches typos against the schema (`env-access` plugin).
@@ -78,7 +78,7 @@ fails. The weekly cron exists so this surfaces even when no one pushes.
 
 ## Repo settings hardening
 
-The `main` branch on the BoringStack monorepo enforces:
+The `main` branch on the Lendlog monorepo enforces:
 
 - Signed commits (configure your local signing before pushing)
 - Linear history (squash-merges only)
@@ -97,7 +97,7 @@ copy-pasteable fix commands — no auto-apply.
 `.claude/settings.json` declares the Trail of Bits and Ghost Security
 plugin marketplaces. The `/security-review` skill at
 `.claude/skills/security-review/SKILL.md` orchestrates those generic skills and
-adds BoringStack invariants:
+adds Lendlog invariants:
 
 - ACL coverage on every account-scoped table
 - Stripe webhook idempotency on `stripe_event_id`

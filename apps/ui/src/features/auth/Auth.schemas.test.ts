@@ -53,7 +53,7 @@ describe("userSchema", () => {
     expect(
       userSchema.safeParse({
         id: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-        email: "demo@example.com",
+        email: "demo@lendlog.example",
         firstName: "Demo",
         lastName: "User",
         emailVerified: true
@@ -76,7 +76,7 @@ describe("userSchema", () => {
   it("does NOT include platform-admin status in the public user shape — that lives server-side only", () => {
     const result = userSchema.safeParse({
       id: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-      email: "demo@example.com",
+      email: "demo@lendlog.example",
       firstName: "Demo",
       lastName: "User",
       emailVerified: true

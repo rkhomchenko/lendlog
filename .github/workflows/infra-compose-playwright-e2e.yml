@@ -57,7 +57,7 @@ jobs:
           {
             echo ""
             echo "# Playwright E2E only — never use these in real deployments."
-            echo "SUPERUSER_EMAIL=demo@example.com"
+            echo "SUPERUSER_EMAIL=demo@lendlog.example"
             echo "SUPERUSER_PASSWORD=password123"
           } >> .env
 

@@ -12,7 +12,7 @@ variable "hetzner_api_token" {
 
 variable "name" {
   type        = string
-  default     = "boringstack-agent-host"
+  default     = "lendlog-agent-host"
   description = "Server name, and the prefix for the SSH key and firewall."
 }
 
@@ -52,7 +52,7 @@ variable "agent_user" {
 
 variable "repo_url" {
   type        = string
-  description = "HTTPS git URL of the BoringStack repository the agent user clones."
+  description = "HTTPS git URL of the Lendlog repository the agent user clones."
 }
 
 variable "bun_version" {

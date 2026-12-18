@@ -90,7 +90,7 @@ describe("lifecycleService.candidates (welcome-follow-up)", () => {
     }
 
     await seedUser({
-      email: "robot-7@robot.boringstack.invalid",
+      email: "robot-7@robot.lendlog.invalid",
     });
     await seedUser({ email: "admin@example.com", admin: true });
     await seedUser({ email: "unverified@example.com", verified: false });

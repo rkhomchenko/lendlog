@@ -24,7 +24,7 @@ type IStory = StoryObj<typeof ProfilePage>;
 const baseMe: IMe = {
   user: {
     id: "u1",
-    email: "demo@example.com",
+    email: "demo@lendlog.example",
     firstName: "Ada",
     lastName: "Lovelace",
     emailVerified: true,

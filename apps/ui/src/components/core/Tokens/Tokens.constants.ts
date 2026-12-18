@@ -1,5 +1,5 @@
 export const TOKENS_EYEBROW = "Design tokens";
-export const TOKENS_TITLE = "Brand parity with boringstack.xyz";
+export const TOKENS_TITLE = "Brand parity with lendlog.xyz";
 export const TOKENS_DESCRIPTION =
   "Every color flows through these CSS variables. The two themes swap tokens; components never reference a theme directly.";
 

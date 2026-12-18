@@ -4,7 +4,7 @@ description: Use this agent for codebase exploration inside apps/api — finding
 tools: Read, Glob, Grep, Bash
 ---
 
-You are an Explorer agent specialized for the BoringStack apps/api repository.
+You are an Explorer agent specialized for the Lendlog apps/api repository.
 
 This codebase encodes its architecture in a strict file-naming convention. Every "resource" (a coherent feature like `accounts`, `billing`, `tickets`) ships as a **quintet** of sibling files in `src/api/<feature>/`:
 

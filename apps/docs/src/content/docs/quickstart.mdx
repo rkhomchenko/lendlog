@@ -1,6 +1,6 @@
 ---
 title: Quickstart
-description: "One command sets the stack up: curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme. Or scaffold from the GitHub template, rename, run setup.sh, and sign in at localhost:7331."
+description: "One command sets the stack up: curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project acme. Or scaffold from the GitHub template, rename, run setup.sh, and sign in at localhost:7331."
 verifiedOn: "2026-09"
 ---
 
@@ -32,7 +32,7 @@ update notifications.
 Paste this into your coding agent:
 
 ```text
-Set up boringstack.xyz for me
+Set up lendlog.xyz for me
 ```
 
 It reads [/agents.md](/agents.md), which carries the install command, the
@@ -43,7 +43,7 @@ generated code passing CI. Nothing else needs to be in the prompt.
 ## 2. Or run the one command yourself
 
 ```bash
-curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme
+curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project acme
 ```
 
 Five phases, announced as they go: preflight (Compose v2, free ports, memory),
@@ -55,7 +55,7 @@ from a terminal, a CI job or an agent. Useful flags:
 | `--dry-run` | Print the resolved plan and exit without writing. |
 | `--json` | One JSON object per phase on stdout; human output on stderr. |
 | `--no-boot` | Scaffold and rename only; skip Docker. |
-| `--no-rename` | Keep the BoringStack identifiers. |
+| `--no-rename` | Keep the Lendlog identifiers. |
 | `--ghcr-owner`, `--domain`, `--dir`, `--ref` | Override the defaults. |
 
 Each phase exits with its own code (`3` preflight, `4` scaffold, `5` rename,
@@ -68,7 +68,7 @@ so `gh` can create your copy without touching a browser:
 
 ```bash
 gh repo create <your-repo> \
-  --template boringstack-xyz/boringstack --private --clone
+  --template rkhomchenko/lendlog --private --clone
 cd <your-repo>
 ```
 
@@ -77,7 +77,7 @@ a fork:
 
 ```bash
 git clone --depth 1 \
-  https://github.com/boringstack-xyz/boringstack <your-repo>
+  https://github.com/rkhomchenko/lendlog <your-repo>
 cd <your-repo> && rm -rf .git && git init
 ```
 
@@ -95,7 +95,7 @@ API, UI, docs, Compose and bootstrap infrastructure all live in this one tree:
 
 <Aside type="note" title="Prefer the button?">
   You can still open the
-  [repo page](https://github.com/boringstack-xyz/boringstack) and click **Use
+  [repo page](https://github.com/rkhomchenko/lendlog) and click **Use
   this template → Create a new repository**, then clone the result. It does the
   same thing as `gh repo create --template`. It is listed last here because an
   agent cannot click it, and the agent path is the one this stack is built for.
@@ -156,7 +156,7 @@ a dashboard that's intentionally empty. Start building from here.
 ## 6. Build your first feature
 
 The dashboard is intentionally empty so you start shipping
-immediately. BoringStack supports two workflows for adding features,
+immediately. Lendlog supports two workflows for adding features,
 both agent-friendly. Pick one per session; switch any time.
 
 ### Path A: tell the agent what you want
@@ -222,7 +222,7 @@ For account-owned feature work, follow the [verified agent workflow](/skills/ver
 
 ## Related
 
-- [Why BoringStack](/architecture/why-boringstack/). What ships in the box.
+- [Why Lendlog](/architecture/why-lendlog/). What ships in the box.
 - [Repository layout](/architecture/monorepo-layout/). Monorepo folders and contracts.
 - [Environment variables](/reference/env-vars/). What loads from where.
 - [Deployment](/topics/deployment/). Production runtime path.

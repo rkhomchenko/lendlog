@@ -5,7 +5,7 @@ import { YAML } from "bun";
 // Service in its namespace unless the pod opts out. A new Service named `api`
 // or `admin` would otherwise become an env var the app might read as
 // configuration. Every pod that runs this repo's images must opt out.
-const FIRST_PARTY_IMAGE = "ghcr.io/boringstack-xyz/boringstack-";
+const FIRST_PARTY_IMAGE = "ghcr.io/rkhomchenko/lendlog-";
 const overlay = new URL("../overlays/prod", import.meta.url).pathname;
 const rendered = Bun.spawnSync(["kubectl", "kustomize", overlay]);
 if (rendered.exitCode !== 0) throw new Error(rendered.stderr.toString());

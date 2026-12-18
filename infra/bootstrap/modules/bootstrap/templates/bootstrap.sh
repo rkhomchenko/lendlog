@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# BoringStack first-boot bootstrap.
+# Lendlog first-boot bootstrap.
 #
 # Runs from cloud-init's runcmd after Docker is installed. Clones the monorepo,
 # drops the rendered compose/.env into infra/compose, and pulls the API + UI
@@ -11,14 +11,14 @@
 # Idempotent: re-running re-pulls the monorepo, pulls fresh images, and
 # brings the stack back up.
 # Safe to run by hand for debugging:
-#   bash -x /opt/boringstack/bootstrap.sh
+#   bash -x /opt/lendlog/bootstrap.sh
 
 set -euo pipefail
 
-LOG_PREFIX="[boringstack-bootstrap]"
-ROOT=/opt/boringstack
+LOG_PREFIX="[lendlog-bootstrap]"
+ROOT=/opt/lendlog
 ENV_FILE_SRC="$ROOT/compose.env"
-CONFIG_FILE=/etc/boringstack/config.json
+CONFIG_FILE=/etc/lendlog/config.json
 
 log() { echo "$LOG_PREFIX $*"; }
 
@@ -111,10 +111,10 @@ if [[ "$BACKUPS_ENABLED" == "true" ]]; then
     DEBIAN_FRONTEND=noninteractive apt-get install -y rclone
   fi
   # Cron entry: 03:15 daily, log into syslog.
-  CRON_LINE="15 3 * * * root RCLONE_REMOTE_NAME=$RCLONE_REMOTE_NAME RCLONE_REMOTE_PATH=$RCLONE_REMOTE_PATH BACKUP_RETENTION_DAYS=$BACKUP_RETENTION_DAYS $INFRA_DIR/scripts/backup-wrapper.example.sh 2>&1 | logger -t boringstack-backup"
-  echo "$CRON_LINE" > /etc/cron.d/boringstack-backup
-  chmod 0644 /etc/cron.d/boringstack-backup
-  log "Backup cron installed at /etc/cron.d/boringstack-backup. Configure rclone remotes with: rclone config"
+  CRON_LINE="15 3 * * * root RCLONE_REMOTE_NAME=$RCLONE_REMOTE_NAME RCLONE_REMOTE_PATH=$RCLONE_REMOTE_PATH BACKUP_RETENTION_DAYS=$BACKUP_RETENTION_DAYS $INFRA_DIR/scripts/backup-wrapper.example.sh 2>&1 | logger -t lendlog-backup"
+  echo "$CRON_LINE" > /etc/cron.d/lendlog-backup
+  chmod 0644 /etc/cron.d/lendlog-backup
+  log "Backup cron installed at /etc/cron.d/lendlog-backup. Configure rclone remotes with: rclone config"
 else
   log "Backups disabled (set backups_enabled=true + rclone vars in terraform.tfvars to enable)."
 fi

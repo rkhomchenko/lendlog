@@ -77,7 +77,7 @@ The lint rule is the mechanical guarantee. Defense-in-depth at the unit-test lay
 
 ## Runtime helpers
 
-See [`src/lib/acl/`](https://github.com/boringstack-xyz/boringstack/tree/main/apps/api/src/lib/acl) for the implementation. Key functions:
+See [`src/lib/acl/`](https://github.com/rkhomchenko/lendlog/tree/main/apps/api/src/lib/acl) for the implementation. Key functions:
 
 - `resolveActiveMembership(userId, accountId)`: Per-request DB lookup with 30s TTL. Confirms the JWT-claimed `(user, account)` pair still maps to an active membership.
 - `resolveFreshMembership(userId, accountId)`: Cache-bypassing variant for high-stakes calls (account deletion, ownership transfer, billing). Always refetches.

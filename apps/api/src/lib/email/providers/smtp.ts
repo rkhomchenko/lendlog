@@ -17,7 +17,7 @@ import {
 } from "../email.utils";
 
 /**
- * Plain SMTP provider. Primary use case in BoringStack is local development
+ * Plain SMTP provider. Primary use case in Lendlog is local development
  * against Mailpit (compose `WITH_MAILPIT=1`, SMTP on `mailpit:1025`), so
  * developers can iterate on email templates and inspect the rendered HTML
  * at http://localhost:8025 without sending real emails.

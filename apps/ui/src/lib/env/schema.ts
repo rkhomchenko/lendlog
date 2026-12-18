@@ -16,7 +16,7 @@ const measurementIdSchema = z
   .default("");
 
 export const envSchema = z.object({
-  VITE_APP_NAME: z.string().min(1).default("BoringStack"),
+  VITE_APP_NAME: z.string().min(1).default("Lendlog"),
   /*
    * Empty string = "use same-origin relative paths"; the dev server proxies
    * /api to VITE_API_PROXY_TARGET, and same-domain reverse proxies do the

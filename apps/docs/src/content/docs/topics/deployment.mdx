@@ -19,7 +19,7 @@ About thirty minutes of hands-on time on the first run.
 
 ## Choosing a target
 
-BoringStack ships three deploy paths. Pick one; you don't need all three.
+Lendlog ships three deploy paths. Pick one; you don't need all three.
 
 | Target | Best for | Guide |
 |---|---|---|
@@ -87,7 +87,7 @@ from the zone's overview page (right sidebar). You'll need both.
 Skip this if you already have an ed25519 keypair you want to use:
 
 ```bash
-ssh-keygen -t ed25519 -C "boringstack-vps" -f ~/.ssh/boringstack
+ssh-keygen -t ed25519 -C "lendlog-vps" -f ~/.ssh/lendlog
 ```
 
 ### Vault layout
@@ -110,8 +110,8 @@ Production/
     zone_id              ← from same
     account_id           ← from same
   SSH
-    public_key           ← contents of ~/.ssh/boringstack.pub
-    private_key          ← contents of ~/.ssh/boringstack
+    public_key           ← contents of ~/.ssh/lendlog.pub
+    private_key          ← contents of ~/.ssh/lendlog
   ACME
     email                ← real address; Let's Encrypt rejects example.com
 ```
@@ -143,7 +143,7 @@ works:
 - **Stripe keys**. Skip if you don't have a paid plan yet.
 - **Email provider keys**. [Cloudflare Email Service](/runbooks/cloudflare-email-setup/) is the cheapest path. Resend and SendGrid both work too.
 - **GHCR PAT**. Only needed if your fork's image packages are private. Public packages need no auth.
-- **Sentry / GlitchTip DSNs**. Only if you self-host away from BoringStack's bundled GlitchTip. Otherwise auto-wired at first dev boot.
+- **Sentry / GlitchTip DSNs**. Only if you self-host away from Lendlog's bundled GlitchTip. Otherwise auto-wired at first dev boot.
 
 ## 3. Provision
 
@@ -200,7 +200,7 @@ acme_email        = "op://Production/ACME/email"
 
 The nine required variables above are the same nine listed without
 defaults in
-[`terraform.tfvars.example`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/bootstrap/terraform.tfvars.example).
+[`terraform.tfvars.example`](https://github.com/rkhomchenko/lendlog/blob/main/infra/bootstrap/terraform.tfvars.example).
 Everything else has a default; the example file has the complete
 list with comments.
 
@@ -272,7 +272,7 @@ SITE_CONTACT_EMAIL=hello@your-domain.example
 SITE_IMAGE_TAG=v0.1.0
 ACME_EMAIL=op://Production/ACME/email
 
-# Your fork's GHCR org (lowercase). Defaults point at upstream boringstack.
+# Your fork's GHCR org (lowercase). Defaults point at upstream lendlog.
 IMAGE_OWNER=your-github-org
 # API_IMAGE_NAME=your-fork-api    # only if you renamed your fork's image packages
 # UI_IMAGE_NAME=your-fork-ui
@@ -304,10 +304,10 @@ CLOUDFLARE_EMAIL_API_TOKEN=op://Production/Cloudflare-Email/api_token
 locally with `op inject`, then `scp` both files to the VPS:
 
 ```bash
-# On the VPS first, so /opt/boringstack exists before you scp env files into it:
+# On the VPS first, so /opt/lendlog exists before you scp env files into it:
 ssh root@<vps-ipv4>
 curl -fsSL https://get.docker.com | sh
-git clone https://github.com/<you>/<your-fork> /opt/boringstack
+git clone https://github.com/<you>/<your-fork> /opt/lendlog
 exit
 ```
 
@@ -315,13 +315,13 @@ exit
 # Back on your laptop, inside your repo:
 op inject -i compose/.env.tpl          -o compose/.env
 op inject -i compose/api.prod.env.tpl  -o compose/api.prod.env
-scp compose/.env compose/api.prod.env  root@<vps-ipv4>:/opt/boringstack/infra/compose/compose/
+scp compose/.env compose/api.prod.env  root@<vps-ipv4>:/opt/lendlog/infra/compose/compose/
 ```
 
 ```bash
 # Back on the VPS, bring the stack up:
 ssh root@<vps-ipv4>
-cd /opt/boringstack/infra/compose/compose
+cd /opt/lendlog/infra/compose/compose
 STACK=prod ./scripts/compose-up.sh pull
 STACK=prod ./scripts/compose-up.sh up -d
 ```
@@ -366,9 +366,9 @@ env validator prints the exact missing or placeholder variable when
 it rejects boot, and Traefik's ACME loop logs every retry.
 
 ```bash
-docker compose -f /opt/boringstack/infra/compose/compose/docker-compose.yml ps
-docker logs boringstack-infra-api-1     2>&1 | tail -50
-docker logs boringstack-infra-traefik-1 2>&1 | grep -i acme
+docker compose -f /opt/lendlog/infra/compose/compose/docker-compose.yml ps
+docker logs lendlog-infra-api-1     2>&1 | tail -50
+docker logs lendlog-infra-traefik-1 2>&1 | grep -i acme
 ```
 
 If check 2 fails (the cert says Cloudflare instead of Let's Encrypt),
@@ -405,7 +405,7 @@ Anything under `infra/` (compose files, env changes, Tofu modules) is git-pulled
 
 ```bash
 ssh root@<vps>
-cd /opt/boringstack
+cd /opt/lendlog
 git pull
 cd infra/compose/compose
 STACK=prod ./scripts/compose-up.sh up -d
@@ -431,7 +431,7 @@ Apply the pin on the VPS:
 
 ```bash
 ssh root@<vps>
-cd /opt/boringstack/infra/compose/compose
+cd /opt/lendlog/infra/compose/compose
 echo "API_IMAGE_TAG=sha-abc1234" >> .env   # or UI_IMAGE_TAG, or both
 docker compose pull
 docker compose up -d

@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: admin-api
-  namespace: boringstack
+  namespace: lendlog
 spec:
   # One replica on purpose: the operator is resolved at boot and the admin API
   # is an internal tool, not a scaled service.
@@ -41,7 +41,7 @@ spec:
             capabilities:
               drop:
                 - ALL
-          image: ghcr.io/boringstack-xyz/boringstack-admin-api:latest
+          image: ghcr.io/rkhomchenko/lendlog-admin-api:latest
           imagePullPolicy: Always
           # Runs dist/admin.js, the bundle built alongside the public API.
           command: ["bun", "--no-install", "run", "dist/admin.js"]
@@ -54,7 +54,7 @@ spec:
               protocol: TCP
           envFrom:
             - secretRef:
-                name: boringstack-secrets
+                name: lendlog-secrets
           env:
             - name: TMPDIR
               value: /tmp
@@ -63,12 +63,12 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-db-app
+                  name: lendlog-db-app
                   key: uri
             - name: DATABASE_SSL_CA
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-db-ca
+                  name: lendlog-db-ca
                   key: ca.crt
             - name: VALKEY_HOST
               value: valkey

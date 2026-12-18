@@ -4,7 +4,7 @@ name: release
 #   - every push to main (tags: latest + sha-<7>)
 #   - every push of a semver tag v*.*.* (adds the :<semver> tag, e.g. :0.3.0)
 #
-# Downstream consumers (BoringStack's WUD service in the prod compose stack)
+# Downstream consumers (Lendlog's WUD service in the prod compose stack)
 # watch ghcr.io/<owner>/<repo>-api:latest and auto-redeploy when a new sha
 # is pushed.
 
@@ -64,7 +64,7 @@ jobs:
           # auto-discovers them without hardcoding image names anywhere.
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.title=BoringStack API
+            org.opencontainers.image.title=Lendlog API
             org.opencontainers.image.description=Bun + Elysia + Drizzle API
             wud.watch=true
 

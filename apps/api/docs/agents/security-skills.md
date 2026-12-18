@@ -26,7 +26,7 @@ install:
 | Probing a *running* api for live vulnerabilities (DAST) | `/ghost-validate` |
 | AI-driven SAST sweep over the diff | `/ghost-scan-code` |
 
-## Full BoringStack review
+## Full Lendlog review
 
 For the stack-specific sweep (ACL coverage, Stripe webhook integrity,
 multi-tenant `accountId` scoping, rate limits on credential routes,

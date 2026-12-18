@@ -2,20 +2,20 @@
 #   Host(site)                                            -> site:8080 (static marketing site, apex)
 #   Host(app) && (PathPrefix(/api) || Path(/health))      -> api:7330
 #   Host(app)                                             -> ui:8080   (SPA fallback)
-# site = boringstack.example.com (apex), app = app.boringstack.example.com.
+# site = lendlog.example.com (apex), app = app.lendlog.example.com.
 # The app keeps one origin with /api (same-origin, no CORS). The site makes no
-# API calls, and the two hosts share no cookies. Replace boringstack.example.com
+# API calls, and the two hosts share no cookies. Replace lendlog.example.com
 # everywhere (rename-project.sh does this for the project name).
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: http-redirect
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   entryPoints:
     - web
   routes:
-    - match: Host(`boringstack.example.com`) || Host(`app.boringstack.example.com`)
+    - match: Host(`lendlog.example.com`) || Host(`app.lendlog.example.com`)
       kind: Rule
       middlewares:
         - name: redirect-https
@@ -26,14 +26,14 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: boringstack
-  namespace: boringstack-prod
+  name: lendlog
+  namespace: lendlog-prod
 spec:
   entryPoints:
     - websecure
   routes:
     # API, must precede the UI catch-all.
-    - match: Host(`app.boringstack.example.com`) && (PathPrefix(`/api`) || Path(`/health`))
+    - match: Host(`app.lendlog.example.com`) && (PathPrefix(`/api`) || Path(`/health`))
       kind: Rule
       priority: 10
       middlewares:
@@ -43,7 +43,7 @@ spec:
         - name: api
           port: 7330
     # UI, host-wide fallback for the app host (SPA shell + assets).
-    - match: Host(`app.boringstack.example.com`)
+    - match: Host(`app.lendlog.example.com`)
       kind: Rule
       priority: 1
       middlewares:
@@ -52,7 +52,7 @@ spec:
         - name: ui
           port: 8080
   tls:
-    secretName: boringstack-tls
+    secretName: lendlog-tls
 ---
 # Apex marketing site. Traefik adds HSTS and the frame deny here; nginx sets the
 # CSP and the other headers. Both sides set X-Frame-Options and X-Content-Type-Options.
@@ -60,13 +60,13 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: boringstack-site
-  namespace: boringstack-prod
+  name: lendlog-site
+  namespace: lendlog-prod
 spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`boringstack.example.com`)
+    - match: Host(`lendlog.example.com`)
       kind: Rule
       priority: 1
       middlewares:
@@ -75,4 +75,4 @@ spec:
         - name: site
           port: 8080
   tls:
-    secretName: boringstack-tls
+    secretName: lendlog-tls

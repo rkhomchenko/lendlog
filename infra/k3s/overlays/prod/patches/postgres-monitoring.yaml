@@ -4,11 +4,11 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: boringstack-db
+  name: lendlog-db
 spec:
   monitoring:
     customQueriesConfigMap:
       - name: cnpg-default-monitoring
         key: queries
-      - name: boringstack-db-business-metrics
+      - name: lendlog-db-business-metrics
         key: queries

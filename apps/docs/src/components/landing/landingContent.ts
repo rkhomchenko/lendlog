@@ -1,13 +1,13 @@
 /** Keep the public setup instructions consistent with /agents.md. */
-export const agentPrompt = "Set up boringstack.xyz for me";
+export const agentPrompt = "Set up lendlog.xyz for me";
 export const installCommand =
-  "curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme";
+  "curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project acme";
 export const setupNote =
   "GitHub auth is optional. Without it, the installer clones the public repository. Five phases, no prompts.";
 
 export const githubOrg = {
-  name: "boringstack-xyz",
-  url: "https://github.com/boringstack-xyz/boringstack",
+  name: "rkhomchenko",
+  url: "https://github.com/rkhomchenko/lendlog",
 } as const;
 
 /* What runs in the factory and the automation around it, where, its state in a

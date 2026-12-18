@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: site
-  namespace: boringstack
+  namespace: lendlog
 spec:
   replicas: 1
   strategy:
@@ -44,7 +44,7 @@ spec:
                 - ALL
           # Built from apps/site/Dockerfile by apps-site-release.yml. The
           # overlay's images: entry rewrites the tag on every CI build.
-          image: ghcr.io/boringstack-xyz/boringstack-site:latest
+          image: ghcr.io/rkhomchenko/lendlog-site:latest
           imagePullPolicy: Always
           ports:
             - name: http

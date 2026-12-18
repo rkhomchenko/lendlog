@@ -1,6 +1,6 @@
 name: docs-linkcheck
 
-# Builds the BoringStack docs site and runs lychee against the built output.
+# Builds the Lendlog docs site and runs lychee against the built output.
 # Internal broken links fail the job; external 4xx/5xx are warnings only
 # (rate-limited APIs and intermittent third-party 503s are not the docs'
 # problem to solve at PR-review time).
@@ -174,7 +174,7 @@ jobs:
           #                     self-referential and verifying our own repo from
           #                     CI adds nothing a public repo + the internal link
           #                     check don't already cover. Excluding the whole
-          #                     boringstack-xyz org covers edit + blob + tree +
+          #                     rkhomchenko org covers edit + blob + tree +
           #                     org/repo-root in one pattern.
           #
           # Third-party github.com links (ripgrep, gitleaks, …) are still
@@ -187,7 +187,7 @@ jobs:
             --exclude-path './llms-full.txt'
             --exclude-path './llms-small.txt'
             --exclude '^https?://(localhost|127\.0\.0\.1|.*\.localhost)'
-            --exclude 'github\.com/boringstack-xyz'
+            --exclude 'github\.com/rkhomchenko'
             '${{ github.workspace }}/apps/docs/dist/**/*.html'
           fail: false
         env:

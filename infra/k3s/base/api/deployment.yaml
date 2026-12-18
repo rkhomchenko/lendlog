@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: api
-  namespace: boringstack
+  namespace: lendlog
 spec:
   replicas: 1
   strategy:
@@ -49,7 +49,7 @@ spec:
                 - ALL
           # Tag is a placeholder: overlays/prod pins a digest from one
           # coordinated release. The image CMD is `bun --no-install run dist/index.js`.
-          image: ghcr.io/boringstack-xyz/boringstack-api:latest
+          image: ghcr.io/rkhomchenko/lendlog-api:latest
           imagePullPolicy: Always
           volumeMounts:
             - name: runtime-tmp
@@ -58,13 +58,13 @@ spec:
             - name: http
               containerPort: 7330
               protocol: TCP
-          # All app secrets/config arrive as one Secret (`boringstack-secrets`),
+          # All app secrets/config arrive as one Secret (`lendlog-secrets`),
           # produced by the chosen secrets component in overlays/prod/secrets/*.
           # The manifests never reference Vault directly, only this Secret, so
           # Vault / Sealed Secrets / plain-env swap with a one-line change.
           envFrom:
             - secretRef:
-                name: boringstack-secrets
+                name: lendlog-secrets
           env:
             - name: TMPDIR
               value: /tmp
@@ -74,14 +74,14 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-db-app
+                  name: lendlog-db-app
                   key: uri
             # CloudNativePG's CA. The runtime client and the migration Job both
             # verify the server certificate against it (src/lib/postgres/connection.ts).
             - name: DATABASE_SSL_CA
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-db-ca
+                  name: lendlog-db-ca
                   key: ca.crt
             # Infra topology (not secret): the in-namespace Valkey Service.
             - name: VALKEY_HOST

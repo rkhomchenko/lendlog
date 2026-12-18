@@ -42,7 +42,7 @@ const productionBase = (): Record<string, string> => ({
   CORS_ORIGINS: "https://app.example.com",
   MFA_ENCRYPTION_KEY: Buffer.alloc(32, 7).toString("base64"),
   EMAIL_PROVIDER: "cloudflare",
-  EMAIL_FROM: "noreply@boringstack-spec.dev",
+  EMAIL_FROM: "noreply@lendlog-spec.dev",
   CLOUDFLARE_ACCOUNT_ID: "cf-account-id",
   CLOUDFLARE_EMAIL_API_TOKEN: "cf-email-token",
   QUEUES_ENABLED: "true",

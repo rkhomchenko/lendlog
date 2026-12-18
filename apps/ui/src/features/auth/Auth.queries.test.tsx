@@ -50,7 +50,7 @@ const ME_PAYLOAD = {
 };
 
 const VALID_LOGIN: ILoginInput = {
-  email: "demo@example.com",
+  email: "demo@lendlog.example",
   password: "password123"
 };
 

@@ -9,7 +9,7 @@ The third pillar alongside metrics and logs. The API ships W3C-standard spans to
 
 ## Your first trace
 
-Generate a slow request and find it in Grafana. Open Grafana → Explore → Tempo. Search by `service.name = boringstack-api` and `http.target = /your/endpoint`. Open a representative trace. You'll see a waterfall: parent span (the HTTP request) with child spans nested below it (auth plugin, database queries, external API calls, queue operations). Click a span to see its attributes and duration. The slowest span is usually the culprit. From the trace view, click "Logs for this span" to jump to every log line emitted while that span was active.
+Generate a slow request and find it in Grafana. Open Grafana → Explore → Tempo. Search by `service.name = lendlog-api` and `http.target = /your/endpoint`. Open a representative trace. You'll see a waterfall: parent span (the HTTP request) with child spans nested below it (auth plugin, database queries, external API calls, queue operations). Click a span to see its attributes and duration. The slowest span is usually the culprit. From the trace view, click "Logs for this span" to jump to every log line emitted while that span was active.
 
 ## What's traced
 
@@ -55,7 +55,7 @@ Sentry's browser `tracesSampleRate` is `0` and the API's `SENTRY_TRACES_SAMPLE_R
 
 ## Common use cases
 
-- **Find why an endpoint got slow**: open Grafana, Explore, Tempo. Query by `service.name = boringstack-api` and endpoint name. Open a representative slow trace. The waterfall shows which child span dominates: DB, external API, queue, or your own code.
+- **Find why an endpoint got slow**: open Grafana, Explore, Tempo. Query by `service.name = lendlog-api` and endpoint name. Open a representative slow trace. The waterfall shows which child span dominates: DB, external API, queue, or your own code.
 - **Detect N+1 queries**: a trace with 30 identical `SELECT * FROM accounts WHERE id = ?` spans stacked is unmistakable. Refactor to a single `WHERE id IN (...)` and the trace flattens.
 - **Diagnose background job lag**: a user reports "my welcome email took an hour." Search Tempo by `userId` (set as a span attribute by the auth plugin), find the `queue.email-delivery.process` span. The gap between enqueue and process tells you whether the queue was backed up or the email provider was slow.
 - **Benchmark before and after a refactor**: capture trace IDs from representative requests before your change. After deploying, capture the same requests again. Compare waterfalls side by side. See exactly which span you made faster (or slower).
@@ -97,7 +97,7 @@ The two ready-to-use helpers in `src/lib/tracing/`:
 ## Storage + retention
 
 Tempo runs in single-binary mode (no separate distributor / ingester
-/ querier processes): fine for a single-host BoringStack deployment.
+/ querier processes): fine for a single-host Lendlog deployment.
 Spans land on local disk at `/var/tempo` (a Docker volume named
 `tempo_data`). Default retention is **24 hours**; tune in
 `compose/tempo/tempo.yml` under `compactor.block_retention`. Traces
@@ -113,11 +113,11 @@ At low traffic (dev, small prod), every request is traced. As traffic scales, sa
 
 ## Source
 
-- [`apps/api/src/config/otel/otel.ts`](https://github.com/boringstack-xyz/boringstack/blob/main/apps/api/src/config/otel/otel.ts): SDK init.
-- [`apps/api/src/instrument.ts`](https://github.com/boringstack-xyz/boringstack/blob/main/apps/api/src/instrument.ts): bootstrap side-effect import (run before everything else).
-- [`apps/api/src/lib/tracing/`](https://github.com/boringstack-xyz/boringstack/tree/main/apps/api/src/lib/tracing): `withQueueSpan` + `withDbSpan` helpers.
-- [`compose/tempo/tempo.yml`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/compose/compose/tempo/tempo.yml): Tempo backend config.
-- [`compose/grafana/provisioning/datasources/datasources.yml`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/compose/compose/grafana/provisioning/datasources/datasources.yml): Tempo datasource + Loki↔Tempo click-through wiring.
+- [`apps/api/src/config/otel/otel.ts`](https://github.com/rkhomchenko/lendlog/blob/main/apps/api/src/config/otel/otel.ts): SDK init.
+- [`apps/api/src/instrument.ts`](https://github.com/rkhomchenko/lendlog/blob/main/apps/api/src/instrument.ts): bootstrap side-effect import (run before everything else).
+- [`apps/api/src/lib/tracing/`](https://github.com/rkhomchenko/lendlog/tree/main/apps/api/src/lib/tracing): `withQueueSpan` + `withDbSpan` helpers.
+- [`compose/tempo/tempo.yml`](https://github.com/rkhomchenko/lendlog/blob/main/infra/compose/compose/tempo/tempo.yml): Tempo backend config.
+- [`compose/grafana/provisioning/datasources/datasources.yml`](https://github.com/rkhomchenko/lendlog/blob/main/infra/compose/compose/grafana/provisioning/datasources/datasources.yml): Tempo datasource + Loki↔Tempo click-through wiring.
 
 ## Related
 

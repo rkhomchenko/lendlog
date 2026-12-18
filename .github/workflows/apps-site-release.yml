@@ -66,7 +66,7 @@ jobs:
             type=sha,prefix=sha-,format=short
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.title=BoringStack site
+            org.opencontainers.image.title=Lendlog site
             org.opencontainers.image.description=Static marketing site served by nginx
 
       - name: Build and push

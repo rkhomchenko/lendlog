@@ -36,7 +36,7 @@ function makeWrapper(me: IMe | null) {
 const baseMe: IMe = {
   user: {
     id: "u1",
-    email: "demo@example.com",
+    email: "demo@lendlog.example",
     firstName: "Ada",
     lastName: "Lovelace",
     emailVerified: true,
@@ -66,7 +66,7 @@ describe("useProfilePage", () => {
       wrapper: makeWrapper(baseMe)
     });
 
-    expect(result.current.email).toBe("demo@example.com");
+    expect(result.current.email).toBe("demo@lendlog.example");
     expect(result.current.initials).toBe("AL");
     expect(result.current.displayName).toBe("Ada Lovelace");
   });
@@ -80,7 +80,7 @@ describe("useProfilePage", () => {
     });
 
     expect(result.current.initials).toBe("DE");
-    expect(result.current.displayName).toBe("demo@example.com");
+    expect(result.current.displayName).toBe("demo@lendlog.example");
   });
 
   it("returns empty fields when useMe has no data yet", () => {

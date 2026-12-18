@@ -11,7 +11,7 @@ const psLine = (name: string, service: string): string =>
     State: "running",
     Status: "Up (healthy)",
     Ports: "",
-    Labels: `com.docker.compose.project=boringstack-s1,com.docker.compose.service=${service}`,
+    Labels: `com.docker.compose.project=lendlog-s1,com.docker.compose.service=${service}`,
   });
 
 const apiLog = [
@@ -26,7 +26,7 @@ const runner = () =>
     if (args[0] === "ps") {
       return {
         status: 0,
-        stdout: psLine("boringstack-s1-api-1", "api"),
+        stdout: psLine("lendlog-s1-api-1", "api"),
         stderr: "",
       };
     }

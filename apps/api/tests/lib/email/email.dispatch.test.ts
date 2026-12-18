@@ -176,13 +176,13 @@ describe("email dispatch to the verification robot", () => {
 
     try {
       const direct = await sendTemplateNow({
-        to: "robot-1@robot.boringstack.invalid",
+        to: "robot-1@robot.lendlog.invalid",
         subject: "Welcome",
         templatePath: CONFIRM_TEMPLATE,
         variables,
       });
       const queued = await sendTemplate({
-        to: "robot-2@robot.boringstack.invalid",
+        to: "robot-2@robot.lendlog.invalid",
         subject: "Welcome",
         templatePath: CONFIRM_TEMPLATE,
         variables,

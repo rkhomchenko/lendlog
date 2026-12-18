@@ -78,7 +78,7 @@ if (!installer.includes("set -eu")) {
 const manifest = JSON.parse(
   readFileSync(join(REPO_ROOT, ".tsforge", "scaffold-manifest.json"), "utf8"),
 );
-const archetype = manifest.archetypes?.boringstack ?? {};
+const archetype = manifest.archetypes?.lendlog ?? {};
 
 if (!installer.includes(`DEFAULT_REF="${manifest.defaultRef}"`)) {
   fail(
@@ -97,7 +97,7 @@ for (const url of archetype.healthUrls ?? []) {
 if (archetype.boot && !installer.includes("setup.sh --up")) {
   fail(
     `install.sh does not run the manifest boot command ("${archetype.boot}")`,
-    "align phase 4 with archetypes.boringstack.boot",
+    "align phase 4 with archetypes.lendlog.boot",
   );
 }
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env sh
-# BoringStack installer: https://boringstack.xyz/install.sh
+# Lendlog installer: https://lendlog.xyz/install.sh
 #
-# Scaffolds a new project from the boringstack-xyz/boringstack template,
+# Scaffolds a new project from the rkhomchenko/lendlog template,
 # rebrands it, boots the local stack, and verifies it answers on HTTP.
 #
-#   curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme
+#   curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project acme
 #
 # Five phases, each announced as [n/5]:
 #   1 preflight  docker / ports / memory / git / gh
@@ -33,10 +33,10 @@ set -eu
 LC_ALL=C
 export LC_ALL
 
-REPO_SLUG="boringstack-xyz/boringstack"
+REPO_SLUG="rkhomchenko/lendlog"
 REPO_URL="https://github.com/${REPO_SLUG}"
 
-# Mirrors .tsforge/scaffold-manifest.json: defaultRef, archetypes.boringstack
+# Mirrors .tsforge/scaffold-manifest.json: defaultRef, archetypes.lendlog
 # (boot + healthUrls), and alwaysOnServices' published ports. check-agent-surface.mjs
 # asserts these stay in step with the manifest, so edit both or neither.
 DEFAULT_REF="main"
@@ -98,10 +98,10 @@ phase_ok() {
 
 usage() {
   cat >&2 <<'USAGE'
-BoringStack installer
+Lendlog installer
 
 Usage:
-  curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project <name> [options]
+  curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project <name> [options]
 
 Required:
   --project <name>        Project name. Lowercase letters, digits and dashes.
@@ -113,7 +113,7 @@ Options:
   --dir <path>            Where to create the project. Default: ./<project>
   --env-file <path>      Overlay local dotenv values before first boot (never printed).
   --ref <git-ref>         Template ref to start from. Default: main
-  --no-rename             Keep the upstream BoringStack identifiers.
+  --no-rename             Keep the upstream Lendlog identifiers.
   --no-boot               Scaffold and rename only; do not start Docker.
   --force                 Allow a non-empty target directory.
   --json                  Emit one JSON object per phase on stdout.
@@ -123,17 +123,17 @@ Options:
 
 Examples:
   # one shot
-  curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme
+  curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project acme
 
   # full control
-  curl -fsSL https://boringstack.xyz/install.sh | sh -s -- \
+  curl -fsSL https://lendlog.xyz/install.sh | sh -s -- \
     --project acme --ghcr-owner acme-corp --domain acme.com
 
   # scaffold for CI, boot later
-  curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme --no-boot
+  curl -fsSL https://lendlog.xyz/install.sh | sh -s -- --project acme --no-boot
 
-Docs:      https://boringstack.xyz/agents.md
-Manifest:  https://boringstack.xyz/scaffold-manifest.json
+Docs:      https://lendlog.xyz/agents.md
+Manifest:  https://lendlog.xyz/scaffold-manifest.json
 USAGE
 }
 
@@ -304,7 +304,7 @@ done
 
 # ------------------------------------------------------------------ plan
 
-say "BoringStack installer"
+say "Lendlog installer"
 say ""
 say "  project      $project"
 say "  ghcr owner   $ghcr_owner"
@@ -366,7 +366,7 @@ if [ "$do_boot" -eq 1 ]; then
   compose_version="$(docker compose version --short 2>/dev/null || echo unknown)"
   case "$compose_version" in
     1.*) die 3 "docker compose reports v${compose_version}, which is too old" \
-           "BoringStack needs Compose v2 or newer" ;;
+           "Lendlog needs Compose v2 or newer" ;;
     *) say "  compose     v${compose_version}" ;;
   esac
 
@@ -387,7 +387,7 @@ if [ "$do_boot" -eq 1 ]; then
   done
   if [ -n "$busy" ]; then
     die 3 "port(s) already in use:${busy}" \
-      "BoringStack needs 7330 (api), 7331 (ui), 5432 (postgres), 6379 (valkey)" \
+      "Lendlog needs 7330 (api), 7331 (ui), 5432 (postgres), 6379 (valkey)" \
       "free them, or find the owner with: lsof -nP -iTCP:${busy# } -sTCP:LISTEN"
   fi
   say "  ports       ${CORE_PORTS} free"
@@ -472,9 +472,9 @@ phase 2 scaffold
 # even earlier version hit when tar read .git while git was still writing it.
 parent_dir="$(dirname "$target_dir")"
 mkdir -p "$parent_dir" || die 4 "could not create $parent_dir"
-staging="$parent_dir/.boringstack-install.$$"
-conflicts="$parent_dir/.boringstack-conflicts.$$"
-git_backup="$parent_dir/.boringstack-gitbackup.$$"
+staging="$parent_dir/.lendlog-install.$$"
+conflicts="$parent_dir/.lendlog-conflicts.$$"
+git_backup="$parent_dir/.lendlog-gitbackup.$$"
 install_ok=0
 rm -rf "$staging" "$conflicts" "$git_backup"
 
@@ -550,12 +550,12 @@ else
       && git init -q \
       && git add -A \
       && git -c user.email=installer@localhost -c user.name=installer \
-           commit -qm "Initial commit from BoringStack ${ref}" ) >&2 \
+           commit -qm "Initial commit from Lendlog ${ref}" ) >&2 \
     || warn "could not create the initial commit; the tree is fine, just not committed"
   say "  detached from upstream; no fork relationship"
 fi
 
-[ -f "$staging/setup.sh" ] || die 4 "the clone does not look like BoringStack (no setup.sh)" \
+[ -f "$staging/setup.sh" ] || die 4 "the clone does not look like Lendlog (no setup.sh)" \
   "the template layout may have changed; see $REPO_URL"
 
 # Merge the tree in. Never replace a directory wholesale: an earlier version
@@ -626,7 +626,7 @@ install_ok=1
 rm -rf "$staging"
 
 [ -d "$target_dir" ] || die 4 "expected $target_dir to exist after scaffolding, but it does not"
-[ -f "$target_dir/setup.sh" ] || die 4 "$target_dir does not look like BoringStack (no setup.sh)" \
+[ -f "$target_dir/setup.sh" ] || die 4 "$target_dir does not look like Lendlog (no setup.sh)" \
   "the template layout may have changed; see $REPO_URL"
 
 project_dir="$(cd "$target_dir" && pwd)"
@@ -638,7 +638,7 @@ phase_ok
 phase 3 rename
 
 if [ "$do_rename" -eq 0 ]; then
-  say "  skipped (--no-rename); the tree keeps the BoringStack identifiers"
+  say "  skipped (--no-rename); the tree keeps the Lendlog identifiers"
 else
   [ -f "$project_dir/scripts/rename-project.sh" ] \
     || die 5 "scripts/rename-project.sh is missing from the scaffolded tree" \
@@ -649,7 +649,7 @@ else
     || die 5 "rename-project.sh failed" \
          "the script is idempotent, so it is safe to rerun: cd $project_dir && bash scripts/rename-project.sh $project $ghcr_owner $domain" \
          "or preview the edits first with: DRY_RUN=1 bash scripts/rename-project.sh $project $ghcr_owner $domain"
-  say "  renamed boringstack -> $project"
+  say "  renamed lendlog -> $project"
 fi
 
 phase_ok
@@ -787,9 +787,9 @@ say "registered: the seed skips an email that already exists rather than"
 say "promoting it, so pointing it at your own account is a silent no-op."
 say ""
 say "Next:"
-say "  agent guide   https://boringstack.xyz/agents.md"
-say "  architecture  https://boringstack.xyz/architecture/why-boringstack/"
-say "  the rules     https://boringstack.xyz/architecture/lint-as-contract/"
+say "  agent guide   https://lendlog.xyz/agents.md"
+say "  architecture  https://lendlog.xyz/architecture/why-lendlog/"
+say "  the rules     https://lendlog.xyz/architecture/lint-as-contract/"
 say "  bun run check  <- the oracle; run it before every commit"
 
 if [ "$json" -eq 1 ]; then

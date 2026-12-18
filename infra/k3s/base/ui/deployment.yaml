@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ui
-  namespace: boringstack
+  namespace: lendlog
 spec:
   replicas: 1
   strategy:
@@ -46,7 +46,7 @@ spec:
           # The SPA is a static nginx image; all VITE_* config is baked at
           # build time in CI (VITE_API_URL empty = same-origin /api routing).
           # No app secrets are mounted here.
-          image: ghcr.io/boringstack-xyz/boringstack-ui:latest
+          image: ghcr.io/rkhomchenko/lendlog-ui:latest
           imagePullPolicy: Always
           ports:
             - name: http

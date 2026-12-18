@@ -59,7 +59,7 @@ export const MFA_RECOVERY_CODE_BYTES = 5;
  * Pulled from APP_NAME at issuance: this constant is the fallback when
  * env is unavailable (tests).
  */
-export const MFA_DEFAULT_ISSUER = "BoringStack";
+export const MFA_DEFAULT_ISSUER = "Lendlog";
 
 /**
  * Cache key prefixes. Namespaced under `mfa:` per the cache-keys lint

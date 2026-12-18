@@ -1,6 +1,6 @@
 ---
 title: Provisioning with k3s (GitOps)
-description: Ship BoringStack to any ArgoCD-managed k3s/Kubernetes cluster. Register one Application, seed secrets, and every main-branch release deploys the API, migrations, UI and site together.
+description: Ship Lendlog to any ArgoCD-managed k3s/Kubernetes cluster. Register one Application, seed secrets, and every main-branch release deploys the API, migrations, UI and site together.
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -11,10 +11,10 @@ Kubernetes cluster you already run: push code, the release workflow publishes th
 API, migration, UI and site images as one set, and ArgoCD syncs that set. HA,
 autoscaling, and TLS come with it.
 
-Source lives in [`infra/k3s`](https://github.com/boringstack-xyz/boringstack/tree/main/infra/k3s).
+Source lives in [`infra/k3s`](https://github.com/rkhomchenko/lendlog/tree/main/infra/k3s).
 
 <Aside type="note" title="One target among three">
-  BoringStack is Compose-first. Use this only if you already operate a
+  Lendlog is Compose-first. Use this only if you already operate a
   Kubernetes cluster and want GitOps. For a first VPS, the
   [OpenTofu path](/topics/provisioning-with-tofu/) or
   [manual deployment](/topics/deployment/) is simpler.
@@ -46,7 +46,7 @@ From your fork's root:
 ./scripts/rename-project.sh <project> <ghcr-owner> <domain>
 ```
 
-That rewrites every `boringstack*` token across the repo, including the k3s
+That rewrites every `lendlog*` token across the repo, including the k3s
 manifests. Then edit the handful of cluster-specific values (all listed in
 `infra/k3s/README.md`):
 
@@ -56,7 +56,7 @@ manifests. Then edit the handful of cluster-specific values (all listed in
   too (see [Public site](/site/deployment/)).
 - the `ClusterIssuer` name in `overlays/prod/certificate.yaml` (its credential must cover every domain in `dnsNames`)
 - the `StorageClass` in `base/postgres/cluster.yaml` and `base/valkey/statefulset.yaml` (optional; defaults to the cluster default)
-- `source.repoURL` in `argocd/boringstack-prod.yaml`
+- `source.repoURL` in `argocd/lendlog-prod.yaml`
 
 ## 2. Seed secrets
 
@@ -74,7 +74,7 @@ repo).
 Either apply the Application directly:
 
 ```bash
-kubectl apply -f infra/k3s/argocd/boringstack-prod.yaml
+kubectl apply -f infra/k3s/argocd/lendlog-prod.yaml
 ```
 
 Or, if your cluster is an [app-of-apps](https://argo-cd.readthedocs.io/en/stable/operator-manual/cluster-bootstrapping/),
@@ -105,7 +105,7 @@ materializes the app secrets.
 ## 4. Verify
 
 ```bash
-kubectl -n boringstack-prod get pods            # all Running/Ready
+kubectl -n lendlog-prod get pods            # all Running/Ready
 curl -sI https://app.<domain>/health             # 200 from the api
 curl -sI https://app.<domain>/                   # 200 from the ui (SPA)
 curl -sI https://<domain>/                       # 200 from the public site
@@ -125,7 +125,7 @@ Two things only the first apply confirms on your cluster:
 - The `glitchtip` database is created by the CloudNativePG cluster's
   `postInitSQL`, which runs only at initial bootstrap. If you point GlitchTip at
   an already-initialized cluster, create the database manually
-  (`CREATE DATABASE glitchtip OWNER boringstack;`).
+  (`CREATE DATABASE glitchtip OWNER lendlog;`).
 
 ## What stays manual
 

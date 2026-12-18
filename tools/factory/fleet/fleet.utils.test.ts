@@ -17,8 +17,8 @@ import {
 const line = (value: Record<string, string>): string => JSON.stringify(value);
 
 const container = (overrides: Partial<IContainer>): IContainer => ({
-  name: "boringstack-s1-api-1",
-  project: "boringstack-s1",
+  name: "lendlog-s1-api-1",
+  project: "lendlog-s1",
   service: "api",
   workingDir: "/work/s1",
   state: "running",
@@ -35,12 +35,12 @@ describe("fleet parsing", () => {
   test("docker ps lines become containers of a compose project only", () => {
     const output = [
       line({
-        Names: "boringstack-s1-api-1",
+        Names: "lendlog-s1-api-1",
         State: "running",
         Status: "Up (healthy)",
         Ports: "",
         Labels:
-          "com.docker.compose.project=boringstack-s1,com.docker.compose.service=api,com.docker.compose.project.working_dir=/work/s1",
+          "com.docker.compose.project=lendlog-s1,com.docker.compose.service=api,com.docker.compose.project.working_dir=/work/s1",
       }),
       line({ Names: "loose", State: "running", Status: "Up", Labels: "" }),
       "not json",
@@ -48,8 +48,8 @@ describe("fleet parsing", () => {
 
     expect(parseContainers(output)).toEqual([
       {
-        name: "boringstack-s1-api-1",
-        project: "boringstack-s1",
+        name: "lendlog-s1-api-1",
+        project: "lendlog-s1",
         service: "api",
         workingDir: "/work/s1",
         state: "running",
@@ -158,7 +158,7 @@ describe("ports and summaries", () => {
       lastVerify: { ok: true, level: null, runId: "20261123-100000", at: null },
     });
 
-    expect(summary.project).toBe("boringstack-s2");
+    expect(summary.project).toBe("lendlog-s2");
     expect(summary.issue).toBe("APP-1");
     expect(summary.plainStatus).toBe("Waiting on a review");
     expect(summary.running).toBe(1);

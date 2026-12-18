@@ -52,7 +52,7 @@ missing.
 
 ## The robot's account
 
-- It signs up as `run-<uuid>@robot.boringstack.invalid` (renamed with the
+- It signs up as `run-<uuid>@robot.lendlog.invalid` (renamed with the
   project). `.invalid` can never receive mail, and the API never sends to that
   domain.
 - The one step a robot cannot do is click the emailed link. In its place it

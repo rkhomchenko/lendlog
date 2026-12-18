@@ -229,7 +229,7 @@ describe("slot compose settings", () => {
   test("the slot project is its own, with the dev stack files", () => {
     const args = slotComposeArgs(2);
 
-    expect(args.slice(0, 2)).toEqual(["-p", "boringstack-s2"]);
+    expect(args.slice(0, 2)).toEqual(["-p", "lendlog-s2"]);
     expect(args).toContain("docker-compose.factory.yml");
     expect(args.at(-1)).toBe("dev");
   });

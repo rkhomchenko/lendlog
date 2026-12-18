@@ -12,11 +12,11 @@ import {
 
 describe("slot files", () => {
   test("a compose project names its slot", () => {
-    expect(slotOfProject("boringstack-s3", "boringstack")).toBe(3);
-    expect(slotOfProject("boringstack", "boringstack")).toBeNull();
-    expect(slotOfProject("boringstack-s3-extra", "boringstack")).toBeNull();
-    expect(slotOfProject("boringstackxs3", "boringstack")).toBeNull();
-    expect(projectOfSlot("boringstack", 4)).toBe("boringstack-s4");
+    expect(slotOfProject("lendlog-s3", "lendlog")).toBe(3);
+    expect(slotOfProject("lendlog", "lendlog")).toBeNull();
+    expect(slotOfProject("lendlog-s3-extra", "lendlog")).toBeNull();
+    expect(slotOfProject("lendlogxs3", "lendlog")).toBeNull();
+    expect(projectOfSlot("lendlog", 4)).toBe("lendlog-s4");
   });
 
   test("slot file names carry the slot", () => {

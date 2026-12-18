@@ -53,7 +53,10 @@ export const FilledIn: IStory = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
 
-    await userEvent.type(canvas.getByLabelText(/email/i), "demo@example.com");
+    await userEvent.type(
+      canvas.getByLabelText(/email/i),
+      "demo@lendlog.example"
+    );
     await userEvent.type(canvas.getByLabelText(/password/i), "password123");
   }
 };

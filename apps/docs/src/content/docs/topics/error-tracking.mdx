@@ -29,7 +29,7 @@ flowchart LR
 
 **Where the click-through lives:**
 
-- **Grafana to GlitchTip**: the "BoringStack API logs" dashboard defines clickable data links on `trace_id` and `userId` in the live log panel. Expand any log line, click the field to open GlitchTip filtered to that trace or user in a new tab. Dashboard variables `$glitchtip_url` and `$glitchtip_org` configure the target (defaults fit the bundled GlitchTip; edit once per environment).
+- **Grafana to GlitchTip**: the "Lendlog API logs" dashboard defines clickable data links on `trace_id` and `userId` in the live log panel. Expand any log line, click the field to open GlitchTip filtered to that trace or user in a new tab. Dashboard variables `$glitchtip_url` and `$glitchtip_org` configure the target (defaults fit the bundled GlitchTip; edit once per environment).
 - **Grafana to Grafana**: `requestId` link opens Explore with a Loki query pre-filtered to that request's lines.
 - **GlitchTip to Grafana**: configure once in GlitchTip's project settings (UI, not code) with a `tags.trace_id` external link template pointing at Grafana Explore with `{compose_service="api-dev"} | json | trace_id="<value>"`. Each event detail then shows a "View logs" link.
 
@@ -64,7 +64,7 @@ First boot bootstraps a superuser (`admin@localhost` with a random password `dev
 
 The overlay reuses the base stack's Postgres (in a separate `glitchtip` database) and Valkey (DB 1). Adding GlitchTip costs two extra containers, not a separate database server.
 
-For production hardening (Basic Auth, HTTPS, real SMTP), see the [GlitchTip docs under `infra/compose`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/compose/docs/glitchtip.md).
+For production hardening (Basic Auth, HTTPS, real SMTP), see the [GlitchTip docs under `infra/compose`](https://github.com/rkhomchenko/lendlog/blob/main/infra/compose/docs/glitchtip.md).
 
 ## Switching backends
 
@@ -88,9 +88,9 @@ The public site (`apps/site`) ships no error tracking. It makes no API calls, so
 
 ## Source
 
-- API init: [`src/config/sentry.ts`](https://github.com/boringstack-xyz/boringstack/blob/main/apps/api/src/config/sentry.ts) + [`src/config/error-handlers.ts`](https://github.com/boringstack-xyz/boringstack/blob/main/apps/api/src/config/error-handlers.ts).
-- UI init: [`src/app/main.tsx`](https://github.com/boringstack-xyz/boringstack/blob/main/apps/ui/src/app/main.tsx).
-- GlitchTip overlay: [`compose/docker-compose.glitchtip.yml`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/compose/compose/docker-compose.glitchtip.yml).
+- API init: [`src/config/sentry.ts`](https://github.com/rkhomchenko/lendlog/blob/main/apps/api/src/config/sentry.ts) + [`src/config/error-handlers.ts`](https://github.com/rkhomchenko/lendlog/blob/main/apps/api/src/config/error-handlers.ts).
+- UI init: [`src/app/main.tsx`](https://github.com/rkhomchenko/lendlog/blob/main/apps/ui/src/app/main.tsx).
+- GlitchTip overlay: [`compose/docker-compose.glitchtip.yml`](https://github.com/rkhomchenko/lendlog/blob/main/infra/compose/compose/docker-compose.glitchtip.yml).
 
 ## Related
 

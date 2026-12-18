@@ -1,7 +1,7 @@
 {
-  "name": "boringstack",
+  "name": "lendlog",
   "private": true,
-  "description": "BoringStack monorepo \u2014 api, ui, docs, and infra templates",
+  "description": "Lendlog monorepo \u2014 api, ui, docs, and infra templates",
   "scripts": {
     "regen": "bash scripts/stack-regen.sh",
     "skills:sync": "bun scripts/sync-agent-skills.ts",

@@ -2,7 +2,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: api-pdb
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   # maxUnavailable, not minAvailable: 2. The api runs 3 replicas with
   # preferred (not required) anti-affinity, so on a small cluster they can
@@ -18,7 +18,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: ui-pdb
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   minAvailable: 1
   selector:
@@ -29,7 +29,7 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: site-pdb
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   minAvailable: 1
   selector:
@@ -40,9 +40,9 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: postgres-pdb
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   minAvailable: 2
   selector:
     matchLabels:
-      cnpg.io/cluster: boringstack-db
+      cnpg.io/cluster: lendlog-db

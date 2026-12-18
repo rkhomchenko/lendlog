@@ -14,7 +14,7 @@ on:
       # trigger in lockstep so direct pushes touching them still run it.
       - "scripts/**"
       - "setup.sh"
-      # The published installer at boringstack.xyz/install.sh. It is the first
+      # The published installer at lendlog.xyz/install.sh. It is the first
       # command a new user or their agent runs, so it gets the same bar.
       - "apps/docs/public/install.sh"
       # The yamllint job lints every workflow file, so any workflow edit
@@ -359,7 +359,7 @@ jobs:
           # always copies the default branch, so the script takes the clone path
           # instead of silently ignoring the flag. Assert it reaches the plan.
           sh "$INSTALLER" --project acme --ref v1.2.3 --dry-run 2>&1 \
-            | grep -q 'boringstack@v1.2.3' \
+            | grep -q 'lendlog@v1.2.3' \
             || { echo "::error::--ref missing from the resolved plan"; exit 1; }
 
           # --dir has to reach the plan too: it used to be dropped on the gh
@@ -504,7 +504,7 @@ jobs:
             packages=packages
           push: false
           load: true
-          tags: boringstack-api:pr-build
+          tags: lendlog-api:pr-build
           cache-from: type=gha,scope=apps-api-prod
           cache-to: type=gha,scope=apps-api-prod,mode=max
 
@@ -518,7 +518,7 @@ jobs:
             packages=packages
           push: false
           load: true
-          tags: boringstack-ui:pr-build
+          tags: lendlog-ui:pr-build
           cache-from: type=gha,scope=apps-ui-prod
           cache-to: type=gha,scope=apps-ui-prod,mode=max
           build-args: |

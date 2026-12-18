@@ -74,8 +74,8 @@ jobs:
         if: steps.filter.outputs.code == 'true'
         run: |
           set -euo pipefail
-          docker build -f Dockerfile.prod -t boringstack-admin:ci .
-          docker run -d --name admin-smoke -p 8080:8080 boringstack-admin:ci
+          docker build -f Dockerfile.prod -t lendlog-admin:ci .
+          docker run -d --name admin-smoke -p 8080:8080 lendlog-admin:ci
           for _attempt in $(seq 1 20); do
             if curl --fail --silent http://127.0.0.1:8080/healthz > /dev/null; then break; fi
             sleep 1

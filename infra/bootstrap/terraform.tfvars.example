@@ -59,7 +59,7 @@ ssh_allowed_ips = []  # REQUIRED: your admin CIDRs, e.g. ["203.0.113.7/32"].
 # vps_type     = "cx32"          # 4 vCPU / 8 GB (default sizing target)
 # vps_location = "fsn1"          # fsn1 | nbg1 | hel1 | ash | hil
 # vps_image    = "ubuntu-24.04"
-# vps_name     = "boringstack"
+# vps_name     = "lendlog"
 
 # Guard the VPS against destroy/replace (default true). Drives BOTH the tofu
 # prevent_destroy guard AND Hetzner's API-level delete/rebuild protection, so
@@ -84,7 +84,7 @@ acme_email        = "ops@example.com"  # real address; Let's Encrypt rejects exa
 # Repo to clone on first boot (override for forks)
 # ----------------------------------------------------------------------------
 
-# monorepo_repo = "https://github.com/boringstack-xyz/boringstack"
+# monorepo_repo = "https://github.com/rkhomchenko/lendlog"
 
 # ----------------------------------------------------------------------------
 # Private GHCR auth  (optional; required if your fork pushes images to a
@@ -112,11 +112,11 @@ acme_email        = "ops@example.com"  # real address; Let's Encrypt rejects exa
 # Email provider  (optional; leave empty to disable)
 #
 # Cloudflare Email Service is cheapest at scale (bundled into Workers Paid).
-# See https://boringstack.xyz/runbooks/cloudflare-email-setup/.
+# See https://lendlog.xyz/runbooks/cloudflare-email-setup/.
 # ----------------------------------------------------------------------------
 
 # email_provider             = ""  # "" disables email; or cloudflare | resend | sendgrid
-# email_from                 = "noreply@example.com"
+# email_from                 = "noreply@lendlog.example"
 # cloudflare_account_id      = ""
 # cloudflare_email_api_token = ""
 # resend_api_key             = ""

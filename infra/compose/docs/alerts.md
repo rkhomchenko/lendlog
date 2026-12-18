@@ -10,19 +10,19 @@ Without a configured receiver, alerts still fire and surface in Alertmanager's w
 
 | Group | Alert | Severity | Fires when |
 |---|---|---|---|
-| `boringstack-api` | `ApiServerErrorsHigh` | page | API 5xx > 1% for 5min |
+| `lendlog-api` | `ApiServerErrorsHigh` | page | API 5xx > 1% for 5min |
 | | `ApiServerErrorsCritical` | page | API 5xx > 5% for 2min |
 | | `ApiLatencyP95High` | warn | p95 latency > 1s for 10min |
 | | `ApiUnreachable` | page | no API traffic recorded for 5min |
-| `boringstack-database` | `PostgresDown` | page | postgres-exporter can't reach Postgres for 2min |
+| `lendlog-database` | `PostgresDown` | page | postgres-exporter can't reach Postgres for 2min |
 | | `PostgresConnectionsHigh` | warn | > 80% of `max_connections` for 5min |
 | | `PostgresReplicationLagHigh` | warn | replication lag > 60s for 5min |
-| `boringstack-host` | `DiskSpaceLow` | warn | filesystem < 10% free for 5min |
+| `lendlog-host` | `DiskSpaceLow` | warn | filesystem < 10% free for 5min |
 | | `DiskSpaceCritical` | page | filesystem < 5% free for 2min |
 | | `MemoryPressureHigh` | warn | memory available < 10% for 10min |
 | | `HostCpuSaturated` | warn | load5 / cores > 1.5 for 15min |
 | | `NodeExporterDown` | warn | host metrics stale for 3min |
-| `boringstack-edge` | `TraefikDown` | page | Traefik metrics endpoint unreachable for 2min |
+| `lendlog-edge` | `TraefikDown` | page | Traefik metrics endpoint unreachable for 2min |
 
 Routing in Alertmanager re-notifies `severity=page` every hour and `severity=warn` every 12 hours, so warnings don't pager-spam while criticals stay loud.
 

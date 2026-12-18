@@ -1,9 +1,9 @@
 {
-  "name": "boringstack-site",
+  "name": "lendlog-site",
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "Public, static marketing site for BoringStack. Astro, output static, served by nginx.",
+  "description": "Public, static marketing site for Lendlog. Astro, output static, served by nginx.",
   "engines": {
     "node": ">=24.0.0",
     "bun": "1.4.5"
@@ -12,10 +12,10 @@
   "scripts": {
     "dev": "env SITE_URL=http://localhost:7333 APP_URL=http://localhost:7331 astro dev",
     "build": "astro build",
-    "build:ci": "env SITE_URL=https://boringstack.example.com APP_URL=https://app.boringstack.example.com CONTACT_EMAIL=hello@boringstack.example.com sh -c 'astro build && node scripts/render-nginx.mjs'",
-    "preview": "env SITE_URL=https://boringstack.example.com APP_URL=https://app.boringstack.example.com CONTACT_EMAIL=hello@boringstack.example.com astro preview --port 7333",
+    "build:ci": "env SITE_URL=https://lendlog.example.com APP_URL=https://app.lendlog.example.com CONTACT_EMAIL=hello@lendlog.example.com sh -c 'astro build && node scripts/render-nginx.mjs'",
+    "preview": "env SITE_URL=https://lendlog.example.com APP_URL=https://app.lendlog.example.com CONTACT_EMAIL=hello@lendlog.example.com astro preview --port 7333",
     "render:nginx": "node scripts/render-nginx.mjs",
-    "check": "env SITE_URL=https://boringstack.example.com APP_URL=https://app.boringstack.example.com CONTACT_EMAIL=hello@boringstack.example.com astro check",
+    "check": "env SITE_URL=https://lendlog.example.com APP_URL=https://app.lendlog.example.com CONTACT_EMAIL=hello@lendlog.example.com astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "bun test tests/unit",

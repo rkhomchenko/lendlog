@@ -48,7 +48,7 @@ paths = [
   # but the file holds only key names and placeholder config, no values.
   '''\.tsforge/scaffold-manifest\.json''',
   # apps/docs publishes that manifest byte-identically at
-  # boringstack.xyz/scaffold-manifest.json (generate:scaffold-manifest, drift-
+  # lendlog.xyz/scaffold-manifest.json (generate:scaffold-manifest, drift-
   # checked in build:ci), so the copy trips the same false positive on the same
   # line: `"requiresSecretsWhen": "AI_ENABLED=true"` is a toggle expression, not
   # a value. Both paths need the entry or the copy fails the push gate.

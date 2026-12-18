@@ -40,7 +40,7 @@ variable "cloudflare_zone_id" {
 
 variable "domain" {
   type        = string
-  description = "Apex domain BoringStack will run under, e.g. \"boringstack.example\"."
+  description = "Apex domain Lendlog will run under, e.g. \"lendlog.example\"."
 
   validation {
     condition     = length(regexall("^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$", var.domain)) > 0 && !startswith(var.domain, "www.")
@@ -164,7 +164,7 @@ variable "vps_image" {
 variable "vps_name" {
   type        = string
   description = "Server name (label in the Hetzner UI; not a DNS record)."
-  default     = "boringstack"
+  default     = "lendlog"
 
   validation {
     condition     = length(regexall("^[A-Za-z0-9]([A-Za-z0-9.-]{0,61}[A-Za-z0-9])?$", var.vps_name)) > 0
@@ -184,8 +184,8 @@ variable "prevent_server_destroy" {
 
 variable "monorepo_repo" {
   type        = string
-  description = "Git URL for the BoringStack monorepo to clone on first boot. Override to point at your fork."
-  default     = "https://github.com/boringstack-xyz/boringstack"
+  description = "Git URL for the Lendlog monorepo to clone on first boot. Override to point at your fork."
+  default     = "https://github.com/rkhomchenko/lendlog"
 
   validation {
     condition     = can(regex("^(https://github\\.com/|git@github\\.com:)[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(\\.git)?$", trimspace(var.monorepo_repo)))
