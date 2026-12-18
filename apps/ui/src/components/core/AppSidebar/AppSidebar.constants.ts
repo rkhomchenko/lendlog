@@ -5,6 +5,11 @@ export const APP_SIDEBAR_NAV_ITEMS = [
     labelKey: "nav.dashboard"
   },
   {
+    id: "items",
+    path: "/items",
+    labelKey: "nav.items"
+  },
+  {
     id: "notifications",
     path: "/notifications",
     labelKey: "nav.notifications"

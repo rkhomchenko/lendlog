@@ -22,7 +22,13 @@ export const ACTIONS = [
   "invite",
 ] as const;
 
-export const SUBJECTS = ["TeamMember", "Site", "Account", "all"] as const;
+export const SUBJECTS = [
+  "TeamMember",
+  "Site",
+  "Account",
+  "Item",
+  "all",
+] as const;
 
 export const FEATURE_KEYS = [
   "can_export",

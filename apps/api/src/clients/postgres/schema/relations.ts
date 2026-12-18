@@ -1,3 +1,4 @@
+import { items } from "./items.schema";
 import { relations } from "drizzle-orm";
 
 import {
@@ -270,3 +271,10 @@ export const pushSubscriptionRelations = relations(
     }),
   })
 );
+
+export const itemsRelations = relations(items, ({ one }) => ({
+  account: one(accounts, {
+    fields: [items.accountId],
+    references: [accounts.id],
+  }),
+}));

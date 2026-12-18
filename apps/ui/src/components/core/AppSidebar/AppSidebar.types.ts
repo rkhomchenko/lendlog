@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 
 export type IAppSidebarNavId =
   | "dashboard"
+  | "items"
   | "notifications"
   | "team"
   | "auditLog"

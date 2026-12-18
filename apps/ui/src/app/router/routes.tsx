@@ -40,6 +40,12 @@ const FeedbackPrompt = lazy(() =>
   }))
 );
 
+const ItemsPage = lazy(() =>
+  import("@/features/items/components/ItemsPage").then((m) => ({
+    default: m.ItemsPage
+  }))
+);
+
 const DashboardPage = lazy(() =>
   import("@/features/dashboard/components/DashboardPage").then((m) => ({
     default: m.DashboardPage
@@ -206,6 +212,19 @@ const router = createBrowserRouter([
           </Suspense>
           <Suspense fallback={null}>
             <FeedbackPrompt moment='onboarded' />
+          </Suspense>
+        </AppShell>
+      </ProtectedRoute>
+    )
+  },
+  {
+    path: "/items",
+    errorElement: <RouteErrorBoundary />,
+    element: (
+      <ProtectedRoute>
+        <AppShell>
+          <Suspense fallback={<Fallback />}>
+            <ItemsPage />
           </Suspense>
         </AppShell>
       </ProtectedRoute>

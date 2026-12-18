@@ -33,6 +33,8 @@ import { robotConfig } from "./robot.config";
  */
 const TOTP_STEP_MS = 30_000;
 
+const itemIds = z.object({ data: z.array(z.object({ id: z.uuid() })) });
+
 const totpCode = (secretBase32: string, offsetMs = 0): string =>
   new TOTP({
     algorithm: "SHA1",
@@ -168,6 +170,56 @@ test.describe("Member", () => {
       (await context.cookies()).some((cookie) => cookie.name === "auth_token"),
       "the app signed in again with the refresh cookie"
     ).toBe(true);
+  });
+
+  test("lends an item and takes it back", async () => {
+    await visit(page, "/items");
+
+    const add = page.getByRole("form", { name: "Add an item" });
+
+    await add.getByLabel("Name").fill("Robot drill");
+    await add.getByLabel("Category").fill("Tools");
+    await add.getByRole("button", { name: "Add item" }).click();
+
+    const row = page.getByTestId("item-row").filter({ hasText: "Robot drill" });
+
+    await expect(row.getByText("Available")).toBeVisible();
+
+    await row.getByRole("button", { name: "Edit" }).click();
+
+    const edit = row.getByRole("form", { name: "Edit item" });
+
+    await edit.getByLabel("Category").fill("Workshop");
+    await edit.getByRole("button", { name: "Save changes" }).click();
+    await expect(row.getByText("Workshop", { exact: true })).toBeVisible();
+
+    await row.getByRole("button", { name: "Check out" }).click();
+    await row.getByLabel("Borrower").fill("Robot neighbour");
+    await row.getByLabel("Due date").fill("2030-01-31");
+    await row.getByRole("button", { name: "Lend item" }).click();
+    await expect(
+      row.getByText("Lent to Robot neighbour, due Jan 31, 2030")
+    ).toBeVisible();
+
+    /* The app lists items; reading one is for API clients. */
+    await takeTurn("GET", "/api/v1/items/");
+    const list = await parseBody(
+      await page.request.get("/api/v1/items/"),
+      itemIds
+    );
+    const id = list.data[0]?.id ?? "";
+
+    await takeTurn("GET", `/api/v1/items/${id}`);
+    const one = await page.request.get(`/api/v1/items/${id}`);
+
+    expect(one.status()).toBe(200);
+
+    await row.getByRole("button", { name: "Check in" }).click();
+    await expect(row.getByText("Available")).toBeVisible();
+
+    await row.getByRole("button", { name: "Delete" }).click();
+    await row.getByRole("button", { name: "Yes, delete" }).click();
+    await expect(row).toHaveCount(0);
   });
 
   test("opens notifications and their preferences", async () => {

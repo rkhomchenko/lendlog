@@ -5,6 +5,77 @@
  */
 
 export interface paths {
+    "/api/v1/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List account items */
+        get: operations["getApiV1Items"];
+        put?: never;
+        /** Create an account item */
+        post: operations["postApiV1Items"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read an account item */
+        get: operations["getApiV1ItemsById"];
+        put?: never;
+        post?: never;
+        /** Delete an account item */
+        delete: operations["deleteApiV1ItemsById"];
+        options?: never;
+        head?: never;
+        /** Edit an account item */
+        patch: operations["patchApiV1ItemsById"];
+        trace?: never;
+    };
+    "/api/v1/items/{id}/check-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Lend an item to a borrower */
+        post: operations["postApiV1ItemsByIdCheck-out"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/items/{id}/check-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Return a lent item */
+        post: operations["postApiV1ItemsByIdCheck-in"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/": {
         parameters: {
             query?: never;
@@ -1169,6 +1240,444 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getApiV1Items: {
+        parameters: {
+            query?: {
+                page?: string | number;
+                limit?: string | number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            accountId: string;
+                            name: string;
+                            category: string;
+                            note: string | null;
+                            borrowerName: string | null;
+                            dueDate: string | null;
+                            createdAt: string;
+                            updatedAt: string;
+                        }[];
+                        meta: {
+                            page: number;
+                            limit: number;
+                            total: number;
+                            totalPages: number;
+                            hasNext: boolean;
+                            hasPrev: boolean;
+                        };
+                    };
+                    "multipart/form-data": {
+                        data: {
+                            id: string;
+                            accountId: string;
+                            name: string;
+                            category: string;
+                            note: string | null;
+                            borrowerName: string | null;
+                            dueDate: string | null;
+                            createdAt: string;
+                            updatedAt: string;
+                        }[];
+                        meta: {
+                            page: number;
+                            limit: number;
+                            total: number;
+                            totalPages: number;
+                            hasNext: boolean;
+                            hasPrev: boolean;
+                        };
+                    };
+                    "text/plain": {
+                        data: {
+                            id: string;
+                            accountId: string;
+                            name: string;
+                            category: string;
+                            note: string | null;
+                            borrowerName: string | null;
+                            dueDate: string | null;
+                            createdAt: string;
+                            updatedAt: string;
+                        }[];
+                        meta: {
+                            page: number;
+                            limit: number;
+                            total: number;
+                            totalPages: number;
+                            hasNext: boolean;
+                            hasPrev: boolean;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiV1Items: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    category: string;
+                    note?: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+                "multipart/form-data": {
+                    name: string;
+                    category: string;
+                    note?: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+                "text/plain": {
+                    name: string;
+                    category: string;
+                    note?: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "multipart/form-data": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "text/plain": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                };
+            };
+        };
+    };
+    getApiV1ItemsById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "multipart/form-data": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "text/plain": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                };
+            };
+        };
+    };
+    deleteApiV1ItemsById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    patchApiV1ItemsById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    category: string;
+                    note?: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+                "multipart/form-data": {
+                    name: string;
+                    category: string;
+                    note?: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+                "text/plain": {
+                    name: string;
+                    category: string;
+                    note?: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "multipart/form-data": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "text/plain": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                };
+            };
+        };
+    };
+    "postApiV1ItemsByIdCheck-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    borrowerName: string;
+                    /** Format: date */
+                    dueDate: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+                "multipart/form-data": {
+                    borrowerName: string;
+                    /** Format: date */
+                    dueDate: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+                "text/plain": {
+                    borrowerName: string;
+                    /** Format: date */
+                    dueDate: string;
+                    accountId?: unknown;
+                    userId?: unknown;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "multipart/form-data": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "text/plain": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                };
+            };
+        };
+    };
+    "postApiV1ItemsByIdCheck-in": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "multipart/form-data": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                    "text/plain": {
+                        id: string;
+                        accountId: string;
+                        name: string;
+                        category: string;
+                        note: string | null;
+                        borrowerName: string | null;
+                        dueDate: string | null;
+                        createdAt: string;
+                        updatedAt: string;
+                    };
+                };
+            };
+        };
+    };
     getIndex: {
         parameters: {
             query?: never;

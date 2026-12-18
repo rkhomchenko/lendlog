@@ -539,6 +539,7 @@ export default tseslint.config(
         {
           scopeColumn: "accountId",
           tables: [
+            "items",
             "accountMemberships",
             "accountInvitations",
             "accountFeatureOverrides",

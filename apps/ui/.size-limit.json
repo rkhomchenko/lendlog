@@ -161,5 +161,19 @@
     "limit": "2 KB",
     "gzip": true,
     "running": false
+  },
+  {
+    "name": "Items translations (all locales)",
+    "path": "dist/assets/items-*.js",
+    "limit": "10 KB",
+    "gzip": true,
+    "running": false
+  },
+  {
+    "name": "Notifications shared constants",
+    "path": "dist/assets/Notifications.constants-*.js",
+    "limit": "3 KB",
+    "gzip": true,
+    "running": false
   }
 ]

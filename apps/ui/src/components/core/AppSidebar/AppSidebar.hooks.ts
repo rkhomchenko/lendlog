@@ -5,6 +5,7 @@ import {
   CreditCard,
   History,
   LayoutDashboard,
+  Package,
   Settings,
   User,
   Users
@@ -36,6 +37,7 @@ export function useAppSidebar(props: IAppSidebarProps): IAppSidebarView {
   const items: IAppSidebarNavItemView[] = useMemo(() => {
     const icons: Record<IAppSidebarNavId, LucideIcon> = {
       dashboard: LayoutDashboard,
+      items: Package,
       notifications: Bell,
       team: Users,
       auditLog: History,

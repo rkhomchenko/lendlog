@@ -9,6 +9,7 @@ export const swaggerConfig = swagger({
         "Bun + Elysia + Drizzle starter API. Replace this description with your project.",
     },
     tags: [
+      { name: "Items", description: "Account-scoped items" },
       {
         name: "Lifecycle",
         description: "Follow-up email unsubscribe (public, signed link)",

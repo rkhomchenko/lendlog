@@ -1,0 +1,43 @@
+{
+  "features": {
+    "items": {
+      "title": "Items",
+      "subtitle": "What you own, and who has it.",
+      "empty": "No items yet.",
+      "addTitle": "Add an item",
+      "editTitle": "Edit item",
+      "name": "Name",
+      "category": "Category",
+      "note": "Note (optional)",
+      "add": "Add item",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteQuestion": "Delete {{name}}?",
+      "confirmDelete": "Yes, delete",
+      "checkOut": "Check out",
+      "confirmCheckOut": "Lend item",
+      "checkIn": "Check in",
+      "borrower": "Borrower",
+      "dueDate": "Due date",
+      "available": "Available",
+      "lent": "Lent to {{borrower}}, due {{date}}",
+      "retry": "Try again",
+      "pages": "Item pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{total}}",
+      "errors": {
+        "required": "This field is required.",
+        "tooLong": "This is too long.",
+        "date": "Pick a date.",
+        "save": "That did not work. Check the list and try again.",
+        "load": "Items could not be loaded."
+      }
+    }
+  },
+  "common": {
+    "loading": "Loading…"
+  }
+}

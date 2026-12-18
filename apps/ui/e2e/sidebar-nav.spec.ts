@@ -23,6 +23,9 @@ test.describe("Sidebar navigation", () => {
 
     const sidebar = page.getByTestId("app-sidebar").first();
 
+    await sidebar.getByRole("link", { name: /items/i }).click();
+    await expect(page).toHaveURL(/\/items$/);
+
     await sidebar.getByRole("link", { name: /notifications/i }).click();
     await expect(page).toHaveURL(/\/notifications$/);
 

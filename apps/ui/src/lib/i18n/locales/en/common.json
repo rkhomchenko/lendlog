@@ -194,6 +194,7 @@
     }
   },
   "nav": {
+    "items": "Items",
     "ariaPrimary": "Primary navigation",
     "openMenu": "Open menu",
     "menuTitle": "Menu",

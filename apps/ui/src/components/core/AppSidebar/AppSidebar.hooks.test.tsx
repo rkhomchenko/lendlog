@@ -78,6 +78,7 @@ describe("useAppSidebar", () => {
 
     expect(result.current.items.map((i) => i.id)).toEqual([
       "dashboard",
+      "items",
       "notifications",
       "team",
       "auditLog",
@@ -93,6 +94,7 @@ describe("useAppSidebar", () => {
 
     expect(result.current.items.map((i) => i.id)).toEqual([
       "dashboard",
+      "items",
       "notifications",
       "team",
       "auditLog",

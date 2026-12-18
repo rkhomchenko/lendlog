@@ -93,6 +93,7 @@ export const requireDb = async (): Promise<boolean> => {
  * `REFERENCE_TABLES`; `tests/helpers/db.test.ts` fails otherwise.
  */
 export const CLEANUP_TARGETS = [
+  "app.items",
   "audit.audit_log",
   "audit.redactions",
   /*
