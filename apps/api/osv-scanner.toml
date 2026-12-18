@@ -17,3 +17,10 @@ It parses the app's own static Swagger UI configuration, never request input,
 and Swagger is mounted in development only. The app's own zod is 4.6.7.
 Remove when @elysiajs/swagger moves to a zod 4 based @scalar/types.
 """
+
+[[IgnoredVulns]]
+id = "GHSA-rfgr-cjwv-66j6"
+ignoreUntil = "2027-01-15T00:00:00Z"
+reason = """
+semver@7.8.5 is exact-pinned by bullmq 5; a flat override would also move semver 6 consumers. Re-evaluate on a bullmq upgrade.
+"""
