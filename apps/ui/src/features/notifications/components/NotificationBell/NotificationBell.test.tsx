@@ -1,7 +1,7 @@
 import { MemoryRouter } from "react-router-dom";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type * as ReactI18Next from "react-i18next";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -75,5 +75,14 @@ describe("NotificationBell", () => {
   it("caps the badge at 99+", () => {
     renderBell(150);
     expect(screen.getByText("99+")).toBeInTheDocument();
+  });
+
+  it("opens the notification center once it has loaded", async () => {
+    renderBell(0);
+    await waitFor(() => {
+      expect(screen.getByRole("button")).toHaveAttribute("aria-haspopup");
+    });
+    fireEvent.click(screen.getByRole("button"));
+    expect(await screen.findByText("notifications.title")).toBeInTheDocument();
   });
 });

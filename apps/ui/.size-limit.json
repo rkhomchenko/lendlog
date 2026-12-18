@@ -168,5 +168,12 @@
     "limit": "10 KB",
     "gzip": true,
     "running": false
+  },
+  {
+    "name": "Notifications shared constants",
+    "path": "dist/assets/Notifications.constants-*.js",
+    "limit": "3 KB",
+    "gzip": true,
+    "running": false
   }
 ]

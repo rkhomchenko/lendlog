@@ -91,6 +91,12 @@ test("an account keeps items, lends one and takes it back", async ({
     await expect(row.getByText("Available")).toBeVisible();
   });
 
+  await walk.step("Open notifications from the bell", async () => {
+    await page.getByRole("button", { name: /notifications/iu }).click();
+    await expect(page.getByRole("link", { name: /see all/iu })).toBeVisible();
+    await page.keyboard.press("Escape");
+  });
+
   await walk.step("Check the page at phone width", async () => {
     await page.setViewportSize({ width: 375, height: 800 });
     await expect(row.getByText("Available")).toBeVisible();
