@@ -13,4 +13,4 @@ Find an item in the team's records.
 
 ## Overdue reminders
 
-Remind a borrower when an item is overdue.
+Send a reminder when an item is overdue.
