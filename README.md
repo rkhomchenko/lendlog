@@ -1,5 +1,10 @@
 # Lendlog
 
+Lendlog is a team equipment lending tracker: a team records its equipment and
+who has borrowed it.
+
+See [planned features](docs/product/planned-features.md) for what is coming.
+
 ## Develop
 
 Run `./setup.sh --up` to prepare and start the local stack. Configuration lives
