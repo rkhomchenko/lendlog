@@ -162,7 +162,7 @@ EOF
 }
 
 check_valkey_auth() {
-  grep -A 3 'command:' docker-compose.yml | grep -q -- '--requirepass' \
+  grep -q -- '--requirepass' < <(grep -A 3 'command:' docker-compose.yml) \
     || fail "valkey command does not enforce --requirepass"
   grep -q 'VALKEY_PASSWORD:?VALKEY_PASSWORD required in prod' dev.sh \
     || fail "dev.sh prod guard for VALKEY_PASSWORD missing"
