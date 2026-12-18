@@ -21,7 +21,7 @@ describe("resolveSiteConfig", () => {
   test("accepts a public origin and normalises it to an origin", () => {
     const config = resolveSiteConfig({
       ...valid,
-      SITE_URL: "https://Boringstack.example.com/",
+      SITE_URL: "https://Lendlog.example.com/",
     });
     expect(config.siteUrl).toBe("https://lendlog.example.com");
     expect(config.appUrl).toBe("https://app.lendlog.example.com");
