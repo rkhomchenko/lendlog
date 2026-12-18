@@ -1,0 +1,76 @@
+# Needs BuildKit (the default since Docker 23) for the `packages` named context:
+# shared code under the repo's packages/ directory. Build from apps/ui with:
+#   docker build --build-context packages=../../packages -f Dockerfile.prod .
+# Compose, the release workflows and the infra gate pass the same context.
+
+# ---- Builder ---------------------------------------------------------------
+FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS builder
+
+WORKDIR /app
+
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+
+# Vite bakes import.meta.env.VITE_* into the bundle at build time. Compose
+# passes these via build.args; empty defaults keep `docker build .` (no args)
+# working for local prod smoke tests behind a same-origin reverse proxy.
+#
+# Every VITE_* the SPA reads at runtime needs a build arg here — if a value
+# isn't piped through at `bun run build` time it falls back to the Zod
+# schema default (typically `http://localhost:7331` for VITE_PUBLIC_URL,
+# empty for the optional fields). A localhost default leaks into Stripe
+# return URLs and gets rejected by `assertAllowedBillingRedirectUrl`.
+ARG VITE_API_URL=""
+ENV VITE_API_URL=$VITE_API_URL
+
+ARG VITE_APP_NAME="BoringStack"
+ENV VITE_APP_NAME=$VITE_APP_NAME
+
+ARG VITE_PUBLIC_URL=""
+ENV VITE_PUBLIC_URL=$VITE_PUBLIC_URL
+
+ARG VITE_SENTRY_DSN=""
+ENV VITE_SENTRY_DSN=$VITE_SENTRY_DSN
+
+ARG VITE_VAPID_PUBLIC_KEY=""
+ENV VITE_VAPID_PUBLIC_KEY=$VITE_VAPID_PUBLIC_KEY
+
+ARG VITE_GA_MEASUREMENT_ID=""
+ENV VITE_GA_MEASUREMENT_ID=$VITE_GA_MEASUREMENT_ID
+
+COPY . .
+
+# Shared code from packages/ (BuildKit named context `packages`, see the header).
+# The app reaches it as ../../packages from /app, so it lands at /packages.
+COPY --from=packages . /packages
+# Each shared package installs its own runtime dependencies, as
+# apps/ui/docs/agents/shared-packages.md requires. Packages with none skip this.
+RUN for pkg in /packages/*/; do \
+      [ -f "$pkg/package.json" ] || continue; \
+      (cd "$pkg" && bun install --production); \
+    done
+RUN bun run build
+
+# ---- Runner ---------------------------------------------------------------
+FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae AS runner
+
+# Non-root user (Kubernetes / OpenShift friendly).
+# nginx writes its pid to /run/nginx.pid by default; that path needs to be
+# writable by the non-root user. Same for the cache, log, and tmp dirs.
+RUN addgroup -g 1001 -S app \
+ && adduser -S app -u 1001 -G app \
+ && mkdir -p /var/cache/nginx /var/log/nginx /var/run /run /tmp/nginx \
+ && chown -R app:app /var/cache/nginx /var/log/nginx /var/run /run /tmp/nginx /usr/share/nginx/html
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+COPY --from=builder --chown=app:app /app/dist /usr/share/nginx/html
+
+USER app
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+  CMD wget --quiet --spider http://127.0.0.1:8080/index.html || exit 1
+
+CMD ["nginx", "-g", "daemon off;"]

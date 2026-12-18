@@ -1,0 +1,27 @@
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+!.env.*.example
+node_modules/
+dist/
+build/
+coverage/
+.astro/
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.pnpm-store/
+.bun-install/
+.audit/
+ROADMAP.md
+
+# Local MCP client config — copied from .mcp.json.example and may carry
+# machine-specific paths or credentials. The committed example is the source.
+.mcp.json
+# Owned disposable agent verification state (contains test credentials).
+.agent-state/
+
+# tsforge review cache (local tooling by the same author; never part of the template)
+.tsforge/

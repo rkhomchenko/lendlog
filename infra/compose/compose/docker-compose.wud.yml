@@ -1,0 +1,82 @@
+# WUD (What's Up Docker): watches running containers for newer image tags.
+# Merged by dev.sh when WITH_WUD=1 (default for STACK=prod).
+#
+# Behaviour matrix (all flags in compose/.env):
+#
+#   WUD_TRIGGER_DOCKER_APP_AUTO=false  (default)  Notify-only: polls GHCR,
+#                                                  posts to Discord/Slack on
+#                                                  new tags; you decide when
+#                                                  to redeploy.
+#
+#   WUD_TRIGGER_DOCKER_APP_AUTO=true              Auto pull + recreate api/ui
+#                                                  the moment GHCR moves a tag.
+#                                                  Convenient for solo
+#                                                  operators; risky once real
+#                                                  users depend on the stack.
+#
+# Defaulting to notify-only is intentional: an unwatched auto-redeploy on
+# every main push has no canary, no health check, and no rollback. Wire
+# Discord or Slack and review the diff before flipping AUTO=true.
+#
+# The socket is mounted read-only by default, sufficient for notify-only
+# watching. Auto-redeploy (WUD_TRIGGER_DOCKER_APP_AUTO=true) needs to recreate
+# containers, so it additionally requires dropping the ":ro" suffix on the
+# socket mount below. Keeping write access opt-in limits the blast radius of a
+# compromised watched image or GHCR credential to read-only socket access.
+
+x-default-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  whatsupdocker:
+    logging: *default-logging
+    image: getwud/wud:8.2.2@sha256:2df7cafa0fc84cdd66ad976163abc5390fa5995e0b5788a90e6a5303706bc21a
+    profiles: [wud]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      WUD_LOG_LEVEL: ${WUD_LOG_LEVEL:-info}
+      WUD_WATCHER_LOCAL_CRON: ${WUD_SCHEDULE:-0 */6 * * *}
+      WUD_TRIGGER_DISCORD_1_URL: ${WUD_DISCORD_WEBHOOK:-}
+      WUD_TRIGGER_SLACK_ALERTS_TOKEN: ${WUD_SLACK_BOT_TOKEN:-}
+      WUD_TRIGGER_SLACK_ALERTS_CHANNEL: ${WUD_SLACK_CHANNEL:-}
+      WUD_REGISTRY_GHCR_USERNAME: ${WUD_GHCR_USERNAME:-}
+      WUD_REGISTRY_GHCR_TOKEN: ${WUD_GHCR_TOKEN:-}
+      # Default false: poll + notify only. Flip to true once notifications
+      # are wired and the stack has a tested rollback path.
+      WUD_TRIGGER_DOCKER_APP_AUTO: ${WUD_TRIGGER_DOCKER_APP_AUTO:-false}
+      WUD_TRIGGER_DOCKER_APP_PRUNE: ${WUD_TRIGGER_DOCKER_APP_PRUNE:-true}
+      WUD_TRIGGER_DOCKER_APP_MODE: batch
+    volumes:
+      # Read-only by default. Drop ":ro" only when enabling
+      # WUD_TRIGGER_DOCKER_APP_AUTO=true (auto pull + recreate).
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - wud_data:/store
+    ports:
+      - "${WUD_HOST_PORT:-3033}:3000"
+    networks:
+      - backend
+    # WUD serves an Express app on :3000 with a dedicated /health endpoint
+    # (HTTP 200 + JSON uptime). The image ships wget.
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_interval: 2s
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "${WUD_LIMITS_CPUS:-0.25}"
+          memory: "${WUD_LIMITS_MEMORY:-256M}"
+        reservations:
+          cpus: "${WUD_RESERVATIONS_CPUS:-0.05}"
+          memory: "${WUD_RESERVATIONS_MEMORY:-64M}"
+
+volumes:
+  wud_data:

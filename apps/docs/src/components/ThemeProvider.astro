@@ -1,0 +1,51 @@
+---
+/* First visits start in light mode. Explicit light/dark and the stored
+ * empty-string Auto preference remain compatible with Starlight's picker. */
+import { Icon } from "@astrojs/starlight/components";
+---
+
+{/* Inlined to avoid FOUC. */}
+<script is:inline>
+  window.StarlightThemeProvider = (() => {
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem("starlight-theme");
+      if (storedTheme === null) {
+        localStorage.setItem("starlight-theme", "light");
+        storedTheme = "light";
+      }
+    } catch {
+      // Rendering still has a deterministic default when storage is unavailable.
+    }
+    const preference = storedTheme === null ? "light" : storedTheme || "auto";
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+    const theme = preference === "auto" ? systemTheme : preference;
+    document.documentElement.dataset.theme =
+      theme === "dark" ? "dark" : "light";
+    return {
+      updatePickers(theme = preference) {
+        document.querySelectorAll("starlight-theme-select").forEach((picker) => {
+          const select = picker.querySelector("select");
+          if (select) select.value = theme;
+          /** @type {HTMLTemplateElement | null} */
+          const tmpl = document.querySelector(`#theme-icons`);
+          const newIcon = tmpl && tmpl.content.querySelector("." + theme);
+          if (newIcon) {
+            const oldIcon = picker.querySelector("svg.label-icon");
+            if (oldIcon) {
+              oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+            }
+          }
+        });
+      },
+    };
+  })();
+</script>
+
+<template id="theme-icons">
+  <Icon name="sun" class="light" />
+  <Icon name="moon" class="dark" />
+  <Icon name="laptop" class="auto" />
+</template>

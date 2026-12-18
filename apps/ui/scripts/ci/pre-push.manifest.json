@@ -1,0 +1,11 @@
+{
+  "ciWorkflow": ".github/workflows/apps-ui-validate.yml",
+  "requiredCommands": [
+    "bun run check",
+    "bun run test:ci",
+    "bun run build",
+    "bun run size:check",
+    "bun run size:check:modulepreload",
+    "bun run check:size-budget"
+  ]
+}

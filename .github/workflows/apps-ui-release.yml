@@ -1,0 +1,123 @@
+name: release
+
+# Two responsibilities in one workflow:
+#   1. changesets/action: opens a "Version Packages" PR or publishes when it
+#      merges, creating a GitHub Release with the changeset tag.
+#   2. Build + push the SPA's production image to GHCR.
+#
+# Image tags:
+#   - every push to main       → :latest + :sha-<7>
+#   - on a changesets publish  → also :<semver> (from the merged Version Packages PR)
+#
+# Downstream consumers (BoringStack's WUD service in the prod compose stack)
+# watch ghcr.io/<owner>/<repo>-ui:latest and auto-redeploy when a new sha
+# is pushed.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/ui/**"
+      - "packages/**"
+      - ".github/workflows/apps-ui-release.yml"
+
+concurrency:
+  group: apps-ui-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  packages: write
+
+jobs:
+  release:
+    defaults:
+      run:
+        working-directory: apps/ui
+    runs-on: ${{ !github.event.pull_request.head.repo.fork && vars.CI_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - name: Cache bun install
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('apps/ui/bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      # Opens or updates a "Version Packages" PR when changesets exist on main.
+      # On merge of that PR, this same step pushes the version bump + tag and
+      # creates the GitHub Release. The `published` output tells the image
+      # build below whether to add a :<semver> tag.
+      - name: Create Release Pull Request or publish
+        id: changesets
+        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        with:
+          cwd: apps/ui
+          version: bunx changeset version
+          publish: bunx changeset tag
+          createGithubReleases: true
+          commit: "chore: version packages"
+          title: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute image metadata
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          # Monorepo image names are suffix-based so API and UI publish distinct
+          # packages from the same repository.
+          images: ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}-ui
+          # Always produce :latest (on main) and :sha-<7>. Add the semver tag
+          # only when changesets actually published a new version on this run.
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=sha-,format=short
+            type=raw,value=${{ fromJSON(steps.changesets.outputs.publishedPackages || '[{"version":""}]')[0].version }},enable=${{ steps.changesets.outputs.published == 'true' }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.title=BoringStack UI
+            org.opencontainers.image.description=Vite + React + TanStack Query SPA
+            wud.watch=true
+
+      - name: Build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: apps/ui
+          file: apps/ui/Dockerfile.prod
+          build-contexts: |
+            packages=packages
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Default empty VITE_API_URL = same-origin path routing (the SPA hits
+          # /api/* on whatever host serves it). Cross-origin deployments
+          # override via a downstream build arg.
+          build-args: |
+            VITE_API_URL=
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

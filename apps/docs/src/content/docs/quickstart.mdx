@@ -1,0 +1,229 @@
+---
+title: Quickstart
+description: "One command sets the stack up: curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme. Or scaffold from the GitHub template, rename, run setup.sh, and sign in at localhost:7331."
+verifiedOn: "2026-09"
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+From nothing to a working dev stack in about three minutes. Docker and
+Docker Compose v2 are the only prerequisites for booting: Compose runs
+every runtime, so you need no local Postgres and no local Node. You do
+need Bun to *develop* once it is up, because every root script
+(`bun run check`, `bun run regen`, `bun run rename:project`) runs on it.
+
+After boot you have a register/login UI at `http://localhost:7331`, the marketing site at `http://localhost:7333`,
+the API at `http://localhost:7330/api/*` (OpenAPI spec served at
+`/swagger`), Postgres with migrations applied, Valkey for cache and
+BullMQ, and a generated TypeScript client wired into `apps/ui` that
+fails to compile the moment the API contract drifts. Optional overlays
+via env flags: Mailpit, Bull Board, observability, GlitchTip, image
+update notifications.
+
+## Prerequisites
+
+- Docker + Docker Compose v2 (`docker compose version` reports `v2.x` or newer).
+- About 4 GB of free RAM.
+- `git`. Optionally `gh`, authenticated, to get a GitHub-hosted repo.
+- Bun 1.4.5 to develop. Not needed to boot.
+
+## 1. Point an agent at it
+
+Paste this into your coding agent:
+
+```text
+Set up boringstack.xyz for me
+```
+
+It reads [/agents.md](/agents.md), which carries the install command, the
+health checks, the machine-readable config surface at
+[/scaffold-manifest.json](/scaffold-manifest.json), and the invariants that keep
+generated code passing CI. Nothing else needs to be in the prompt.
+
+## 2. Or run the one command yourself
+
+```bash
+curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme
+```
+
+Five phases, announced as they go: preflight (Compose v2, free ports, memory),
+scaffold, rename, boot, health check. It never prompts, so it works the same
+from a terminal, a CI job or an agent. Useful flags:
+
+| Flag | Effect |
+| ---- | ------ |
+| `--dry-run` | Print the resolved plan and exit without writing. |
+| `--json` | One JSON object per phase on stdout; human output on stderr. |
+| `--no-boot` | Scaffold and rename only; skip Docker. |
+| `--no-rename` | Keep the BoringStack identifiers. |
+| `--ghcr-owner`, `--domain`, `--dir`, `--ref` | Override the defaults. |
+
+Each phase exits with its own code (`3` preflight, `4` scaffold, `5` rename,
+`6` boot, `7` health), and every failure prints the fix.
+
+## 3. Or do it step by step
+
+The monorepo is a [GitHub template repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template),
+so `gh` can create your copy without touching a browser:
+
+```bash
+gh repo create <your-repo> \
+  --template boringstack-xyz/boringstack --private --clone
+cd <your-repo>
+```
+
+Without `gh`, clone and detach from upstream so this is your project rather than
+a fork:
+
+```bash
+git clone --depth 1 \
+  https://github.com/boringstack-xyz/boringstack <your-repo>
+cd <your-repo> && rm -rf .git && git init
+```
+
+Then rebrand. The script is idempotent and self-verifying: it fails if any
+upstream identifier survives the rewrite, and `DRY_RUN=1` previews the edits.
+
+```bash
+./scripts/rename-project.sh <project> <ghcr-owner> <domain>
+```
+
+API, UI, docs, Compose and bootstrap infrastructure all live in this one tree:
+`apps/api/` (Bun + Elysia + Drizzle), `apps/ui/` (Vite + React SPA),
+`apps/docs/` (this site), `infra/compose/` (the Docker Compose stack) and
+`infra/bootstrap/` (optional OpenTofu VPS bootstrap).
+
+<Aside type="note" title="Prefer the button?">
+  You can still open the
+  [repo page](https://github.com/boringstack-xyz/boringstack) and click **Use
+  this template → Create a new repository**, then clone the result. It does the
+  same thing as `gh repo create --template`. It is listed last here because an
+  agent cannot click it, and the agent path is the one this stack is built for.
+</Aside>
+
+## 4. Boot the local stack
+
+From the repo root:
+
+```bash
+./setup.sh --up
+```
+
+`setup.sh` bootstraps `infra/compose/compose/.env`, generates a
+`GLITCHTIP_SECRET_KEY`, makes the compose scripts executable, and with
+`--up` runs `./dev.sh up -d --build`.
+
+Or do the same thing by hand:
+
+```bash
+cd infra/compose/compose
+cp .env.example .env
+chmod +x dev.sh ../scripts/*.sh
+./dev.sh up -d --build
+```
+
+First boot pulls base images, builds the api/ui dev images, and runs
+migrations. If you set `SUPERUSER_EMAIL` and `SUPERUSER_PASSWORD` in
+`compose/.env`, an admin user is also created. About three minutes on
+a fast laptop.
+
+<Aside type="caution" title="Do not run prod off a raw compose/.env">
+  The `compose/.env` flow above is for local development only.
+  Production secrets belong in a secret manager (1Password, Vault,
+  Infisical, Doppler, or SOPS) and get resolved at boot via
+  `op run --env-file=.env.production` or the equivalent CLI. One
+  compromised dev dependency on the box scrapes raw `.env` files;
+  `op://` references stay inert. See [Secrets management](/infra/secrets/)
+  before you deploy.
+</Aside>
+
+## 5. Sign in
+
+Open `http://localhost:7331`.
+
+If you set `SUPERUSER_EMAIL` and `SUPERUSER_PASSWORD` in
+`compose/.env` before booting, sign in with those credentials. That
+path runs `scripts/db/seed-superuser.ts`, which is the only thing that
+sets `is_platform_admin`. It skips an email that already exists rather
+than promoting it, so give it an address you have not registered.
+
+Otherwise click "Sign up" and register. That makes you the owner of
+your own account, since every signup creates a personal account, an
+owner membership and a Free plan row in one transaction. It does not
+make you a platform admin, whatever order you register in. You land on
+a dashboard that's intentionally empty. Start building from here.
+
+## 6. Build your first feature
+
+The dashboard is intentionally empty so you start shipping
+immediately. BoringStack supports two workflows for adding features,
+both agent-friendly. Pick one per session; switch any time.
+
+### Path A: tell the agent what you want
+
+In Claude Code or Cursor, run `/add-full-feature` and describe the
+slice you want to ship. The skill at
+`.claude/skills/add-full-feature/SKILL.md` coordinates the api half, then
+the OpenAPI regen, then the ui half. Good for small changes where
+you trust the agent to stay scoped.
+
+### Path B: spec loop
+
+Run `bun run spec:init` once per project to wire the spec loop
+(creates `.specs/next.md`, the `/spec` slash command, and a TypeScript
+gate that blocks source writes until you approve a slice). Then in
+the agent:
+
+1. `/spec explore <idea>`.
+2. `/spec slice`.
+3. You approve the slice.
+4. `/spec build`.
+
+The gate at `tools/spec-loop/hooks/gate.ts` is the discipline:
+useful when the agent's tendency to over-build is the failure mode
+you're worried about.
+
+The spec loop is opt-in. A fresh `bun run spec:init` writes four
+files (`.specs/next.md`, `.claude/commands/spec.md`,
+`.claude/settings.json`, `.cursor/hooks.json`). Skip it and Path A is
+the default. See [Spec loop](/skills/spec-loop/) for the deep dive.
+
+## What's running
+
+- **postgres (port 5432)**: app database; schemas `auth`, `billing`, `audit`, `app`, `notifications`.
+- **valkey (port 6379)**: cache and BullMQ queues.
+- **api-migrate (one-shot)**: runs `db:push` and the optional superuser seed, then exits.
+- **api-dev (port 7330)**: Bun + Elysia API with hot reload via bind mount.
+- **ui-dev (port 7331)**: Vite dev server; proxies `/api/*` to `api-dev`.
+- **site-dev (port 7333)**: Astro dev server for the public marketing site in `apps/site`. On by default in dev; set `WITH_SITE=0` to skip it. See [Public site](/site/overview/).
+
+Traefik runs only in the prod profile. In prod it terminates TLS on two
+hosts. The public site (`apps/site`) is on the apex. The app is on
+`app.<domain>`, where `/api/*` plus `/health` go to the api container and
+everything else goes to the ui container. Set `WITH_SITE=0` to serve the
+app from the apex instead, with no marketing site.
+
+## Common next steps
+
+- **Regenerate cross-app contracts:** `bun run regen` from the repo root. The api must be on :7330 for the OpenAPI fetch to succeed.
+- **Everything ships wired in dev.** Cache (Valkey), real-time SSE notifications, Web Push (VAPID keys auto-generated on first boot), Bull-board, Mailpit, observability, and error tracking are all on by default. Inspect them at: Grafana `http://localhost:3010`, GlitchTip `http://glitchtip.localhost`, Bull-board `http://bullmq.localhost`, Mailpit `http://localhost:8025`. See [Profiles & overlays](/infra/profiles-and-overlays/) for the full default matrix and the off switches.
+- **Production deploy:** [Deployment](/topics/deployment/) covers GHCR images, TLS, firewall, and backups.
+
+## Stop the stack
+
+From `infra/compose/compose/`, `./dev.sh down` stops everything and
+keeps the volumes on disk. To wipe data as well, run
+`./scripts/compose-down-clean.sh` from `infra/compose/`; it prompts
+before deleting, or set `CONFIRM=yes` to skip the prompt.
+
+## After setup
+
+For account-owned feature work, follow the [verified agent workflow](/skills/verified-workflow/) and [account-resource recipe](/recipes/add-account-resource/). The commands give both engineers and agents structured evidence from isolated integration services. Existing installations should also read the [security upgrade runbook](/runbooks/security-upgrade/).
+
+## Related
+
+- [Why BoringStack](/architecture/why-boringstack/). What ships in the box.
+- [Repository layout](/architecture/monorepo-layout/). Monorepo folders and contracts.
+- [Environment variables](/reference/env-vars/). What loads from where.
+- [Deployment](/topics/deployment/). Production runtime path.
+- [Provisioning with OpenTofu](/topics/provisioning-with-tofu/). `tofu apply` to a live VPS.

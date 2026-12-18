@@ -1,0 +1,17 @@
+{
+  "extends": "../apps/api/tsconfig.json",
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "../apps/api/node_modules/.cache/tsc/tools.tsbuildinfo",
+    "types": [],
+    "typeRoots": ["../apps/api/node_modules/@types"],
+    "noUnusedLocals": true
+  },
+  "include": [
+    "agent/**/*.ts",
+    "agent-evals/**/*.ts",
+    "factory/**/*.ts",
+    "../apps/api/node_modules/bun-types/index.d.ts"
+  ],
+  "exclude": []
+}

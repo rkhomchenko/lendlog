@@ -1,0 +1,70 @@
+# Mailpit: local SMTP catcher for testing transactional email flows.
+#
+# Captures every email the api sends (when EMAIL_PROVIDER=smtp + SMTP_HOST=mailpit),
+# without ever delivering them. View the rendered HTML in the web UI at
+# http://localhost:8025, useful for iterating on email templates without
+# bouncing through Resend/SendGrid/Cloudflare.
+#
+# Merged in by dev.sh when WITH_MAILPIT=1. Dev-only.
+#
+# https://mailpit.axllent.org
+
+x-default-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  # Route the dev API's mail to the catcher whenever this overlay is merged,
+  # so `docker compose -f ... -f docker-compose.mailpit.yml` behaves the same
+  # as dev.sh with WITH_MAILPIT=1. The base file keeps the cloudflare default
+  # for the smoke profile, which shares api-dev but never merges this overlay.
+  api-dev:
+    environment:
+      EMAIL_PROVIDER: ${API_DEV_EMAIL_PROVIDER:-smtp}
+      SMTP_HOST: ${API_DEV_SMTP_HOST:-mailpit}
+      SMTP_PORT: ${API_DEV_SMTP_PORT:-1025}
+
+  mailpit:
+    logging: *default-logging
+    image: axllent/mailpit:v1.21@sha256:81370195cd4a0eab9604d17c2617a7525b0486f9365555253b6c5376c6350f1a
+    profiles: [mailpit]
+    restart: unless-stopped
+    # Defense-in-depth: block privilege escalation even on this dev-only
+    # daemon, matching every other long-running service in the stack. (The
+    # no-new-privileges guardrail renders prod overlays only, so it does not
+    # enforce this here, we set it for consistency, not to satisfy a check.)
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      MP_MAX_MESSAGES: "5000"
+      MP_DATABASE: /data/mailpit.db
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    volumes:
+      - mailpit_data:/data
+    ports:
+      - "${MAILPIT_UI_HOST_PORT:-8025}:8025"   # web UI
+      - "${MAILPIT_SMTP_HOST_PORT:-1025}:1025"   # SMTP
+    networks:
+      - backend
+    healthcheck:
+      test:
+        ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8025/readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_interval: 2s
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "${MAILPIT_LIMITS_CPUS:-0.25}"
+          memory: "${MAILPIT_LIMITS_MEMORY:-128M}"
+        reservations:
+          cpus: "${MAILPIT_RESERVATIONS_CPUS:-0.05}"
+          memory: "${MAILPIT_RESERVATIONS_MEMORY:-32M}"
+
+volumes:
+  mailpit_data:

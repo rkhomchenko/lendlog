@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/**/index.ts",
+    "src/**/*.generated.ts",
+    "src/components/ui/**/*.tsx",
+    "scripts/**/*.ts",
+    "e2e/**/*.spec.ts",
+    "e2e/walkthroughs/**/*.walk.ts",
+    "tests/**/*.test.ts",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.stories.tsx"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}!",
+    "src/**/*.css",
+    "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "tests/**/*.ts",
+    "!tests/lint-meta/fixtures/**"
+  ],
+  "ignoreDependencies": ["shadcn"],
+  "ignoreExportsUsedInFile": true,
+  "include": ["files", "dependencies", "unlisted", "exports", "types"]
+}

@@ -1,0 +1,392 @@
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /apps/api
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 8
+    labels: ["dependencies"]
+    commit-message:
+      # include: scope appends (deps) or (deps-dev), giving chore(deps): ...
+      prefix: "chore"
+      include: scope
+    cooldown:
+      default-days: 7
+    # Catch-all grouping. The previous per-family groups (elysia, drizzle,
+    # bullmq, email, lint, observability, ai, …) were an allowlist: anything
+    # not named fell through as its own PR, so a normal week produced ~20
+    # single-package PRs (four separate @opentelemetry/* ones, `knip` once per
+    # app, and so on) and the named list needed extending for every new dep.
+    # Matching "*" by dependency-type caps this at two PRs per app: runtime
+    # deps kept separate from tooling so review risk stays distinguishable.
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        patterns: ["*"]
+      development-dependencies:
+        dependency-type: "development"
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "elysia"
+        update-types: ["version-update:semver-major"]
+      # elysia-rate-limit 5.x requires `elysia >= 2.0.0`, but Elysia has no
+      # stable 2.0.0: the 2.x line exists only under the `next`/`experimental`
+      # dist-tags, and `elysia` itself is major-ignored just above. Stay on
+      # 4.6.2 (peer `elysia >= 1.0.0`) until Elysia 2 ships stable and we do
+      # that upgrade deliberately.
+      - dependency-name: "elysia-rate-limit"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "drizzle-orm"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "drizzle-kit"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "bullmq"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "ioredis"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "stripe"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: bun
+    directory: /apps/ui
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 8
+    labels: ["dependencies"]
+    commit-message:
+      # include: scope appends (deps) or (deps-dev), giving chore(deps): ...
+      prefix: "chore"
+      include: scope
+    cooldown:
+      default-days: 7
+    # Catch-all grouping, see the rationale on the apps/api block above.
+    # Note this keeps React's own pins together: react, react-dom and
+    # react-router-dom are production, while @types/react and
+    # @types/react-dom are development, so they land in sibling PRs. The
+    # `overrides` entries mirroring them still have to move in lockstep;
+    # the package-override-parity lint-meta rule catches it if they drift.
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        patterns: ["*"]
+      development-dependencies:
+        dependency-type: "development"
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "zod"
+        update-types: ["version-update:semver-major"]
+      # @sentry/react 11.13.0 grows the initial-route bundle by ~230 B gzip,
+      # which pushes it past the 270 kB budget in .size-limit.json (270.05 kB
+      # vs 270 kB). The budget must not be raised, so stay on 11.10.0.
+      # Try again on 2027-01-15 (or sooner if a release shrinks the bundle).
+      - dependency-name: "@sentry/react"
+        versions: [">= 11.13.0, < 12"]
+      # i18next 27.2.1 grows the initial-route bundle by ~50 B gzip, which
+      # pushes it past the 270 kB budget in .size-limit.json (270.01 kB vs
+      # 270 kB; 27.1.5 measures 269.96 kB). The budget must not be raised, so
+      # stay on 27.1.5. Try again on 2027-01-15 (or sooner if a release
+      # shrinks the bundle).
+      - dependency-name: "i18next"
+        versions: [">= 27.2.1, < 28"]
+      # @tanstack/react-query 5.108.3 grows the initial-route bundle by ~4 B
+      # gzip, which pushes it past the 270 kB budget in .size-limit.json
+      # (270004 B vs 270000 B; 5.108.1 measures 269.98 kB). The budget must not
+      # be raised, so stay on 5.108.1. The devtools package is pinned to the
+      # same version as react-query. Try again on 2027-01-15 (or sooner if a
+      # release shrinks the bundle).
+      - dependency-name: "@tanstack/react-query"
+        versions: [">= 5.108.3, < 6"]
+      - dependency-name: "@tanstack/react-query-devtools"
+        versions: [">= 5.108.3, < 6"]
+
+  - package-ecosystem: bun
+    directory: /apps/docs
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies"]
+    commit-message:
+      # include: scope appends (deps) or (deps-dev), giving chore(deps): ...
+      prefix: "chore"
+      include: scope
+    cooldown:
+      default-days: 7
+    # This block had no groups at all, so every docs dep (astro, starlight,
+    # wrangler, ws, mermaid …) arrived as its own PR.
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        patterns: ["*"]
+      development-dependencies:
+        dependency-type: "development"
+        patterns: ["*"]
+    ignore:
+      # @astrojs/cloudflare 13.x requires Astro 6 (uses astro/app/manifest
+      # which is not exported by Astro 5). Stay on 12.x until we bump Astro.
+      - dependency-name: "@astrojs/cloudflare"
+        update-types: ["version-update:semver-major"]
+      # astro-mermaid declares a peer of mermaid ^10 || ^11, and mermaid 12
+      # pulls lodash-es 4.17.23 (GHSA-r5fr-rjxr-66jc) through chevrotain's
+      # exact pin. Move together once astro-mermaid supports 12.
+      - dependency-name: "mermaid"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: bun
+    directory: /apps/admin
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "chore"
+      include: scope
+    cooldown:
+      default-days: 7
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        patterns: ["*"]
+      development-dependencies:
+        dependency-type: "development"
+        patterns: ["*"]
+    ignore:
+      # typescript-eslint (8.73.0) throws "does not support TS 7.0" at load, so
+      # eslint cannot run on typescript 7.x. TS 7 is already checked through the
+      # typescript-native alias. Try again on 2027-01-15, or once typescript-eslint
+      # supports TS >=7.1 (typescript-eslint#10940).
+      - dependency-name: "typescript"
+        versions: [">=7.0.0 <8.0.0"]
+
+  - package-ecosystem: bun
+    directory: /apps/site
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies"]
+    commit-message:
+      # include: scope appends (deps) or (deps-dev), giving chore(deps): ...
+      prefix: "chore"
+      include: scope
+    cooldown:
+      default-days: 7
+    groups:
+      production-dependencies:
+        dependency-type: "production"
+        patterns: ["*"]
+      development-dependencies:
+        dependency-type: "development"
+        patterns: ["*"]
+    ignore:
+      # astro check does not support TypeScript 7 yet.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies", "ci"]
+    commit-message:
+      prefix: "chore(ci)"
+    # One PR for all action bumps. dependency-type doesn't apply to this
+    # ecosystem, so a single "*" group is the equivalent.
+    groups:
+      github-actions:
+        patterns: ["*"]
+    ignore:
+      # changesets/action 2.x requires Changesets CLI v3 and validates it at
+      # runtime, directing CLI v2 users back to @v1. apps/ui is on
+      # @changesets/cli 2.31.0. v2 also renames every input and removes
+      # `cwd`, which the monorepo layout relies on (.changeset lives in
+      # apps/ui, not the repo root). Revisit together with the CLI v3
+      # upgrade, not as a dependency bump.
+      - dependency-name: "changesets/action"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directory: /apps/api
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies", "docker"]
+    commit-message:
+      prefix: "chore(docker)"
+    groups:
+      docker-images:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "oven/bun"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directory: /apps/ui
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies", "docker"]
+    commit-message:
+      prefix: "chore(docker)"
+    groups:
+      docker-images:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "oven/bun"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directory: /apps/site
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies", "docker"]
+    commit-message:
+      prefix: "chore(docker)"
+    groups:
+      docker-images:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "oven/bun"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "nginx"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directory: /infra/compose/compose
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies", "docker"]
+    commit-message:
+      prefix: "chore(docker)"
+    groups:
+      docker-images:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "valkey/valkey"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "traefik"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: docker
+    directory: /tools/agent-evals/isolated
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies", "docker"]
+    commit-message:
+      prefix: "chore(docker)"
+    groups:
+      docker-images:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "oven/bun"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "mcr.microsoft.com/playwright"
+        update-types: ["version-update:semver-major"]
+      # The image must match @playwright/test in apps/ui (1.65.1). 1.65.2 of
+      # @playwright/test is younger than the 7-day minimum-release-age, so it
+      # cannot be installed yet and the isolation check fails on the mismatch.
+      # Try again on or after 2026-12-09, bumping both together.
+      # A bare "1.65.2" did not match the v1.65.2-noble tag (PR #638 was still
+      # opened), so the entry is a range.
+      - dependency-name: "mcr.microsoft.com/playwright"
+        versions: [">= 1.65.2, < 1.66"]
+      # The range above still did not match the v1.65.2-noble tag (PRs #639 and
+      # #641 were opened anyway and failed the isolation check), so also hold
+      # patch updates of the image. Remove this entry and the range on or after
+      # 2026-12-09, when @playwright/test and the image can bump together.
+      - dependency-name: "mcr.microsoft.com/playwright"
+        update-types: ["version-update:semver-patch"]
+      # PR #649 (v1.65.2-noble) was opened despite both entries above and failed
+      # the isolation check on the same mismatch, so also name the tag exactly.
+      # Remove this entry too on or after 2026-12-09.
+      - dependency-name: "mcr.microsoft.com/playwright"
+        versions: ["v1.65.2-noble"]
+      # PR #654 (v1.65.2-noble again) failed the isolation check on the same
+      # mismatch with every entry above in place, so also use the wildcard form
+      # for the whole 1.65 line. Remove this entry too on or after 2026-12-09.
+      - dependency-name: "mcr.microsoft.com/playwright"
+        versions: ["1.65.x"]
+      # PR #665 (v1.65.2-noble) failed the isolation check again: the image
+      # must match @playwright/test 1.65.1 and 1.65.2 is still inside the 7-day
+      # minimum-release-age. Also name the image without the registry host in
+      # case Dependabot reports it that way. Try again on or after 2026-12-09,
+      # bumping @playwright/test and the image together, then remove every
+      # playwright entry above and this one.
+      - dependency-name: "playwright"
+        versions: [">= 1.65.2, < 1.66"]
+      # PR #679 (v1.65.2-noble, new digest) failed the isolation check on the
+      # same mismatch: the image must match @playwright/test 1.65.1 in apps/ui,
+      # and 1.65.2 is inside the 7-day minimum-release-age. Try again on or
+      # after 2026-12-09, bumping @playwright/test and the image together, then
+      # remove all playwright entries.
+      - dependency-name: "mcr.microsoft.com/playwright"
+        versions: ["v1.65.2-noble", ">= 1.65.2, < 1.66"]
+      # PR #685 (v1.65.2-noble, digest sha256:d25b33f3...) failed the isolation
+      # check on the same mismatch: the image must match @playwright/test 1.65.1
+      # in apps/ui. The image was put back to v1.65.1-noble. Try again on or
+      # after 2026-12-16, but only by bumping @playwright/test (package.json and
+      # bun.lock, once past the 7-day minimum-release-age) and the image in one
+      # change; then remove all playwright entries.
+      - dependency-name: "mcr.microsoft.com/playwright"
+        versions: ["v1.65.2-noble", ">= 1.65.2, < 1.66", "1.65.x"]
+      # PR #693 (v1.65.2-noble) failed the isolation check (api.check) again
+      # with the image ahead of @playwright/test 1.65.1 in apps/ui. The image was
+      # put back to v1.65.1-noble. Try again on or after 2026-12-16, bumping
+      # @playwright/test (package.json and bun.lock, with Bun 1.4.5) and the
+      # image in one change; then remove all playwright entries.
+      - dependency-name: "mcr.microsoft.com/playwright"
+        versions: ["v1.65.2-noble", ">= 1.65.2, < 1.66", "1.65.x"]
+
+  - package-ecosystem: terraform
+    directory: /infra/bootstrap
+    schedule:
+      interval: daily
+      time: "09:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 4
+    labels: ["dependencies", "terraform"]
+    commit-message:
+      prefix: "chore(tofu)"
+    groups:
+      terraform-providers:
+        patterns: ["*"]

@@ -1,0 +1,193 @@
+name: Coordinated production release
+
+# The only workflow that publishes images for the Kubernetes (Argo) target.
+# It builds the API, migrations, UI and public site for one commit as
+# candidates. Only when every build succeeds does one commit pin all four digests in
+# infra/k3s/overlays/prod/kustomization.yaml. Argo then syncs that single set,
+# so the UI can never run ahead of the API it needs.
+# Compose/WUD keeps its own publishers (apps-api-release.yml, apps-ui-release.yml).
+# They push :latest and sha-* tags that Kubernetes never references.
+# See infra/k3s/README.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - "packages/**"
+      - "scripts/release/**"
+      - ".github/workflows/**"
+      - "infra/k3s/**"
+      - "!infra/k3s/overlays/prod/kustomization.yaml"
+
+# Serialize releases. A stale source commit fails before promotion.
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  # Off until an operator opts in (see the release job's condition). Waiting for
+  # CI stays on GitHub-hosted runners: production release never uses CI_RUNNER.
+  checks:
+    name: wait for CI
+    if: vars.PRODUCTION_RELEASE_MODE == 'coordinated'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      superseded: ${{ steps.gate.outputs.superseded }}
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      # Credentials stay on (read-only GITHUB_TOKEN): the superseded check
+      # runs `git fetch` against this private repository.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      # A commit that a newer main push superseded ends here as a skip: the
+      # newer release ships it, and its checks may have been cancelled.
+      - name: Wait for this commit's applicable CI checks
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bun scripts/release/release.mjs gate
+
+  release:
+    needs: checks
+    # Off until an operator opts in. A fresh template has no cluster, and an
+    # older install may still run argocd-image-updater, which would overwrite
+    # the coordinated digests. See infra/k3s/README.md for the activation steps.
+    if: vars.PRODUCTION_RELEASE_MODE == 'coordinated' && needs.checks.outputs.superseded != 'true'
+    # Builds the candidate images (Docker), so GitHub-hosted.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Candidate tags only. Nothing moves `latest` or `sha-*`, and nothing is
+      # promoted until all four builds below have succeeded.
+      - name: Build API candidate
+        id: api
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: apps/api
+          file: apps/api/Dockerfile.prod
+          build-contexts: |
+            packages=packages
+          push: true
+          tags: ghcr.io/${{ github.repository }}-api:candidate-${{ github.sha }}
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=release-api
+          cache-to: type=gha,scope=release-api,mode=max
+      - name: Build migrations candidate
+        id: migrations
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: apps/api
+          file: apps/api/Dockerfile.prod
+          build-contexts: |
+            packages=packages
+          target: migrations
+          push: true
+          tags: ghcr.io/${{ github.repository }}-migrations:candidate-${{ github.sha }}
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=release-migrations
+          cache-to: type=gha,scope=release-migrations,mode=max
+      - name: Build UI candidate
+        id: ui
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: apps/ui
+          file: apps/ui/Dockerfile.prod
+          build-contexts: |
+            packages=packages
+          push: true
+          tags: ghcr.io/${{ github.repository }}-ui:candidate-${{ github.sha }}
+          # Same-origin API by default. Public URL, Sentry and VAPID values come
+          # from repository variables, so no product domain is hard-coded here.
+          build-args: |
+            VITE_API_URL=
+            VITE_PUBLIC_URL=${{ vars.VITE_PUBLIC_URL }}
+            VITE_SENTRY_DSN=${{ vars.VITE_SENTRY_DSN }}
+            VITE_VAPID_PUBLIC_KEY=${{ vars.VITE_VAPID_PUBLIC_KEY }}
+            VITE_GA_MEASUREMENT_ID=${{ vars.VITE_GA_MEASUREMENT_ID }}
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=release-ui
+          cache-to: type=gha,scope=release-ui,mode=max
+      # Public site configuration is build-time only (validated by the Astro
+      # build); the values live in git so a change rebuilds the image.
+      - name: Load production site configuration
+        id: site_config
+        run: |
+          set -a
+          . infra/k3s/overlays/prod/site-build.env
+          set +a
+          {
+            echo "site_url=$SITE_URL"
+            echo "app_url=$APP_URL"
+            echo "contact_email=$CONTACT_EMAIL"
+            echo "analytics_script_url=$ANALYTICS_SCRIPT_URL"
+            echo "analytics_website_id=$ANALYTICS_WEBSITE_ID"
+          } >> "$GITHUB_OUTPUT"
+      - name: Build site candidate
+        id: site
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: apps/site
+          file: apps/site/Dockerfile
+          target: production
+          push: true
+          tags: ghcr.io/${{ github.repository }}-site:candidate-${{ github.sha }}
+          build-args: |
+            SITE_URL=${{ steps.site_config.outputs.site_url }}
+            APP_URL=${{ steps.site_config.outputs.app_url }}
+            CONTACT_EMAIL=${{ steps.site_config.outputs.contact_email }}
+            ANALYTICS_SCRIPT_URL=${{ steps.site_config.outputs.analytics_script_url }}
+            ANALYTICS_WEBSITE_ID=${{ steps.site_config.outputs.analytics_website_id }}
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=release-site
+          cache-to: type=gha,scope=release-site,mode=max
+      - name: Promote complete image set in one GitOps commit
+        env:
+          API_DIGEST: ${{ steps.api.outputs.digest }}
+          MIGRATIONS_DIGEST: ${{ steps.migrations.outputs.digest }}
+          UI_DIGEST: ${{ steps.ui.outputs.digest }}
+          SITE_DIGEST: ${{ steps.site.outputs.digest }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          # No force pushes, rebases, partial promotions or stale release retries.
+          # Main moved on during the builds: the newer commit's release ships
+          # instead, so this one ends as a clean skip, not a failure.
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "Superseded by a newer main commit; no images promoted from $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bun scripts/release/release.mjs pin
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add infra/k3s/overlays/prod/kustomization.yaml
+          git commit -m "deploy: promote complete release $GITHUB_SHA"
+          git push origin HEAD:main
+          echo "Promoted four images from $GITHUB_SHA. Argo rollout health must still be checked." >> "$GITHUB_STEP_SUMMARY"

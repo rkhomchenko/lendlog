@@ -1,0 +1,40 @@
+{
+  "name": "boringstack",
+  "private": true,
+  "description": "BoringStack monorepo \u2014 api, ui, docs, and infra templates",
+  "scripts": {
+    "regen": "bash scripts/stack-regen.sh",
+    "skills:sync": "bun scripts/sync-agent-skills.ts",
+    "skills:check": "bun scripts/sync-agent-skills.ts --check",
+    "check": "bash scripts/stack-check.sh",
+    "check:full": "bash scripts/stack-check.sh --full",
+    "rename:project": "bash scripts/rename-project.sh",
+    "spec:init": "bun scripts/spec-init.ts",
+    "postinstall": "bash scripts/ci/install-git-hooks.sh",
+    "install:hooks": "bash scripts/ci/install-git-hooks.sh",
+    "agent:verify": "bun tools/agent/cli.ts",
+    "agent:check": "bun run agent:quality && bun test tools/agent tools/factory",
+    "sandbox:up": "bun tools/agent/sandbox/cli.ts up",
+    "sandbox:down": "bun tools/agent/sandbox/cli.ts down",
+    "sandbox:inspect": "bun tools/agent/sandbox/cli.ts inspect",
+    "agent:inspect": "bun tools/agent/inspect-cli.ts",
+    "agent:check:docker": "AGENT_DOCKER_TESTS=true bun test tools/agent/sandbox/lifecycle.test.ts tools/agent/isolated.test.ts",
+    "agent:eval": "bun tools/agent-evals/run.ts",
+    "agent:sync": "bun tools/agent/sync-cli.ts",
+    "agent:resource": "bun tools/agent/generate/cli.ts",
+    "agent:inventory": "bun tools/agent/inventory-cli.ts",
+    "factory": "bun tools/factory/cli.ts",
+    "factory:check": "bun test tools/factory",
+    "agent:recover": "bun tools/agent/recover-cli.ts",
+    "agent:lint": "cd tools && bun ../apps/api/node_modules/eslint/bin/eslint.js --max-warnings=0 agent agent-evals factory",
+    "agent:typecheck": "bun apps/api/node_modules/typescript/bin/tsc -p tools/tsconfig.json",
+    "agent:format:check": "bun tools/agent/format-cli.ts",
+    "agent:format": "bun tools/agent/format-cli.ts --write",
+    "agent:quality": "bun run agent:typecheck && bun run agent:lint && bun run agent:format:check"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "bun": "1.4.5"
+  },
+  "packageManager": "bun@1.4.5"
+}

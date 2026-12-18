@@ -1,0 +1,86 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: infra-k3s-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: kustomize build
+    runs-on: ${{ !github.event.pull_request.head.repo.fork && (vars.CI_LIGHT_RUNNER || vars.CI_RUNNER) || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Detect relevant changes
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          token: ""
+          filters: |
+            code:
+              - 'infra/k3s/**'
+              - 'scripts/release/**'
+              - 'apps/api/Dockerfile.prod'
+              - 'apps/api/drizzle/**'
+              - '.github/workflows/infra-k3s-validate.yml'
+              - '.github/workflows/production-release.yml'
+
+      - name: Install kubectl (bundles kustomize)
+        if: steps.filter.outputs.code == 'true'
+        uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
+
+      - name: Set up Bun
+        if: steps.filter.outputs.code == 'true'
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      # `kubectl kustomize` renders base + prod overlay offline. Catches the
+      # realistic breakage: bad resource refs, malformed YAML, broken patches,
+      # and the swappable secrets component wiring. CRDs (CNPG, Traefik,
+      # cert-manager, VSO, ServiceMonitor) need no schema here; render is enough.
+      - name: Build base
+        if: steps.filter.outputs.code == 'true'
+        run: kubectl kustomize infra/k3s/base > /dev/null
+
+      - name: Build prod overlay
+        if: steps.filter.outputs.code == 'true'
+        run: kubectl kustomize infra/k3s/overlays/prod > /dev/null
+
+      # The LAN-only operator dashboard is not part of the prod release, but its
+      # overlay must still render.
+      - name: Build admin overlay
+        if: steps.filter.outputs.code == 'true'
+        run: kubectl kustomize infra/k3s/overlays/admin > /dev/null
+
+      # The alternative secrets backends must also stay renderable. `plain`
+      # needs a secret.env (gitignored), so seed a throwaway one for the check.
+      - name: Build sealed secrets component
+        if: steps.filter.outputs.code == 'true'
+        run: kubectl kustomize infra/k3s/overlays/prod/secrets/sealed > /dev/null
+
+      - name: Build plain secrets component
+        if: steps.filter.outputs.code == 'true'
+        run: |
+          set -euo pipefail
+          printf 'JWT_SECRET=x\nVALKEY_PASSWORD=x\n' > infra/k3s/overlays/prod/secrets/plain/secret.env
+          trap 'rm -f infra/k3s/overlays/prod/secrets/plain/secret.env' EXIT
+          kubectl kustomize infra/k3s/overlays/prod/secrets/plain > /dev/null
+
+      # Release invariants on the real render: digest-pinned images, no
+      # image-updater, a migrate-only Job, a read-only API, and the release
+      # script's pin contract. See infra/k3s/README.md.
+      - name: Test production release invariants
+        if: steps.filter.outputs.code == 'true'
+        run: bun test infra/k3s/tests scripts/release
