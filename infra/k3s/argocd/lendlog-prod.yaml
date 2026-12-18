@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: boringstack-prod
+  name: lendlog-prod
   namespace: argocd
   # No argocd-image-updater annotations. Image digests are promoted by
   # .github/workflows/production-release.yml in one commit to
@@ -12,12 +12,12 @@ spec:
   source:
     # Your fork's repo. Add it to ArgoCD as a repo credential (SSH deploy key
     # for private repos).
-    repoURL: git@github.com:boringstack-xyz/boringstack.git
+    repoURL: git@github.com:rkhomchenko/lendlog.git
     targetRevision: main
     path: infra/k3s/overlays/prod
   destination:
     server: https://kubernetes.default.svc
-    namespace: boringstack-prod
+    namespace: lendlog-prod
   syncPolicy:
     automated:
       prune: true

@@ -1,16 +1,16 @@
-# Default alert rules shipped with BoringStack observability.
+# Default alert rules shipped with Lendlog observability.
 #
 # Wire-up: prometheus.yml loads this file via `rule_files: [./rules.yml]`.
 # Alerts fan out through alertmanager.yml, add a slack_configs /
 # webhook_configs entry to the `default` receiver to turn alerts into
 # messages.
 #
-# Thresholds are conservative defaults for a single-host BoringStack
+# Thresholds are conservative defaults for a single-host Lendlog
 # deployment. Tune per workload, a busy app may legitimately push
 # 4xx/5xx counts higher than a quiet one.
 
 groups:
-  - name: boringstack-api
+  - name: lendlog-api
     interval: 30s
     rules:
       - alert: ApiServerErrorsHigh
@@ -96,7 +96,7 @@ groups:
         # sync FS calls, JSON.parse of large bodies, regex catastrophes,
         # CPU-bound work outside a worker thread.
         expr: |
-          nodejs_eventloop_lag_p99_seconds{app="boringstack-api"} > 0.2
+          nodejs_eventloop_lag_p99_seconds{app="lendlog-api"} > 0.2
         for: 5m
         labels:
           severity: warn
@@ -115,7 +115,7 @@ groups:
         # to new work for noticeable stretches. Page immediately, at
         # this point requests are queueing and users are seeing it.
         expr: |
-          nodejs_eventloop_lag_p99_seconds{app="boringstack-api"} > 1
+          nodejs_eventloop_lag_p99_seconds{app="lendlog-api"} > 1
         for: 2m
         labels:
           severity: page
@@ -133,7 +133,7 @@ groups:
         # no headroom, the next burst of traffic tips you into queueing.
         # Lag may still look fine if the loop is just keeping up.
         expr: |
-          avg_over_time(nodejs_eventloop_utilization{app="boringstack-api"}[5m]) > 0.9
+          avg_over_time(nodejs_eventloop_utilization{app="lendlog-api"}[5m]) > 0.9
         for: 10m
         labels:
           severity: warn
@@ -147,7 +147,7 @@ groups:
             busy via the Tempo trace waterfalls and refactor toward
             async / worker threads.
 
-  - name: boringstack-database
+  - name: lendlog-database
     interval: 30s
     rules:
       - alert: PostgresDown
@@ -191,7 +191,7 @@ groups:
           description: |
             Replication is behind by {{ $value | humanizeDuration }}. Replicas may serve stale reads.
 
-  - name: boringstack-host
+  - name: lendlog-host
     interval: 30s
     rules:
       - alert: DiskSpaceLow
@@ -257,7 +257,7 @@ groups:
           description: |
             Host metrics will be stale until the exporter is restarted.
 
-  - name: boringstack-edge
+  - name: lendlog-edge
     interval: 30s
     rules:
       - alert: TraefikDown

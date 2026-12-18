@@ -10,14 +10,14 @@ import {
 } from "./tracker.fixtures";
 import { HANDOVER_MARKER, withMarker } from "./tracker.utils";
 
-const REPO = "boringstack-xyz/boringstack";
+const REPO = "rkhomchenko/lendlog";
 
 const issueJson = (comments: { id: string; body: string }[]): string =>
   JSON.stringify({
     number: 12,
     title: "Week start setting",
     body: "## Acceptance criteria\n- one",
-    url: "https://github.com/boringstack-xyz/boringstack/issues/12",
+    url: "https://github.com/rkhomchenko/lendlog/issues/12",
     labels: [{ name: "feature" }],
     comments,
   });
@@ -40,7 +40,7 @@ describe("GitHub tracker", () => {
       title: "Week start setting",
       body: "## Acceptance criteria\n- one",
       labels: ["feature"],
-      url: "https://github.com/boringstack-xyz/boringstack/issues/12",
+      url: "https://github.com/rkhomchenko/lendlog/issues/12",
       comments: [{ id: "IC_1", body: "hi" }],
     });
   });

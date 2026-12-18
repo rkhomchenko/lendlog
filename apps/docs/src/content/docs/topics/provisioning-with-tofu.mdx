@@ -5,7 +5,7 @@ description: Optional OpenTofu bootstrap for the monorepo. One `tofu apply` prov
 
 One declarative `tofu apply` provisions a Hetzner VPS, configures Cloudflare DNS and a Hetzner firewall scoped to Cloudflare IP ranges, installs Docker runtime, and bootstraps your full-stack docker-compose environment. Minutes later, the public site is live at `https://<your-domain>` and the app at `https://app.<your-domain>`, with HTTPS valid and optional superuser seeded.
 
-BoringStack's [Deployment](/topics/deployment/) path is manual: SSH into a VPS, install Docker, clone the monorepo, then `compose pull && compose up -d`. Some operators prefer this flow. The OpenTofu stack is the alternative for teams who'd rather drive the same outcome from a single declarative apply. Source lives in [`infra/bootstrap`](https://github.com/boringstack-xyz/boringstack/tree/main/infra/bootstrap).
+Lendlog's [Deployment](/topics/deployment/) path is manual: SSH into a VPS, install Docker, clone the monorepo, then `compose pull && compose up -d`. Some operators prefer this flow. The OpenTofu stack is the alternative for teams who'd rather drive the same outcome from a single declarative apply. Source lives in [`infra/bootstrap`](https://github.com/rkhomchenko/lendlog/tree/main/infra/bootstrap).
 
 ## Prerequisites
 
@@ -24,8 +24,8 @@ You'll need the following before starting:
 Four commands to provision:
 
 ```bash
-git clone https://github.com/boringstack-xyz/boringstack
-cd boringstack/infra/bootstrap
+git clone https://github.com/rkhomchenko/lendlog
+cd lendlog/infra/bootstrap
 cp terraform.tfvars.example terraform.tfvars
 # Edit terraform.tfvars: fill in your domain, tokens, SSH key, VPS size, and stack secrets
 ```
@@ -92,7 +92,7 @@ One file holds every configuration knob:
 hetzner_api_token    = "..."
 cloudflare_api_token = "..."
 cloudflare_zone_id   = "..."
-domain               = "boringstack.example"
+domain               = "lendlog.example"
 
 # VPS sizing, Hetzner-native names
 vps_type     = "cx32"          # 4 vCPU / 8 GB
@@ -137,7 +137,7 @@ For anything long-lived, move state to **Cloudflare R2** (S3-compatible, no egre
 
 ```hcl
 # backend.hcl
-bucket = "boringstack-tfstate"
+bucket = "lendlog-tfstate"
 key    = "bootstrap/terraform.tfstate"
 endpoints = {
   s3 = "https://<CLOUDFLARE_ACCOUNT_ID>.r2.cloudflarestorage.com"
@@ -156,7 +156,7 @@ tofu init -backend-config=backend.hcl -migrate-state
 
 Credentials stay in the `AWS_*` env vars, never on disk. Hetzner Object Storage, Backblaze B2, or AWS S3 work the same way — only `endpoints.s3` (and the `skip_*`/`use_path_style` flags, for true AWS) differ.
 
-The state file contains secrets (cloud-init renders with sensitive values). Encrypt at rest and restrict bucket access. Same security posture as everywhere else in BoringStack.
+The state file contains secrets (cloud-init renders with sensitive values). Encrypt at rest and restrict bucket access. Same security posture as everywhere else in Lendlog.
 
 ## Updating
 
@@ -168,7 +168,7 @@ Base-image updates remain manual. Apply them on the VPS when ready:
 
 ```bash
 ssh root@$(tofu output -raw vps_ipv4)
-cd /opt/boringstack/infra
+cd /opt/lendlog/infra
 docker compose pull
 docker compose up -d
 ```

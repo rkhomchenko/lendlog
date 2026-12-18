@@ -9,7 +9,7 @@ name: release
 #   - every push to main       → :latest + :sha-<7>
 #   - on a changesets publish  → also :<semver> (from the merged Version Packages PR)
 #
-# Downstream consumers (BoringStack's WUD service in the prod compose stack)
+# Downstream consumers (Lendlog's WUD service in the prod compose stack)
 # watch ghcr.io/<owner>/<repo>-ui:latest and auto-redeploy when a new sha
 # is pushed.
 
@@ -100,7 +100,7 @@ jobs:
             type=raw,value=${{ fromJSON(steps.changesets.outputs.publishedPackages || '[{"version":""}]')[0].version }},enable=${{ steps.changesets.outputs.published == 'true' }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.title=BoringStack UI
+            org.opencontainers.image.title=Lendlog UI
             org.opencontainers.image.description=Vite + React + TanStack Query SPA
             wud.watch=true
 

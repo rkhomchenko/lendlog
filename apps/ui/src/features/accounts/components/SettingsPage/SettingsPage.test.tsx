@@ -75,7 +75,7 @@ describe("SettingsPage", () => {
         {
           id: "email",
           label: "accounts.settings.fields.email",
-          value: "demo@example.com"
+          value: "demo@lendlog.example"
         }
       ],
       oauthProviders: [
@@ -136,7 +136,7 @@ describe("SettingsPage", () => {
       screen.getByText("accounts.settings.sections.danger.title")
     ).toBeInTheDocument();
     expect(screen.getByText("Personal")).toBeInTheDocument();
-    expect(screen.getByText("demo@example.com")).toBeInTheDocument();
+    expect(screen.getByText("demo@lendlog.example")).toBeInTheDocument();
     expect(screen.getByTestId("web-push-card")).toBeInTheDocument();
 
     expect(screen.getByText("auth.oauth.google")).toBeInTheDocument();

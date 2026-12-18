@@ -1,12 +1,12 @@
 # OPTIONAL, only if your cluster is managed by an ArgoCD "app-of-apps".
 #
-# Most clusters can skip this: just `kubectl apply -f boringstack-prod.yaml`
+# Most clusters can skip this: just `kubectl apply -f lendlog-prod.yaml`
 # (the file next to this one) to register the product directly.
 #
 # If you run an app-of-apps whose root Application recurses an `apps/`
 # directory, drop a copy of THIS file into that repo (e.g. as
-# apps/external/boringstack.yaml). It points ArgoCD at your fork's
-# infra/k3s/argocd directory, which contains boringstack-prod.yaml. The
+# apps/external/lendlog.yaml). It points ArgoCD at your fork's
+# infra/k3s/argocd directory, which contains lendlog-prod.yaml. The
 # product's manifests stay self-contained in the fork; the cluster repo only
 # carries this one pointer.
 #
@@ -14,7 +14,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: boringstack-apps
+  name: lendlog-apps
   namespace: argocd
 spec:
   project: default

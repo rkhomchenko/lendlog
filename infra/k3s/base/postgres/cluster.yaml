@@ -1,8 +1,8 @@
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
-  name: boringstack-db
-  namespace: boringstack
+  name: lendlog-db
+  namespace: lendlog
 spec:
   instances: 1
   storage:
@@ -16,15 +16,15 @@ spec:
       max_connections: "100"
   bootstrap:
     initdb:
-      database: boringstack
-      owner: boringstack
+      database: lendlog
+      owner: lendlog
       # GlitchTip (the error-tracking overlay) shares this Postgres in its own
       # database, owned by the same app role. postInitSQL runs once, as the
       # superuser on the `postgres` database, at first bootstrap.
       postInitSQL:
-        - CREATE DATABASE glitchtip OWNER boringstack;
+        - CREATE DATABASE glitchtip OWNER lendlog;
   # CloudNativePG publishes connection secrets:
-  #   boringstack-db-app  -> app role creds + `uri` for database `boringstack`
-  #   boringstack-db-rw   -> Service for the primary (read-write)
+  #   lendlog-db-app  -> app role creds + `uri` for database `lendlog`
+  #   lendlog-db-rw   -> Service for the primary (read-write)
   # Backups (barman -> S3/R2) are an opt-in overlay add-on; see
   # overlays/prod/patches/postgres-backup.yaml and the README.

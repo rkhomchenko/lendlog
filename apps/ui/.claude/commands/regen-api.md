@@ -12,10 +12,10 @@ history.
 
 ## Step 1 — verify environment
 
-Confirm the agent is operating from the BoringStack repo root by
-checking that `apps/ui/package.json` contains `"name": "boringstack-ui"`
-and `apps/api/package.json` contains `"name": "boringstack-api"`.
-If not, stop and tell the user to `cd` into the BoringStack repo root
+Confirm the agent is operating from the Lendlog repo root by
+checking that `apps/ui/package.json` contains `"name": "lendlog-ui"`
+and `apps/api/package.json` contains `"name": "lendlog-api"`.
+If not, stop and tell the user to `cd` into the Lendlog repo root
 first.
 
 ## Step 2 — Is the api already running on :7330?

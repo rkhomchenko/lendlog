@@ -12,7 +12,7 @@ import {
 
 describe("slot paths", () => {
   test("a slot's project and ports follow the factory config", () => {
-    expect(stackProject(3)).toBe("boringstack-s3");
+    expect(stackProject(3)).toBe("lendlog-s3");
     expect(slotPorts(3)).toEqual({
       ui: 7403,
       api: 7503,
@@ -23,12 +23,12 @@ describe("slot paths", () => {
   });
 
   test("only the slot projects of this product are slots", () => {
-    expect(slotOfProject("boringstack-s2")).toBe(2);
-    expect(slotOfProject("boringstack-s0")).toBeUndefined();
-    expect(slotOfProject("boringstack-s99")).toBeUndefined();
-    expect(slotOfProject("boringstack-preview")).toBeUndefined();
+    expect(slotOfProject("lendlog-s2")).toBe(2);
+    expect(slotOfProject("lendlog-s0")).toBeUndefined();
+    expect(slotOfProject("lendlog-s99")).toBeUndefined();
+    expect(slotOfProject("lendlog-preview")).toBeUndefined();
     expect(slotOfProject("tinkercaster-s2")).toBeUndefined();
-    expect(slotOfProject("boringstack-infra")).toBeUndefined();
+    expect(slotOfProject("lendlog-infra")).toBeUndefined();
   });
 
   test("slot files and slot numbers are read exactly", () => {

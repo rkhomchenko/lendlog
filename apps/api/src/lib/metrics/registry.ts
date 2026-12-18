@@ -16,7 +16,7 @@ import { collectDefaultMetrics, Registry } from "prom-client";
 export const metricsRegistry = new Registry();
 
 metricsRegistry.setDefaultLabels({
-  app: "boringstack-api",
+  app: "lendlog-api",
 });
 
 collectDefaultMetrics({ register: metricsRegistry });

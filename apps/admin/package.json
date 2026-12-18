@@ -1,7 +1,7 @@
 {
-  "name": "boringstack-admin",
+  "name": "lendlog-admin",
   "version": "0.1.0",
-  "description": "LAN-only operator dashboard for the BoringStack API (queue stats and the audit feed). No login: it talks to the admin API, which acts as the operator resolved at boot.",
+  "description": "LAN-only operator dashboard for the Lendlog API (queue stats and the audit feed). No login: it talks to the admin API, which acts as the operator resolved at boot.",
   "type": "module",
   "private": true,
   "packageManager": "bun@1.4.5",
@@ -54,6 +54,7 @@
     "vitest": "5.1.2"
   },
   "overrides": {
+    "cross-spawn": "7.1.2",
     "seroval-plugins": "1.6.8",
     "seroval": "1.6.12",
     "@types/react": "19.3.0",
@@ -85,6 +86,7 @@
     "esbuild": "0.28.2"
   },
   "//overrides": {
+    "cross-spawn": "Patched release for GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh; transitive via eslint.",
     "_": "Why these transitive deps are pinned. Dev tooling only — lighthouse/lhci and http-server pull the vulnerable ranges; production output is a static bundle. Astro-only build deps (e.g. devalue, GHSA-77vg-94rm-hx3p) are pinned in apps/docs, not here — the Vite toolchain does not pull them.",
     "body-parser": "Pin patched body-parser (GHSA-27r3-jxmh-p828; earlier GHSA-v422-hmwv-36x6). 1.20.8 and earlier are vulnerable; 1.20.9 patches it. Transitive via @lhci/cli (CI-only).",
     "js-yaml": "Pin patched js-yaml (GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj, GHSA-2883-xcg3-v3hh). 4.3.1 and earlier are vulnerable; 4.3.2 patches the maxTotalMergeKeys CPU-exhaustion case. Build-time config loading only.",

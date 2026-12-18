@@ -1,6 +1,6 @@
 # Operator dashboard: agent guide
 
-`apps/admin` is a LAN-only operator dashboard for the BoringStack API. It has
+`apps/admin` is a LAN-only operator dashboard for the Lendlog API. It has
 no login. It talks to the admin API process (`apps/api/src/admin.ts`), which
 acts as the platform admin resolved at boot.
 
@@ -18,7 +18,7 @@ production build, the bundle size check and the budget gate. Typecheck runs
 
 Rules that keep this app safe:
 
-- Every request to the admin API carries `x-boringstack-admin: 1` (see
+- Every request to the admin API carries `x-lendlog-admin: 1` (see
   `src/lib/admin-api.ts` for reads and `src/lib/admin-write.ts` for writes).
   The API refuses reads and writes without it and refuses any browser request
   whose `sec-fetch-site` is not same-origin. Writes also need a JSON body.

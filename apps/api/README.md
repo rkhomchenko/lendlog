@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="https://boringstack.xyz/api/overview/">
-    <img src="./assets/banner.png" alt="API Template" />
+  <a href="https://lendlog.xyz/api/overview/">
+    <img src="./assets/banner.png" alt="Lendlog" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://boringstack.xyz"><img src="https://img.shields.io/badge/boringstack.xyz-4ade80?style=for-the-badge&logo=safari&logoColor=4ade80&labelColor=090909" alt="boringstack.xyz"></a>
-  <a href="https://boringstack.xyz/api/overview/"><img src="https://img.shields.io/badge/Docs-4ade80?style=for-the-badge&logo=readthedocs&logoColor=4ade80&labelColor=090909" alt="Docs"></a>
-  <a href="https://github.com/boringstack-xyz/boringstack/tree/main/apps/api"><img src="https://img.shields.io/badge/GitHub-4ade80?style=for-the-badge&logo=github&logoColor=4ade80&labelColor=090909" alt="GitHub"></a>
+  <a href="https://lendlog.xyz"><img src="https://img.shields.io/badge/lendlog.xyz-4ade80?style=for-the-badge&logo=safari&logoColor=4ade80&labelColor=090909" alt="lendlog.xyz"></a>
+  <a href="https://lendlog.xyz/api/overview/"><img src="https://img.shields.io/badge/Docs-4ade80?style=for-the-badge&logo=readthedocs&logoColor=4ade80&labelColor=090909" alt="Docs"></a>
+  <a href="https://github.com/rkhomchenko/lendlog/tree/main/apps/api"><img src="https://img.shields.io/badge/GitHub-4ade80?style=for-the-badge&logo=github&logoColor=4ade80&labelColor=090909" alt="GitHub"></a>
 </p>
 
 <p align="center">
@@ -20,9 +20,9 @@
 
 # apps/api
 
-Part of [BoringStack](https://boringstack.xyz).
+Part of [Lendlog](https://lendlog.xyz).
 
-For documentation on how to run, configure, and extend the API app, see the [API docs](https://boringstack.xyz/api/overview/).
+For documentation on how to run, configure, and extend the API app, see the [API docs](https://lendlog.xyz/api/overview/).
 
 ## License
 

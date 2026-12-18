@@ -2520,7 +2520,7 @@ describe("checkDocsNoRetiredCredentials", () => {
       mkdirSync(join(base, "docs", "src", "content"), { recursive: true });
       writeFileSync(
         join(base, "docs", "src", "content", "setup.md"),
-        "Log in with admin123456 or demo@example.com / password123.\n"
+        "Log in with admin123456 or demo@lendlog.example / password123.\n"
       );
 
       const violations = checkDocsNoRetiredCredentials(root);

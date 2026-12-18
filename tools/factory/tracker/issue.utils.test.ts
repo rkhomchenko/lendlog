@@ -40,7 +40,7 @@ describe("issueText", () => {
     title: "Week start setting",
     body: "Admins choose it.",
     labels: ["feature"],
-    url: "https://github.com/boringstack-xyz/boringstack/issues/12",
+    url: "https://github.com/rkhomchenko/lendlog/issues/12",
     comments: [],
   };
 

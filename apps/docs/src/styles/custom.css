@@ -1298,7 +1298,7 @@ pre.mermaid svg .cluster rect,
   opacity: 0.7;
 }
 
-/* BoringStack landing page shell */
+/* Lendlog landing page shell */
 .sl-container:has(.bs-landing) {
   max-width: none;
 }

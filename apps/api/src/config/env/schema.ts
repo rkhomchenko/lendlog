@@ -55,7 +55,7 @@ export const envSchema = t.Object({
    */
   MFA_ENCRYPTION_KEY: t.String({ default: "" }),
 
-  APP_NAME: t.String({ default: "API Template" }),
+  APP_NAME: t.String({ default: "Lendlog" }),
   FRONTEND_URL: t.String({ minLength: 1 }),
   /*
    * Empty array = same-origin deployment; CORS middleware is not mounted.
@@ -123,7 +123,7 @@ export const envSchema = t.Object({
    * uses to group spans in Tempo's Explore tab.
    */
   OTEL_EXPORTER_OTLP_ENDPOINT: t.String({ default: "" }),
-  OTEL_SERVICE_NAME: t.String({ default: "boringstack-api" }),
+  OTEL_SERVICE_NAME: t.String({ default: "lendlog-api" }),
 
   EMAIL_PROVIDER: t.Union(
     [
@@ -134,7 +134,7 @@ export const envSchema = t.Object({
     ],
     { default: "cloudflare" }
   ),
-  EMAIL_FROM: t.String({ default: "noreply@example.com" }),
+  EMAIL_FROM: t.String({ default: "noreply@lendlog.example" }),
   /*
    * Inbox that receives replies to follow-up emails. Empty keeps them
    * noreply and drops the "just reply" line from the copy.

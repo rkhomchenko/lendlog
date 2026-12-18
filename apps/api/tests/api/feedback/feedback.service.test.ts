@@ -9,7 +9,7 @@ import {
   requireDb,
 } from "../../helpers/db";
 
-const ROBOT_DOMAIN = "robot.boringstack.invalid";
+const ROBOT_DOMAIN = "robot.lendlog.invalid";
 
 describe("feedback service", () => {
   beforeEach(async () => {

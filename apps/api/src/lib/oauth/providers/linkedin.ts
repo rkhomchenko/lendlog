@@ -47,7 +47,7 @@ class LinkedinProvider implements IOAuthProviderModule {
       headers: {
         authorization: `Bearer ${accessToken}`,
         accept: "application/json",
-        "user-agent": "boringstack-api",
+        "user-agent": "lendlog-api",
       },
     });
     const sub = readString(raw, "sub");

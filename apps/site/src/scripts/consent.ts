@@ -2,7 +2,7 @@ import { siteConfig } from "../lib/site-config";
 
 // Consent is stored locally in this browser only. Analytics stays off until the
 // visitor accepts. Storage can be blocked, so every access is guarded.
-const STORAGE_KEY = "boringstack-consent-v1";
+const STORAGE_KEY = "lendlog-consent-v1";
 
 type Choice = "accepted" | "declined";
 

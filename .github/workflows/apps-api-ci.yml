@@ -65,7 +65,7 @@ jobs:
       JWT_SECRET: ci-only-jwt-secret-padded-to-thirty-two-chars
       FRONTEND_URL: http://localhost:7331
       ALLOWED_ORIGINS: http://localhost:7331
-      APP_NAME: API Template
+      APP_NAME: Lendlog
       LOG_LEVEL: error
       # Use `resend` without a key so `buildEmailService()` picks
       # `NoopEmailService` (see email.service.utils). A non-empty fake key
@@ -73,7 +73,7 @@ jobs:
       # fails and breaks notification email-channel tests that expect `sent`.
       EMAIL_PROVIDER: resend
       RESEND_API_KEY: ""
-      EMAIL_FROM: noreply@example.com
+      EMAIL_FROM: noreply@lendlog.example
       VALKEY_HOST: localhost
       VALKEY_PORT: "6379"
 

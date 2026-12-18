@@ -58,7 +58,7 @@ vi.mock("react-i18next", async () => {
 const baseMe = {
   user: {
     id: "user-1",
-    email: "demo@example.com",
+    email: "demo@lendlog.example",
     firstName: "Demo",
     lastName: "User",
     emailVerified: true,
@@ -159,7 +159,7 @@ describe("useSettingsPage", () => {
     expect(result.current.securityRows).toContainEqual({
       id: "email",
       label: "accounts.settings.fields.email",
-      value: "demo@example.com"
+      value: "demo@lendlog.example"
     });
     expect(result.current.oauthProviders).toEqual([
       { provider: "google", isLinked: true },

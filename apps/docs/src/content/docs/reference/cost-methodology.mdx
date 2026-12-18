@@ -1,12 +1,12 @@
 ---
 title: Cost methodology
-description: "How the cost figures on the Why BoringStack page were derived: assumptions, rate cards, and the math behind each column."
+description: "How the cost figures on the Why Lendlog page were derived: assumptions, rate cards, and the math behind each column."
 verifiedOn: "2026-05"
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-The [cost calculator](/architecture/why-boringstack/#cost-calc-title) compares three solution categories at four usage stages. Prices reflect public list rate cards as of 2026-05. Numbers are rounded up on purpose so the columns sit on the same scale, not to predict your bill to the cent.
+The [cost calculator](/architecture/why-lendlog/#cost-calc-title) compares three solution categories at four usage stages. Prices reflect public list rate cards as of 2026-05. Numbers are rounded up on purpose so the columns sit on the same scale, not to predict your bill to the cent.
 
 <Aside type="caution" title="Categories, not vendors">
 The "Managed-PaaS bundle" and "Hosted SaaS platform" columns do not represent a single named product. Each is a shape of solution priced by picking representative rate cards from that shape. Your actual vendor may be cheaper or pricier depending on which features you use.
@@ -23,9 +23,9 @@ The "Managed-PaaS bundle" and "Hosted SaaS platform" columns do not represent a 
 
 The MAU number is the dial that matters most; everything else derives from typical SaaS request and storage patterns at that audience size.
 
-## Column 1: BoringStack (VPS + Cloudflare + B2)
+## Column 1: Lendlog (VPS + Cloudflare + B2)
 
-The runtime is the BoringStack default: one Hetzner Cloud VPS running the full Compose stack (Postgres, Valkey, API, UI, Traefik), Cloudflare proxying the apex and `app` hosts (free plan), and Backblaze B2 for daily Postgres backups.
+The runtime is the Lendlog default: one Hetzner Cloud VPS running the full Compose stack (Postgres, Valkey, API, UI, Traefik), Cloudflare proxying the apex and `app` hosts (free plan), and Backblaze B2 for daily Postgres backups.
 
 | Stage    | Host          | Monthly cost           |
 | -------- | ------------- | ---------------------- |
@@ -80,8 +80,8 @@ The all-in-one shape: auth + DB + background work + email + analytics bundled in
 
 ## What this comparison does not measure
 
-- **Engineering time.** The PaaS and SaaS columns save days of setup. The BoringStack column trades some of that day-1 time for long-term ownership. Calculator-row cost is *infra only*.
-- **Reliability differences.** Multi-AZ managed Postgres has stronger guarantees by default than one VPS. The Scale-tier BoringStack figure assumes you've added a hot standby or moved to managed Postgres voluntarily. See the [Decision Log](/architecture/decisions/) on Postgres.
+- **Engineering time.** The PaaS and SaaS columns save days of setup. The Lendlog column trades some of that day-1 time for long-term ownership. Calculator-row cost is *infra only*.
+- **Reliability differences.** Multi-AZ managed Postgres has stronger guarantees by default than one VPS. The Scale-tier Lendlog figure assumes you've added a hot standby or moved to managed Postgres voluntarily. See the [Decision Log](/architecture/decisions/) on Postgres.
 - **Enterprise sales pricing.** Every column shows public list price. Real enterprise deals are negotiated and can shift any column by 30–60%.
 - **Free-tier edge cases.** New-account credits, promotional pricing, and pre-revenue waivers can make the early stages cheaper than shown for all three columns.
 
@@ -91,7 +91,7 @@ Edit `src/components/landing/costData.ts`. That file defines all the figures for
 
 ## Related
 
-- [Why BoringStack](/architecture/why-boringstack/); the calculator lives there.
+- [Why Lendlog](/architecture/why-lendlog/); the calculator lives there.
 - [Decision Log](/architecture/decisions/); the per-choice reasoning behind every "boring" pick that affects this bill.
-- [Deployment](/topics/deployment/); how to actually run on the BoringStack column.
+- [Deployment](/topics/deployment/); how to actually run on the Lendlog column.
 - [Provisioning with OpenTofu](/topics/provisioning-with-tofu/); zero-to-VPS at the Hetzner prices above.

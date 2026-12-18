@@ -1,11 +1,11 @@
 # Optional preview proxy for factory workspaces. One proxy per machine, its
-# own compose project (boringstack-preview, never swept as a slot). It serves
+# own compose project (lendlog-preview, never swept as a slot). It serves
 # http://s<N>.preview.localhost:<PREVIEW_PORT> and forwards each request to the
 # UI of slot N on the host. `bun run factory preview` writes the routes into
 # <shared>/preview/nginx/ and reloads the proxy when it is running; nothing
 # starts it automatically:
 #
-#   docker compose -p boringstack-preview -f compose/preview-proxy.yml \
+#   docker compose -p lendlog-preview -f compose/preview-proxy.yml \
 #     --env-file <shared>/preview/proxy.vars up -d --wait
 #
 # Bound to 127.0.0.1 only. Routes for slots that no longer exist are removed
@@ -17,7 +17,7 @@
 # COMPOSE_PROFILES. nginx then asks it before serving any slot, and a person
 # who is not signed in is sent to the login. Off by default.
 
-name: boringstack-preview
+name: lendlog-preview
 
 x-default-logging: &default-logging
   driver: json-file

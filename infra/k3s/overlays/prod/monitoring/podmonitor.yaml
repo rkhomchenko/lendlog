@@ -10,14 +10,14 @@
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:
-  name: boringstack-db
+  name: lendlog-db
   labels:
     # release: kube-prometheus-stack
     app: postgres
 spec:
   selector:
     matchLabels:
-      cnpg.io/cluster: boringstack-db
+      cnpg.io/cluster: lendlog-db
   podMetricsEndpoints:
     - port: metrics
       interval: 30s

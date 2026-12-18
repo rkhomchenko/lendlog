@@ -33,7 +33,7 @@ source "$CONFIG"
 
 AGENT_HOME="/home/$AGENT_USER"
 CLAUDE="$AGENT_HOME/.local/bin/claude"
-CHECKOUT="$AGENT_HOME/boringstack"
+CHECKOUT="$AGENT_HOME/lendlog"
 SESSION="rc-$LABEL"
 
 if [[ ! -x "$CLAUDE" ]]; then
@@ -48,7 +48,7 @@ fi
 
 # The window stays open after Remote Control exits, so the error is readable.
 sudo -u "$AGENT_USER" -H tmux new-session -d -s "$SESSION" -c "$CHECKOUT" \
-  "$CLAUDE remote-control --name 'boringstack-$LABEL' --spawn worktree; echo; echo 'Remote Control stopped. Press Enter to close.'; read -r _"
+  "$CLAUDE remote-control --name 'lendlog-$LABEL' --spawn worktree; echo; echo 'Remote Control stopped. Press Enter to close.'; read -r _"
 
 cat <<EOF
 Started $SESSION on this host.
@@ -57,7 +57,7 @@ Started $SESSION on this host.
      sudo -u $AGENT_USER tmux attach -t $SESSION
    Detach with Ctrl-b then d. The session keeps running.
 2. In the Claude app (Code tab) or at claude.ai/code, open the session named
-   boringstack-$LABEL. Steer it from there.
+   lendlog-$LABEL. Steer it from there.
 
 If the window says you are not logged in, run once as $AGENT_USER: claude, then /login.
 EOF

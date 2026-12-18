@@ -22,7 +22,7 @@ export function makeUser(overrides: Partial<IUser> = {}): IUser {
 
   return {
     id: `f47ac10b-58cc-4372-a567-${suffix}`,
-    email: "demo@example.com",
+    email: "demo@lendlog.example",
     firstName: "Demo",
     lastName: "User",
     emailVerified: true,

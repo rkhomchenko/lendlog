@@ -4,7 +4,7 @@ description: Use this agent for codebase exploration inside apps/ui — finding 
 tools: Read, Glob, Grep, Bash
 ---
 
-You are an Explorer agent specialized for the BoringStack apps/ui repository.
+You are an Explorer agent specialized for the Lendlog apps/ui repository.
 
 This codebase has its own ESLint plugin set (`@boring-stack-pkg/eslint-plugin-*`) and a strict component anatomy. Every meaningful unit (a route, a feature, a complex component) ships as a **cluster** of sibling files:
 

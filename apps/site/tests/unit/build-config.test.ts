@@ -46,9 +46,9 @@ async function build(overrides: Record<string, string | undefined>) {
 describe("astro build rejects invalid configuration", () => {
   test("a bad SITE_URL fails the build", async () => {
     const result = await build({
-      SITE_URL: "http://boringstack.example.com",
-      APP_URL: "https://app.boringstack.example.com",
-      CONTACT_EMAIL: "hello@boringstack.example.com",
+      SITE_URL: "http://lendlog.example.com",
+      APP_URL: "https://app.lendlog.example.com",
+      CONTACT_EMAIL: "hello@lendlog.example.com",
     });
     expect(result.code).not.toBe(0);
     expect(result.output).toContain("SITE_URL must use https");
@@ -56,8 +56,8 @@ describe("astro build rejects invalid configuration", () => {
 
   test("a missing CONTACT_EMAIL fails a public-origin build", async () => {
     const result = await build({
-      SITE_URL: "https://boringstack.example.com",
-      APP_URL: "https://app.boringstack.example.com",
+      SITE_URL: "https://lendlog.example.com",
+      APP_URL: "https://app.lendlog.example.com",
       CONTACT_EMAIL: "",
     });
     expect(result.code).not.toBe(0);
@@ -67,7 +67,7 @@ describe("astro build rejects invalid configuration", () => {
   test("an unset SITE_URL fails the build", async () => {
     const result = await build({
       SITE_URL: "",
-      APP_URL: "https://app.boringstack.example.com",
+      APP_URL: "https://app.lendlog.example.com",
     });
     expect(result.code).not.toBe(0);
     expect(result.output).toContain("SITE_URL is required");

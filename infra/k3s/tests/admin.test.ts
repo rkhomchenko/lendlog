@@ -82,11 +82,11 @@ describe("operator dashboard is LAN-only", () => {
 
   test("the overlay pins the admin images and stays in the prod namespace", () => {
     const overlay = load(`${k3sRoot}overlays/admin/kustomization.yaml`);
-    expect(overlay.namespace).toBe("boringstack-prod");
+    expect(overlay.namespace).toBe("lendlog-prod");
     const names = (overlay.images ?? []).map((image: Doc) => image.name);
     expect(names).toEqual([
-      "ghcr.io/boringstack-xyz/boringstack-admin-api",
-      "ghcr.io/boringstack-xyz/boringstack-admin",
+      "ghcr.io/rkhomchenko/lendlog-admin-api",
+      "ghcr.io/rkhomchenko/lendlog-admin",
     ]);
   });
 });
@@ -125,7 +125,7 @@ describe("operator dashboard: rendered overlay", () => {
     ]);
     for (const doc of documents) {
       expect(doc.metadata?.namespace, doc.metadata?.name).toBe(
-        "boringstack-prod",
+        "lendlog-prod",
       );
     }
   });

@@ -76,7 +76,7 @@ jobs:
           {
             echo ""
             echo "# Smoke-test only — never use these in real deployments."
-            echo "SUPERUSER_EMAIL=demo@example.com"
+            echo "SUPERUSER_EMAIL=demo@lendlog.example"
             echo "SUPERUSER_PASSWORD=password123"
           } >> .env
 
@@ -125,7 +125,7 @@ jobs:
       - name: Smoke — demo user can log in (seeded by api-migrate)
         if: steps.filter.outputs.code == 'true'
         run: |
-          # The api-migrate one-shot seeds demo@example.com / password123 on
+          # The api-migrate one-shot seeds demo@lendlog.example / password123 on
           # first boot. We verify the login round-trip through the Vite
           # proxy (so we also confirm the proxy path works end-to-end).
           #
@@ -160,7 +160,7 @@ jobs:
             "http://localhost:7331/api/v1/auth/login" 200 \
             -c /tmp/cookie.jar \
             -X POST -H "Content-Type: application/json" \
-            -d '{"email":"demo@example.com","password":"password123"}')
+            -d '{"email":"demo@lendlog.example","password":"password123"}')
           echo "$LOGIN_BODY" | grep -q '"success":true' || {
             echo "❌ login body missing success:true — got: $LOGIN_BODY" >&2
             exit 1
@@ -169,8 +169,8 @@ jobs:
           ME_BODY=$(run_curl "me" \
             "http://localhost:7331/api/v1/users/me" 200 \
             -b /tmp/cookie.jar)
-          echo "$ME_BODY" | grep -q "demo@example.com" || {
-            echo "❌ /me body missing demo@example.com — got: $ME_BODY" >&2
+          echo "$ME_BODY" | grep -q "demo@lendlog.example" || {
+            echo "❌ /me body missing demo@lendlog.example — got: $ME_BODY" >&2
             exit 1
           }
 
@@ -189,7 +189,7 @@ jobs:
           set -e
           # Log in to get a cookie:
           curl -fsS -c /tmp/cookie.jar -X POST -H "Content-Type: application/json" \
-            -d '{"email":"demo@example.com","password":"password123"}' \
+            -d '{"email":"demo@lendlog.example","password":"password123"}' \
             http://localhost:7331/api/v1/auth/login > /dev/null
           # Summary should now reflect >=1 user + >=1 widget after seed/register.
           SUM=$(curl -fsS -b /tmp/cookie.jar http://localhost:7331/api/v1/dashboard/summary)

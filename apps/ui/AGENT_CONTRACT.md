@@ -112,7 +112,7 @@ natively; the packages stay installed because the full policy in `eslint.config.
 still imports them.
 
 Custom — published from
-[`boringstack-xyz/eslint-plugins`](https://github.com/boringstack-xyz/eslint-plugins)
+[`rkhomchenko/eslint-plugins`](https://github.com/rkhomchenko/eslint-plugins)
 to npm under the
 [`@boring-stack-pkg`](https://www.npmjs.com/org/boring-stack-pkg) scope and
 installed as ordinary semver-pinned `devDependencies` in `package.json`:
@@ -144,4 +144,4 @@ installed as ordinary semver-pinned `devDependencies` in `package.json`:
 - Need a shadcn primitive → `bun run ui:add <name>`.
 - Need a new component → `bun run new:component <core|global>/<Name>`.
 - Need a new feature → `bun run new:feature <Name>`.
-- Add a lint-meta rule → implement `IMetaRule` under `scripts/lint-meta/rules/<category>/`, register in `registry.ts`, run `bun run generate:lint-meta-docs`, test in `tests/lint-meta/`, then refresh boringstack docs data via `.github` `bun run generate:docs-data`.
+- Add a lint-meta rule → implement `IMetaRule` under `scripts/lint-meta/rules/<category>/`, register in `registry.ts`, run `bun run generate:lint-meta-docs`, test in `tests/lint-meta/`, then refresh lendlog docs data via `.github` `bun run generate:docs-data`.

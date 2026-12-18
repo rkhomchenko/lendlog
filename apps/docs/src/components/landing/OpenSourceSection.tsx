@@ -4,7 +4,7 @@ export function OpenSourceSection() {
   return (
     <nav className="bs-closing" aria-label="Project links" id="bs-oss-title">
       <a className="bs-closing-brand" href={githubOrg.url}>
-        BoringStack
+        Lendlog
       </a>
       <div>
         <a href={githubOrg.url}>

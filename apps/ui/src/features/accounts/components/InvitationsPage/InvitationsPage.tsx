@@ -179,7 +179,7 @@ const InvitationsPage: FC<IInvitationsPageProps> = () => {
             </Button>
             <Button asChild size='sm' variant='outline'>
               <a
-                href='https://boringstack.xyz/api/acl/'
+                href='https://lendlog.xyz/api/acl/'
                 target='_blank'
                 rel='noreferrer'
               >
@@ -206,7 +206,7 @@ const InvitationsPage: FC<IInvitationsPageProps> = () => {
           <div>
             <Button asChild size='sm' variant='outline'>
               <a
-                href='https://boringstack.xyz/api/acl/'
+                href='https://lendlog.xyz/api/acl/'
                 target='_blank'
                 rel='noreferrer'
               >

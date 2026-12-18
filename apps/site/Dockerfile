@@ -5,7 +5,7 @@
 # Build from apps/site:
 #   docker build --build-arg SITE_URL=https://example.com \
 #     --build-arg APP_URL=https://app.example.com \
-#     --build-arg CONTACT_EMAIL=hello@example.com -t boringstack-site .
+#     --build-arg CONTACT_EMAIL=hello@example.com -t lendlog-site .
 
 FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS deps
 WORKDIR /app

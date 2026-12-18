@@ -5,7 +5,7 @@ import { z } from "zod";
  * and a plain cross-site page cannot add it. The name carries the project
  * token so rename-project.sh rewrites it on both sides.
  */
-export const ADMIN_REQUEST_HEADER = "x-boringstack-admin";
+export const ADMIN_REQUEST_HEADER = "x-lendlog-admin";
 
 const API_PREFIX = "/api/v1/admin";
 

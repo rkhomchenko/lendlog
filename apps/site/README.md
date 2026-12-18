@@ -1,4 +1,4 @@
-# BoringStack public site
+# Lendlog public site
 
 A static marketing site: landing, pricing, about, contact, legal stubs and a blog
 from Markdown. Astro renders everything at build time. nginx serves the result.
@@ -62,11 +62,11 @@ loads only after the visitor accepts. The banner is not rendered when analytics 
 ## Production image
 
 ```bash
-docker build -t boringstack-site \
+docker build -t lendlog-site \
   --build-arg SITE_URL=https://example.com \
   --build-arg APP_URL=https://app.example.com \
   --build-arg CONTACT_EMAIL=hello@example.com .
-docker run --rm --read-only --tmpfs /tmp -p 8080:8080 boringstack-site
+docker run --rm --read-only --tmpfs /tmp -p 8080:8080 lendlog-site
 ```
 
 The container listens on 8080 as a non-root user, reads nothing but its own files, and

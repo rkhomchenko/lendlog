@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="https://boringstack.xyz">
-    <img src="assets/boringstack-xyz.png" alt="BoringStack" />
+  <a href="https://lendlog.xyz">
+    <img src="assets/rkhomchenko.png" alt="Lendlog" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://boringstack.xyz"><img src="https://img.shields.io/badge/boringstack.xyz-4ade80?style=for-the-badge&logo=safari&logoColor=4ade80&labelColor=090909" alt="boringstack.xyz"></a>
-  <a href="https://github.com/boringstack-xyz/boringstack"><img src="https://img.shields.io/badge/GitHub-4ade80?style=for-the-badge&logo=github&logoColor=4ade80&labelColor=090909" alt="GitHub"></a>
-  <a href="https://boringstack.xyz/quickstart/"><img src="https://img.shields.io/badge/Quickstart-4ade80?style=for-the-badge&logo=readthedocs&logoColor=4ade80&labelColor=090909" alt="Quickstart"></a>
+  <a href="https://lendlog.xyz"><img src="https://img.shields.io/badge/lendlog.xyz-4ade80?style=for-the-badge&logo=safari&logoColor=4ade80&labelColor=090909" alt="lendlog.xyz"></a>
+  <a href="https://github.com/rkhomchenko/lendlog"><img src="https://img.shields.io/badge/GitHub-4ade80?style=for-the-badge&logo=github&logoColor=4ade80&labelColor=090909" alt="GitHub"></a>
+  <a href="https://lendlog.xyz/quickstart/"><img src="https://img.shields.io/badge/Quickstart-4ade80?style=for-the-badge&logo=readthedocs&logoColor=4ade80&labelColor=090909" alt="Quickstart"></a>
 </p>
 
 <p align="center">
@@ -26,14 +26,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/boringstack-xyz/boringstack/tree/main/apps/api"><img src="https://img.shields.io/badge/apps--api-4ade80?style=for-the-badge&labelColor=090909" alt="apps/api"></a>
-  <a href="https://github.com/boringstack-xyz/boringstack/tree/main/apps/ui"><img src="https://img.shields.io/badge/apps--ui-4ade80?style=for-the-badge&labelColor=090909" alt="apps/ui"></a>
-  <a href="https://github.com/boringstack-xyz/boringstack/tree/main/infra/compose"><img src="https://img.shields.io/badge/infra--compose-4ade80?style=for-the-badge&labelColor=090909" alt="infra/compose"></a>
-  <a href="https://github.com/boringstack-xyz/boringstack/tree/main/infra/bootstrap"><img src="https://img.shields.io/badge/infra--bootstrap-4ade80?style=for-the-badge&labelColor=090909" alt="infra/bootstrap"></a>
-  <a href="https://github.com/boringstack-xyz/eslint-plugins"><img src="https://img.shields.io/badge/eslint--plugins-4ade80?style=for-the-badge&labelColor=090909" alt="eslint-plugins"></a>
+  <a href="https://github.com/rkhomchenko/lendlog/tree/main/apps/api"><img src="https://img.shields.io/badge/apps--api-4ade80?style=for-the-badge&labelColor=090909" alt="apps/api"></a>
+  <a href="https://github.com/rkhomchenko/lendlog/tree/main/apps/ui"><img src="https://img.shields.io/badge/apps--ui-4ade80?style=for-the-badge&labelColor=090909" alt="apps/ui"></a>
+  <a href="https://github.com/rkhomchenko/lendlog/tree/main/infra/compose"><img src="https://img.shields.io/badge/infra--compose-4ade80?style=for-the-badge&labelColor=090909" alt="infra/compose"></a>
+  <a href="https://github.com/rkhomchenko/lendlog/tree/main/infra/bootstrap"><img src="https://img.shields.io/badge/infra--bootstrap-4ade80?style=for-the-badge&labelColor=090909" alt="infra/bootstrap"></a>
+  <a href="https://github.com/rkhomchenko/eslint-plugins"><img src="https://img.shields.io/badge/eslint--plugins-4ade80?style=for-the-badge&labelColor=090909" alt="eslint-plugins"></a>
 </p>
 
-Documentation lives at [boringstack.xyz](https://boringstack.xyz). Start with the [Quickstart](https://boringstack.xyz/quickstart/).
+Documentation lives at [lendlog.xyz](https://lendlog.xyz). Start with the [Quickstart](https://lendlog.xyz/quickstart/).
 
 ## License
 

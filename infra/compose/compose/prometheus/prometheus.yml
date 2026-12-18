@@ -40,7 +40,7 @@ scrape_configs:
   # dev profile is up; `api` (prod) is reachable on the same name when
   # the prod profile is up. Each target is labelled with its profile
   # so a Grafana dashboard can split or filter as the operator likes.
-  - job_name: boringstack-api
+  - job_name: lendlog-api
     metrics_path: /metrics
     static_configs:
       - targets: ["api-dev:7330"]

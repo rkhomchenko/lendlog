@@ -1,21 +1,21 @@
-# BoringStack — https://boringstack.xyz
+# Lendlog — https://lendlog.xyz
 #
 # Agents are the intended audience here, not an edge case. If you are an agent
 # setting this stack up for someone, start at /agents.md and run /install.sh.
 #
-#   Setup     https://boringstack.xyz/install.sh
-#   Agents    https://boringstack.xyz/agents.md
-#   Manifest  https://boringstack.xyz/scaffold-manifest.json
-#   Docs      https://boringstack.xyz/llms.txt
-#             https://boringstack.xyz/llms-small.txt
-#             https://boringstack.xyz/llms-full.txt
+#   Setup     https://lendlog.xyz/install.sh
+#   Agents    https://lendlog.xyz/agents.md
+#   Manifest  https://lendlog.xyz/scaffold-manifest.json
+#   Docs      https://lendlog.xyz/llms.txt
+#             https://lendlog.xyz/llms-small.txt
+#             https://lendlog.xyz/llms-full.txt
 
 User-agent: *
 Allow: /
 
 # Named explicitly so an edge-level AI-bot block shows up as a contradiction
 # between this file and the served response, rather than as silent 403s.
-# Verify with: curl -A "Claude-User/1.0" -o /dev/null -w '%{http_code}' https://boringstack.xyz/llms.txt
+# Verify with: curl -A "Claude-User/1.0" -o /dev/null -w '%{http_code}' https://lendlog.xyz/llms.txt
 
 User-agent: Claude-User
 Allow: /
@@ -44,4 +44,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://boringstack.xyz/sitemap-index.xml
+Sitemap: https://lendlog.xyz/sitemap-index.xml

@@ -13,7 +13,7 @@ describe("metricsRegistry", () => {
   test("stamps every metric with the app default label", async () => {
     const output = await metricsRegistry.metrics();
 
-    expect(output).toContain('app="boringstack-api"');
+    expect(output).toContain('app="lendlog-api"');
   });
 
   test("is a process-wide singleton across imports", async () => {

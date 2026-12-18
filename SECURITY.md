@@ -1,6 +1,6 @@
 # Security
 
-BoringStack is a template. Every fork inherits the defaults below and is
+Lendlog is a template. Every fork inherits the defaults below and is
 responsible for its own runtime security posture once cloned.
 
 ## Per-app policies
@@ -14,7 +14,7 @@ Each app has its own enforced security contract:
 
 ## Repo-level enforcement
 
-The `main` branch on the BoringStack monorepo enforces:
+The `main` branch on the Lendlog monorepo enforces:
 
 - Signed commits
 - Linear history (squash-merges only)
@@ -37,7 +37,7 @@ cron exists so expired suppressions surface even when no one pushes.
 
 This repository is the public template. Vulnerabilities in code that lives
 here can be reported via a private GitHub security advisory at
-[github.com/boringstack-xyz/boringstack/security/advisories/new](https://github.com/boringstack-xyz/boringstack/security/advisories/new).
+[github.com/rkhomchenko/lendlog/security/advisories/new](https://github.com/rkhomchenko/lendlog/security/advisories/new).
 
 Do not open a public issue or PR for an unfixed vulnerability.
 

@@ -12,7 +12,7 @@ const blog = defineCollection({
     // YYYY-MM-DD. A future date stays unpublished until a build on or after it.
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
-    author: z.string().default("BoringStack team"),
+    author: z.string().default("Lendlog team"),
     // Drafts default to true so a new file cannot publish by accident.
     draft: z.boolean().default(true),
   }),

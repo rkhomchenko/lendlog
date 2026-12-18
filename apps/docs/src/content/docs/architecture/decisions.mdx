@@ -1,9 +1,9 @@
 ---
 title: Decision log
-description: 'Every "boring" choice in BoringStack written up the same way: what, why, what we gave up, when we''d reconsider. Short. Cross-linked.'
+description: 'Every "boring" choice in Lendlog written up the same way: what, why, what we gave up, when we''d reconsider. Short. Cross-linked.'
 ---
 
-Every choice in BoringStack, written up the same way: **Choice / Why / What we gave up / When we'd reconsider**. Short. Cross-linked. If a pick stops carrying its weight, the entry stops being honest.
+Every choice in Lendlog, written up the same way: **Choice / Why / What we gave up / When we'd reconsider**. Short. Cross-linked. If a pick stops carrying its weight, the entry stops being honest.
 
 ## Architecture as lint
 
@@ -27,7 +27,7 @@ Every choice in BoringStack, written up the same way: **Choice / Why / What we g
 
 **What we gave up.** A unified framework's compile-time guarantees (tRPC, Next.js server actions). We picked an explicit boundary instead.
 
-**When we'd reconsider.** If you're building a Next.js app where server and client live in the same repo, tRPC or server actions are equally good. BoringStack splits them deliberately.
+**When we'd reconsider.** If you're building a Next.js app where server and client live in the same repo, tRPC or server actions are equally good. Lendlog splits them deliberately.
 
 **If reversed.** Client and server types diverge silently; tests pass but requests fail at runtime.
 
@@ -233,6 +233,6 @@ Every choice in BoringStack, written up the same way: **Choice / Why / What we g
 
 ## Related
 
-- [Why BoringStack](/architecture/why-boringstack/). the broader thesis these decisions support.
+- [Why Lendlog](/architecture/why-lendlog/). the broader thesis these decisions support.
 - [Stack at a glance](/architecture/stack/). the dependency inventory.
 - [Lint as the contract](/architecture/lint-as-contract/). the architecture-as-lint pick, written out.

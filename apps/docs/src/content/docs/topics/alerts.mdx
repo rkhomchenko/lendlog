@@ -11,7 +11,7 @@ Prometheus alert rules and Alertmanager receivers ship with the observability st
 
 `compose/prometheus/rules.yml` defines four rule groups covering common failure modes. Severity labels drive Alertmanager's re-notify cadence: `severity=page` repeats hourly, `severity=warn` every 12 hours.
 
-### boringstack-api
+### lendlog-api
 
 - `ApiServerErrorsHigh` (page): 5xx > 1% for 5min
 - `ApiServerErrorsCritical` (page): 5xx > 5% for 2min
@@ -21,13 +21,13 @@ Prometheus alert rules and Alertmanager receivers ship with the observability st
 - `NodeEventLoopBlocked` (page): p99 lag > 1s for 2min
 - `NodeEventLoopSaturated` (warn): ELU avg > 90% for 10min
 
-### boringstack-database
+### lendlog-database
 
 - `PostgresDown` (page): exporter can't reach Postgres for 2min
 - `PostgresConnectionsHigh` (warn): > 80% of `max_connections` for 5min
 - `PostgresReplicationLagHigh` (warn): lag > 60s for 5min
 
-### boringstack-host
+### lendlog-host
 
 - `DiskSpaceLow` (warn): < 10% free for 5min
 - `DiskSpaceCritical` (page): < 5% free for 2min
@@ -35,11 +35,11 @@ Prometheus alert rules and Alertmanager receivers ship with the observability st
 - `HostCpuSaturated` (warn): load5/cores > 1.5 for 15min
 - `NodeExporterDown` (warn): host metrics stale for 3min
 
-### boringstack-edge
+### lendlog-edge
 
 - `TraefikDown` (page): Traefik metrics endpoint unreachable for 2min. Traefik is the only path into the stack in prod, so this firing means the app and the public site are down.
 
-Thresholds are conservative defaults for a single-host BoringStack deployment. Tune per workload. A busy app may legitimately push error counts or latency above what a quiet baseline catches.
+Thresholds are conservative defaults for a single-host Lendlog deployment. Tune per workload. A busy app may legitimately push error counts or latency above what a quiet baseline catches.
 
 ## Wiring a receiver
 
@@ -129,9 +129,9 @@ The default `for:` durations are deliberately generous to avoid false alarms on 
 
 ## Source
 
-- [`compose/prometheus/rules.yml`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/compose/compose/prometheus/rules.yml) contains the 16 rules.
-- [`compose/alertmanager/entrypoint.sh`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/compose/compose/alertmanager/entrypoint.sh) is the env-driven config renderer.
-- [`infra/compose/docs/alerts.md`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/compose/docs/alerts.md) is the operator-side runbook.
+- [`compose/prometheus/rules.yml`](https://github.com/rkhomchenko/lendlog/blob/main/infra/compose/compose/prometheus/rules.yml) contains the 16 rules.
+- [`compose/alertmanager/entrypoint.sh`](https://github.com/rkhomchenko/lendlog/blob/main/infra/compose/compose/alertmanager/entrypoint.sh) is the env-driven config renderer.
+- [`infra/compose/docs/alerts.md`](https://github.com/rkhomchenko/lendlog/blob/main/infra/compose/docs/alerts.md) is the operator-side runbook.
 
 ## Related
 

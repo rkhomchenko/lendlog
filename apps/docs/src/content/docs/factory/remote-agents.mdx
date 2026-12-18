@@ -74,7 +74,7 @@ account, and anything a task does through your GitHub identity appears as you.
 
 ## Tier b: GitHub Actions lanes
 
-The repository's agent workflows ([agent-triage](https://github.com/boringstack-xyz/boringstack/blob/main/.github/workflows/agent-triage.yml),
+The repository's agent workflows ([agent-triage](https://github.com/rkhomchenko/lendlog/blob/main/.github/workflows/agent-triage.yml),
 agent-review, agent-revise, agent-digest) use the Claude Code GitHub Action
 `anthropics/claude-code-action` ([3], [7]). The action authenticates with a
 repository secret. `CLAUDE_CODE_OAUTH_TOKEN` is the subscription route, and the
@@ -135,7 +135,7 @@ The native install updates itself in the background. The npm package needs Node.
 
 ### What the blueprint sets up
 
-[`infra/agent-host`](https://github.com/boringstack-xyz/boringstack/tree/main/infra/agent-host)
+[`infra/agent-host`](https://github.com/rkhomchenko/lendlog/tree/main/infra/agent-host)
 is an OpenTofu module for Hetzner, written like `infra/bootstrap`. It is **off by
 default** (`enabled = false`) and it creates nothing until a person sets it and
 applies it.
@@ -147,7 +147,7 @@ applies it.
 - Bun, pinned to the repository's version (1.4.5), checked against Bun's published
   SHA256 list.
 - GitHub CLI, Claude Code (native installer), tmux, and unattended security upgrades.
-- A non-root `agent` user that owns the checkout at `~/boringstack`.
+- A non-root `agent` user that owns the checkout at `~/lendlog`.
 - `systemd` timers: `factory sweep` hourly. The fleet page runs as a service on
   `127.0.0.1:8500` only, so you read it through an SSH tunnel.
 - `agent-add-person <label>`, which starts a `claude remote-control` session in
@@ -167,7 +167,7 @@ A person does every step. Agents do not apply the module.
    `sudo -u agent tmux attach -t rc-alice` to answer the first-run questions,
    then detach with Ctrl-b, d.
 6. On the phone, open the Claude app, go to the Code tab, and open the session
-   named `boringstack-alice`.
+   named `lendlog-alice`.
 7. For the fleet page, run `ssh -L 8500:127.0.0.1:8500 root@<ipv4>` and open
    `http://127.0.0.1:8500`.
 

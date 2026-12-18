@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 // Validates the built static output in dist/. Run after `bun run build:ci`.
 const dist = fileURLToPath(new URL("../../dist/", import.meta.url));
 // Must match the origin used by build:ci in package.json.
-const ORIGIN = "https://boringstack.example.com";
+const ORIGIN = "https://lendlog.example.com";
 
 const read = (path: string) => readFileSync(`${dist}${path}`, "utf8");
 const canonicalOf = (html: string) =>

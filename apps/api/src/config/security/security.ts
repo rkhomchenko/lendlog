@@ -12,7 +12,7 @@ import {
 
 /**
  * CORS middleware, mounted only when ALLOWED_ORIGINS is non-empty. In the
- * default same-origin deployment (BoringStack's Traefik path-routes /api/* on
+ * default same-origin deployment (Lendlog's Traefik path-routes /api/* on
  * the same host that serves the SPA), the browser never sends a cross-origin
  * preflight, so CORS is dead weight. Cross-origin deployments (SPA on a
  * different host) set ALLOWED_ORIGINS and get a mounted middleware here.
@@ -122,7 +122,7 @@ const buildKeyGenerator = (): Generator | undefined => {
  * when the cache provider is set to Valkey (see
  * `buildRateLimitContext`).
  *
- * In BoringStack's default deployment, Traefik also rate-limits at the
+ * In Lendlog's default deployment, Traefik also rate-limits at the
  * edge (see `infra/compose/compose/docker-compose.production-labels.yml`).
  * This app-level limit is the second line of defence.
  */

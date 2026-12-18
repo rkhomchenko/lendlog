@@ -12,7 +12,7 @@
       }
     ]
   },
-  "description": "BoringStack API logs — error/warn stats, log volume by level, top error events, and split live streams (application events vs database queries). Promtail's Pino pipeline gives us level as a Loki label, so Grafana auto-colours each line by severity.",
+  "description": "Lendlog API logs — error/warn stats, log volume by level, top error events, and split live streams (application events vs database queries). Promtail's Pino pipeline gives us level as a Loki label, so Grafana auto-colours each line by severity.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
@@ -384,7 +384,7 @@
   ],
   "refresh": "10s",
   "schemaVersion": 39,
-  "tags": ["boringstack", "api", "logs"],
+  "tags": ["lendlog", "api", "logs"],
   "templating": {
     "list": [
       {
@@ -412,8 +412,8 @@
   "time": { "from": "now-30m", "to": "now" },
   "timepicker": {},
   "timezone": "",
-  "title": "BoringStack — API logs",
-  "uid": "boringstack-api-logs",
+  "title": "Lendlog — API logs",
+  "uid": "lendlog-api-logs",
   "version": 2,
   "weekStart": ""
 }

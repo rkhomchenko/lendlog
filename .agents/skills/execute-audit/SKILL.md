@@ -32,7 +32,7 @@ code change alone; it is **the guardrail plus the code change**, in this order:
      `apps/<app>/scripts/lint-meta/rules/<category>/` and register it in `registry.ts`.
      This is the default — it lives in this repo and you can edit it.
    - **ESLint custom plugins** (`@boring-stack-pkg/eslint-plugin-*`; architecture _inside_
-     TypeScript modules). Source is cross-repo (`boringstack-xyz/eslint-plugins`) and
+     TypeScript modules). Source is cross-repo (`rkhomchenko/eslint-plugins`) and
      usually not editable from here — if the class fits, express it as a lint-meta
      source-text rule instead; otherwise flag it for that repo in the run log.
 2. **Surface the bug through the rule (RED).** Run `bun run lint:meta` (or `bun run check`)

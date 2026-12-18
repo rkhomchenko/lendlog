@@ -72,7 +72,7 @@ async function sitemapAddresses(page: Page): Promise<string[]> {
 }
 
 test.describe("Public site", () => {
-  /* TODO(@boringstack/maintainers): not debt, a setting: a stack without ROBOT_SITE_URL has no public site to check. */
+  /* TODO(@lendlog/maintainers): not debt, a setting: a stack without ROBOT_SITE_URL has no public site to check. */
   test.skip(SITE === "", "ROBOT_SITE_URL is not set");
 
   test("every page in the sitemap answers", async ({ page }) => {

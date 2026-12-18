@@ -10,7 +10,7 @@ You are building a vertical slice that touches both `apps/api` and
 dispatches the two app-local `/build-feature` skills in order, with
 the OpenAPI-types regen as the bridge.
 
-The skill assumes the standard BoringStack layout: `apps/api`,
+The skill assumes the standard Lendlog layout: `apps/api`,
 `apps/ui` and `infra/compose/compose` (`apps/docs` is optional downstream) under one git
 root. Run every command from the repo root unless a step explicitly
 `cd`s into an app.

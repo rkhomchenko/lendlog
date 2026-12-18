@@ -8,7 +8,7 @@ import { ApiErrors } from "../lib/errors";
  * The name carries the project token so rename-project.sh rewrites it on
  * both sides (this file and the admin SPA's client).
  */
-export const ADMIN_REQUEST_HEADER = "x-boringstack-admin";
+export const ADMIN_REQUEST_HEADER = "x-lendlog-admin";
 
 /* Reads under this prefix need the dashboard too; /health and the rest do not. */
 export const ADMIN_API_PREFIX = "/api/v1/admin";
@@ -27,7 +27,7 @@ const SAME_ORIGIN_SITES = new Set(["same-origin", "none"]);
  * dashboard. A write passes only when all three hold:
  * - `sec-fetch-site` is absent, `same-origin` or `none` (a browser on
  *   another site, or a sibling host, is refused outright);
- * - it carries `x-boringstack-admin: 1`, which a cross-site page can only
+ * - it carries `x-lendlog-admin: 1`, which a cross-site page can only
  *   add through a CORS preflight the admin API never answers;
  * - a body, when present, is `application/json`, so a plain HTML form
  *   (urlencoded, multipart, text/plain) never reaches a handler.

@@ -224,13 +224,13 @@
   ],
   "refresh": "30s",
   "schemaVersion": 39,
-  "tags": ["boringstack", "host"],
+  "tags": ["lendlog", "host"],
   "templating": { "list": [] },
   "time": { "from": "now-30m", "to": "now" },
   "timepicker": {},
   "timezone": "",
-  "title": "BoringStack — Host",
-  "uid": "boringstack-host",
+  "title": "Lendlog — Host",
+  "uid": "lendlog-host",
   "version": 1,
   "weekStart": ""
 }

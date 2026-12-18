@@ -247,13 +247,13 @@
   ],
   "refresh": "30s",
   "schemaVersion": 39,
-  "tags": ["boringstack", "postgres"],
+  "tags": ["lendlog", "postgres"],
   "templating": { "list": [] },
   "time": { "from": "now-30m", "to": "now" },
   "timepicker": {},
   "timezone": "",
-  "title": "BoringStack — Postgres",
-  "uid": "boringstack-postgres",
+  "title": "Lendlog — Postgres",
+  "uid": "lendlog-postgres",
   "version": 1,
   "weekStart": ""
 }

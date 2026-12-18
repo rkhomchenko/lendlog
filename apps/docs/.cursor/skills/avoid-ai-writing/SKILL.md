@@ -1,7 +1,7 @@
 ---
 name: avoid-ai-writing
 description: >-
-  Audit and rewrite BoringStack docs and repo prose to remove AI writing patterns
+  Audit and rewrite Lendlog docs and repo prose to remove AI writing patterns
   ("AI-isms"). Use for Starlight MDX under .github/src/content/docs, profile/README,
   root README, or when asked to remove AI-isms, clean up AI writing, or make copy
   sound less machine-generated.
@@ -19,7 +19,7 @@ The user will provide a piece of writing (or a path). Your job is to:
 
 ---
 
-## BoringStack docs site (this monorepo)
+## Lendlog docs site (this monorepo)
 
 When the scope is **this documentation site** or its siblings:
 
@@ -90,7 +90,7 @@ Aim for copy that sounds written by a careful engineer: direct, specific, confid
 
 1. **Vary sentence length:** mix short and long; fragments are fine.
 2. **Be concrete:** names, numbers, paths, commands, version hints.
-3. **Have a voice:** first person or clear editorial "we" where it fits BoringStack docs.
+3. **Have a voice:** first person or clear editorial "we" where it fits Lendlog docs.
 4. **Cut false neutrality:** if the doc takes a stance (e.g. sibling repos vs monorepo), say it plainly.
 5. **Earn emphasis:** show why something matters; do not label it "interesting."
 
@@ -102,7 +102,7 @@ If you see 5+ flagged vocabulary hits across categories, 3+ pattern categories, 
 
 ---
 
-## Developer audience (BoringStack docs)
+## Developer audience (Lendlog docs)
 
 All user-facing copy on the docs site assumes the reader **ships code**: repos, env vars, CI, Docker, HTTP, git.
 
@@ -111,5 +111,5 @@ All user-facing copy on the docs site assumes the reader **ships code**: repos, 
 3. **Ban founder/PM framing on the homepage and generic intros:** `first customers`, `token budget` (keep agent-context language only on pages about AI workflows, e.g. `architecture/agent-docs.mdx`).
 4. **Eyebrows are section labels, not slogans:** prefer `Auth`, `Compose overlays`, `Stripe webhooks` over `Payment Spine`, `Ship shape`, `API product spine`.
 5. **CTAs are actions:** `Quickstart`, `View on GitHub`, `Run locally`, not `Start the stack` or `Start with the bet`.
-6. **Fit-check tables** (Why BoringStack): state technical constraints (runtime ownership, contract shape), not "good fit if you're building a SaaS."
+6. **Fit-check tables** (Why Lendlog): state technical constraints (runtime ownership, contract shape), not "good fit if you're building a SaaS."
 7. **Do not count repos:** say UI, API, infra, or "the templates". Never "three repos", "four templates", or similar counts that break when the org grows.

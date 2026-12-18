@@ -1,8 +1,8 @@
 {
-  "_about": "Public agent contract: the single description of BoringStack's config surface. Published verbatim at https://boringstack.xyz/scaffold-manifest.json so any agent asked to set this stack up reads the real options instead of guessing at env vars. Every field carries its kind, per-STACK defaults, the services it spawns (addsServices) and the secrets it needs (requiresSecrets); crossRules cover implications and exclusions. The tsforge scaffolding wizard is one consumer: it clones this repo and reads THIS file to generate the questions it asks, the container-topology preview, the required-secrets checklist, and the .env it writes. KEEP IT IN SYNC: when you add/rename/remove an env toggle, provider choice, secret, or a service a toggle spawns, update this file in the SAME change. tsforge's scaffold suite runs a completeness alarm that FAILS if any WITH_*/*_ENABLED toggle in the .env.example files is not modelled here (or waived via watchIgnore), and apps/docs check:agent-surface fails if the published copy drifts from this one. See AGENTS.md > Scaffold manifest.",
+  "_about": "Public agent contract: the single description of Lendlog's config surface. Published verbatim at https://lendlog.xyz/scaffold-manifest.json so any agent asked to set this stack up reads the real options instead of guessing at env vars. Every field carries its kind, per-STACK defaults, the services it spawns (addsServices) and the secrets it needs (requiresSecrets); crossRules cover implications and exclusions. The tsforge scaffolding wizard is one consumer: it clones this repo and reads THIS file to generate the questions it asks, the container-topology preview, the required-secrets checklist, and the .env it writes. KEEP IT IN SYNC: when you add/rename/remove an env toggle, provider choice, secret, or a service a toggle spawns, update this file in the SAME change. tsforge's scaffold suite runs a completeness alarm that FAILS if any WITH_*/*_ENABLED toggle in the .env.example files is not modelled here (or waived via watchIgnore), and apps/docs check:agent-surface fails if the published copy drifts from this one. See AGENTS.md > Scaffold manifest.",
   "manifestVersion": 1,
   "defaultRef": "main",
-  "repo": "https://github.com/boringstack-xyz/boringstack",
+  "repo": "https://github.com/rkhomchenko/lendlog",
   "renameParams": ["project", "ghcrOwner", "domain"],
   "alwaysOnServices": ["postgres", "valkey", "api", "ui", "api-migrate"],
   "envFileDefault": "infra/compose/compose/api.${STACK}.env",
@@ -378,7 +378,7 @@
     }
   ],
   "archetypes": {
-    "boringstack": {
+    "lendlog": {
       "gates": [
         { "cwd": "apps/api", "command": "bun run validate" },
         { "cwd": "apps/ui", "command": "bun run validate" },

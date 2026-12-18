@@ -56,7 +56,7 @@ describe("production release contracts", () => {
     for (const image of all) {
       expect(image).not.toMatch(/:latest\b/);
       expect(image).toContain(":");
-      if (image.startsWith("ghcr.io/boringstack-xyz/")) {
+      if (image.startsWith("ghcr.io/rkhomchenko/")) {
         expect(image).toMatch(/@sha256:[a-f0-9]{64}$/);
       }
     }
@@ -65,10 +65,10 @@ describe("production release contracts", () => {
 
   test("the four release images are the ones the release workflow pins", () => {
     const names = images().map((image) => image.split("@")[0]);
-    expect(names).toContain("ghcr.io/boringstack-xyz/boringstack-api");
-    expect(names).toContain("ghcr.io/boringstack-xyz/boringstack-migrations");
-    expect(names).toContain("ghcr.io/boringstack-xyz/boringstack-ui");
-    expect(names).toContain("ghcr.io/boringstack-xyz/boringstack-site");
+    expect(names).toContain("ghcr.io/rkhomchenko/lendlog-api");
+    expect(names).toContain("ghcr.io/rkhomchenko/lendlog-migrations");
+    expect(names).toContain("ghcr.io/rkhomchenko/lendlog-ui");
+    expect(names).toContain("ghcr.io/rkhomchenko/lendlog-site");
   });
 
   test("the public site is prebuilt, read-only and rolls out with the UI", async () => {
@@ -92,7 +92,7 @@ describe("production release contracts", () => {
   test("argocd-image-updater annotations are gone from the Application and the render", async () => {
     const application = YAML.parse(
       await Bun.file(
-        new URL("../argocd/boringstack-prod.yaml", import.meta.url),
+        new URL("../argocd/lendlog-prod.yaml", import.meta.url),
       ).text(),
     ) as { metadata: { annotations?: Record<string, string> } };
     const keys = Object.keys(application.metadata.annotations ?? {});
@@ -108,9 +108,9 @@ describe("production release contracts", () => {
       "Sync",
     );
     expect(
-      wave(resource("VaultStaticSecret", "boringstack-secrets")),
-    ).toBeLessThan(wave(resource("Cluster", "boringstack-db")));
-    expect(wave(resource("Cluster", "boringstack-db"))).toBeLessThan(
+      wave(resource("VaultStaticSecret", "lendlog-secrets")),
+    ).toBeLessThan(wave(resource("Cluster", "lendlog-db")));
+    expect(wave(resource("Cluster", "lendlog-db"))).toBeLessThan(
       wave(migration),
     );
     expect(wave(resource("StatefulSet", "valkey"))).toBeLessThan(
@@ -126,7 +126,7 @@ describe("production release contracts", () => {
     const migration = resource("Job", "api-migrations");
     const pod = podSpec(migration);
     const migrate = pod.containers[0];
-    expect(migrate.image).toMatch(/boringstack-migrations@sha256:/);
+    expect(migrate.image).toMatch(/lendlog-migrations@sha256:/);
     const invocation = [
       ...(migrate.command ?? []),
       ...(migrate.args ?? []),
@@ -181,7 +181,7 @@ describe("production release contracts", () => {
       (entry) => entry.name === "DATABASE_SSL_CA",
     );
     expect(apiCa?.valueFrom?.secretKeyRef).toEqual({
-      name: "boringstack-db-ca",
+      name: "lendlog-db-ca",
       key: "ca.crt",
     });
     expect(migrationCa?.valueFrom?.secretKeyRef).toEqual(
@@ -208,7 +208,7 @@ describe("production release contracts", () => {
   });
 
   test("app secrets exclude VSO's _raw copy so they never reach one env var", () => {
-    const secret = resource("VaultStaticSecret", "boringstack-secrets");
+    const secret = resource("VaultStaticSecret", "lendlog-secrets");
     expect(secret.spec.destination.transformation.excludeRaw).toBe(true);
     expect(
       resource("VaultStaticSecret", "ghcr-registry-secret").spec.destination
@@ -217,13 +217,13 @@ describe("production release contracts", () => {
   });
 
   test("editing an app secret does not restart Valkey; a new Valkey password does", () => {
-    const appTargets = resource("VaultStaticSecret", "boringstack-secrets")
+    const appTargets = resource("VaultStaticSecret", "lendlog-secrets")
       .spec.rolloutRestartTargets;
     expect(appTargets).not.toContainEqual({
       kind: "StatefulSet",
       name: "valkey",
     });
-    const valkeySecret = resource("VaultStaticSecret", "boringstack-valkey");
+    const valkeySecret = resource("VaultStaticSecret", "lendlog-valkey");
     expect(valkeySecret.spec.destination.transformation.includes).toEqual([
       "^VALKEY_PASSWORD$",
     ]);
@@ -237,13 +237,13 @@ describe("production release contracts", () => {
     const env = JSON.stringify(
       container(resource("StatefulSet", "valkey"), "valkey").env,
     );
-    expect(env).toContain('"name":"boringstack-valkey"');
-    expect(env).not.toContain("boringstack-secrets");
+    expect(env).toContain('"name":"lendlog-valkey"');
+    expect(env).not.toContain("lendlog-secrets");
   });
 
   test("the database and cache resist pruning and use canonical quantities", () => {
     for (const [kind, name] of [
-      ["Cluster", "boringstack-db"],
+      ["Cluster", "lendlog-db"],
       ["StatefulSet", "valkey"],
     ] as const) {
       expect(

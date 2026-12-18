@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { YAML } from "bun";
 import { checkRuns, expectedWorkflows, pinImages } from "./release.mjs";
 
-const repository = "boringstack-xyz/boringstack";
+const repository = "rkhomchenko/lendlog";
 const imageNames = ["api", "migrations", "ui", "site"];
 const hexFor = { api: "a", migrations: "b", ui: "c", site: "d" } as const;
 const digestOf = (name: string) =>
@@ -109,7 +109,7 @@ describe("coordinated release", () => {
       pinImages(text, repository, { ...digests, api: "" }),
     ).toThrow();
     expect(() =>
-      pinImages(text.replace("boringstack-ui", "other"), repository, digests),
+      pinImages(text.replace("lendlog-ui", "other"), repository, digests),
     ).toThrow();
     expect(pinImages(result, repository, digests)).toBe(result);
   });
@@ -214,6 +214,6 @@ test("no workflow still runs the Argo Image Updater for Kubernetes", async () =>
     );
   }
   expect(
-    await Bun.file("infra/k3s/argocd/boringstack-prod.yaml").text(),
+    await Bun.file("infra/k3s/argocd/lendlog-prod.yaml").text(),
   ).not.toContain("argocd-image-updater.argoproj.io/");
 });

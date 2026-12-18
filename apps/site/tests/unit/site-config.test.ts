@@ -7,9 +7,9 @@ import {
 import { canonicalPath, jsonLd } from "../../src/lib/seo";
 
 const valid = {
-  SITE_URL: "https://boringstack.example.com",
-  APP_URL: "https://app.boringstack.example.com",
-  CONTACT_EMAIL: "hello@boringstack.example.com",
+  SITE_URL: "https://lendlog.example.com",
+  APP_URL: "https://app.lendlog.example.com",
+  CONTACT_EMAIL: "hello@lendlog.example.com",
 };
 
 function rejects(env: Record<string, string>, pattern: RegExp) {
@@ -21,10 +21,10 @@ describe("resolveSiteConfig", () => {
   test("accepts a public origin and normalises it to an origin", () => {
     const config = resolveSiteConfig({
       ...valid,
-      SITE_URL: "https://Boringstack.example.com/",
+      SITE_URL: "https://Lendlog.example.com/",
     });
-    expect(config.siteUrl).toBe("https://boringstack.example.com");
-    expect(config.appUrl).toBe("https://app.boringstack.example.com");
+    expect(config.siteUrl).toBe("https://lendlog.example.com");
+    expect(config.appUrl).toBe("https://app.lendlog.example.com");
     expect(config.indexable).toBe(true);
     expect(config.analytics).toBeNull();
   });
@@ -39,46 +39,46 @@ describe("resolveSiteConfig", () => {
 
   test("rejects a SITE_URL that is not an absolute URL", () => {
     rejects(
-      { ...valid, SITE_URL: "boringstack.example.com" },
+      { ...valid, SITE_URL: "lendlog.example.com" },
       /SITE_URL must be an absolute URL/,
     );
   });
 
   test("rejects a non-http scheme", () => {
     rejects(
-      { ...valid, SITE_URL: "ftp://boringstack.example.com" },
+      { ...valid, SITE_URL: "ftp://lendlog.example.com" },
       /must use http or https/,
     );
   });
 
   test("rejects a SITE_URL with a path", () => {
     rejects(
-      { ...valid, SITE_URL: "https://boringstack.example.com/blog" },
+      { ...valid, SITE_URL: "https://lendlog.example.com/blog" },
       /without a path/,
     );
   });
 
   test("rejects a SITE_URL with a query or fragment", () => {
     rejects(
-      { ...valid, SITE_URL: "https://boringstack.example.com/?a=1" },
+      { ...valid, SITE_URL: "https://lendlog.example.com/?a=1" },
       /without a path/,
     );
     rejects(
-      { ...valid, SITE_URL: "https://boringstack.example.com/#top" },
+      { ...valid, SITE_URL: "https://lendlog.example.com/#top" },
       /without a path/,
     );
   });
 
   test("rejects credentials in SITE_URL", () => {
     rejects(
-      { ...valid, SITE_URL: "https://user:pw@boringstack.example.com" },
+      { ...valid, SITE_URL: "https://user:pw@lendlog.example.com" },
       /credentials/,
     );
   });
 
   test("rejects plain http outside localhost", () => {
     rejects(
-      { ...valid, SITE_URL: "http://boringstack.example.com" },
+      { ...valid, SITE_URL: "http://lendlog.example.com" },
       /must use https outside localhost/,
     );
   });
@@ -106,14 +106,14 @@ describe("resolveSiteConfig", () => {
 
   test("requires APP_URL to be a different origin from SITE_URL", () => {
     rejects(
-      { ...valid, APP_URL: "https://boringstack.example.com" },
+      { ...valid, APP_URL: "https://lendlog.example.com" },
       /different origin/,
     );
   });
 
   test("rejects plain http APP_URL outside localhost", () => {
     rejects(
-      { ...valid, APP_URL: "http://app.boringstack.example.com" },
+      { ...valid, APP_URL: "http://app.lendlog.example.com" },
       /APP_URL must use https/,
     );
   });

@@ -10,7 +10,7 @@ for reference.
 
 ### The workspace apps
 
-The folders that compose BoringStack's runtime: `apps/api`,
+The folders that compose Lendlog's runtime: `apps/api`,
 `apps/ui`, and `infra/compose`. They live in one monorepo so
 Compose, CI, and docs can reference every layer through stable
 relative paths. `infra/bootstrap` provisions a VPS via OpenTofu and
@@ -91,7 +91,7 @@ from the world to the data plane is through the API.
 
 ### Valkey
 
-The BSD-licensed Redis-protocol-compatible store BoringStack uses
+The BSD-licensed Redis-protocol-compatible store Lendlog uses
 for cache and queues. Drop-in compatible with Redis: same wire
 protocol, same client libraries (`ioredis`, BullMQ). Env vars are
 renamed `VALKEY_HOST`, `VALKEY_PORT`, `VALKEY_PASSWORD`,

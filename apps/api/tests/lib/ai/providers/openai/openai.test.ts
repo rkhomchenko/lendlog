@@ -23,7 +23,7 @@ describe("OpenAIProvider — OpenAI-compatible endpoints", () => {
       baseURL: "https://openrouter.ai/api/v1",
       defaultHeaders: {
         "HTTP-Referer": "https://example.com",
-        "X-Title": "API Template",
+        "X-Title": "Lendlog",
       },
     });
 

@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: glitchtip-web
-  namespace: boringstack-prod
+  namespace: lendlog-prod
 spec:
   replicas: 1
   strategy:
@@ -44,37 +44,37 @@ spec:
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-db-app
+                  name: lendlog-db-app
                   key: username
             - name: DB_PASS
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-db-app
+                  name: lendlog-db-app
                   key: password
             - name: DATABASE_URL
-              value: postgres://$(DB_USER):$(DB_PASS)@boringstack-db-rw:5432/glitchtip
+              value: postgres://$(DB_USER):$(DB_PASS)@lendlog-db-rw:5432/glitchtip
             - name: VALKEY_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-secrets
+                  name: lendlog-secrets
                   key: VALKEY_PASSWORD
             - name: REDIS_URL
               value: redis://:$(VALKEY_PASSWORD)@valkey:6379/1
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-secrets
+                  name: lendlog-secrets
                   key: GLITCHTIP_SECRET_KEY
             - name: PORT
               value: "8000"
             - name: GLITCHTIP_DOMAIN
-              value: https://glitchtip.boringstack.example.com
+              value: https://glitchtip.lendlog.example.com
             - name: DEFAULT_FROM_EMAIL
-              value: noreply@example.com
+              value: noreply@lendlog.example
             - name: EMAIL_URL
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-secrets
+                  name: lendlog-secrets
                   key: GLITCHTIP_EMAIL_URL
                   optional: true
             - name: CELERY_WORKER_AUTOSCALE
@@ -85,17 +85,17 @@ spec:
             - name: GLITCHTIP_SUPERUSER_EMAIL
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-secrets
+                  name: lendlog-secrets
                   key: GLITCHTIP_SUPERUSER_EMAIL
                   optional: true
             - name: GLITCHTIP_SUPERUSER_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: boringstack-secrets
+                  name: lendlog-secrets
                   key: GLITCHTIP_SUPERUSER_PASSWORD
                   optional: true
             - name: GLITCHTIP_DEFAULT_ORG_NAME
-              value: BoringStack
+              value: Lendlog
             - name: GLITCHTIP_DEFAULT_PROJECTS
               value: API,Frontend
           # The image ships no wget/curl; probe /_health/ with bundled python3.

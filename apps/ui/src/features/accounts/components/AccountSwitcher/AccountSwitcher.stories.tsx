@@ -36,7 +36,7 @@ function withMe(me: IMe | null) {
 
 const baseUser: IMe["user"] = {
   id: "u1",
-  email: "demo@example.com",
+  email: "demo@lendlog.example",
   firstName: "Demo",
   lastName: "User",
   emailVerified: true,

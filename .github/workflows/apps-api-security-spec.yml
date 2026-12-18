@@ -75,11 +75,11 @@ jobs:
       JWT_SECRET: ci-only-jwt-secret-padded-to-thirty-two-chars
       FRONTEND_URL: http://localhost:7331
       ALLOWED_ORIGINS: http://localhost:7331
-      APP_NAME: API Template
+      APP_NAME: Lendlog
       LOG_LEVEL: error
       EMAIL_PROVIDER: resend
       RESEND_API_KEY: ""
-      EMAIL_FROM: noreply@example.com
+      EMAIL_FROM: noreply@lendlog.example
       VALKEY_HOST: localhost
       VALKEY_PORT: "6379"
 

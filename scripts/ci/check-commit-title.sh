@@ -21,7 +21,7 @@ MAX_LENGTH="${COMMIT_TITLE_MAX_LENGTH:-100}"
 if [[ "${1:-}" == "--file" ]]; then
   [[ -n "${2:-}" && -f "$2" ]] || { echo "check-commit-title: no message file: ${2:-}" >&2; exit 2; }
   # First line that is neither blank nor a git comment.
-  title="$(grep -v '^#' "$2" | grep -m1 -v '^[[:space:]]*$' || true)"
+  title="$(grep -m1 -v '^[[:space:]]*$' < <(grep -v '^#' "$2") || true)"
 else
   title="${1:-}"
 fi

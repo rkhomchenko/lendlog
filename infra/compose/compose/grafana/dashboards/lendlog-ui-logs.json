@@ -12,7 +12,7 @@
       }
     ]
   },
-  "description": "BoringStack UI logs — Vite dev server + nginx (prod) output. Less structure than the API logs (Vite logs aren't JSON), but a filtered tail beats the general logs explorer for 'what happened during the last reload?'.",
+  "description": "Lendlog UI logs — Vite dev server + nginx (prod) output. Less structure than the API logs (Vite logs aren't JSON), but a filtered tail beats the general logs explorer for 'what happened during the last reload?'.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
@@ -215,7 +215,7 @@
   ],
   "refresh": "10s",
   "schemaVersion": 39,
-  "tags": ["boringstack", "ui", "logs"],
+  "tags": ["lendlog", "ui", "logs"],
   "templating": {
     "list": [
       {
@@ -238,8 +238,8 @@
   "time": { "from": "now-30m", "to": "now" },
   "timepicker": {},
   "timezone": "",
-  "title": "BoringStack — UI logs",
-  "uid": "boringstack-ui-logs",
+  "title": "Lendlog — UI logs",
+  "uid": "lendlog-ui-logs",
   "version": 1,
   "weekStart": ""
 }

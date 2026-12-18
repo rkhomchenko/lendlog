@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INFRA="$ROOT/infra/compose"
 
 if [[ ! -d "$INFRA" ]]; then
-  echo "[setup] ERROR: $INFRA is missing. Clone https://github.com/boringstack-xyz/boringstack" >&2
+  echo "[setup] ERROR: $INFRA is missing. Clone https://github.com/rkhomchenko/lendlog" >&2
   exit 1
 fi
 
@@ -75,7 +75,7 @@ print_dev_urls() {
   with_site="$(read_env WITH_SITE "$env_file")"
 
   echo
-  echo "BoringStack is up. Open these:"
+  echo "Lendlog is up. Open these:"
   echo
   row "UI"            "http://localhost:7331"
   row "API"           "http://localhost:7330"

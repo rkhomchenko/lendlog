@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: valkey
-  namespace: boringstack
+  namespace: lendlog
   labels:
     app: valkey
 spec:
@@ -57,7 +57,7 @@ spec:
                 secretKeyRef:
                   # Own Secret holding only this key, so editing any other
                   # app secret does not restart Valkey.
-                  name: boringstack-valkey
+                  name: lendlog-valkey
                   key: VALKEY_PASSWORD
           ports:
             - name: redis

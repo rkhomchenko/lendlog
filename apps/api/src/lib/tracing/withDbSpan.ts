@@ -2,7 +2,7 @@ import { SpanStatusCode, trace } from "@opentelemetry/api";
 
 import { getErrorMessage } from "../errors";
 
-const tracer = trace.getTracer("boringstack-api/db");
+const tracer = trace.getTracer("lendlog-api/db");
 
 /*
  * Wrap a Drizzle query (or any async DB call) in an OpenTelemetry span

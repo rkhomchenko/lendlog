@@ -1,11 +1,11 @@
 ---
 title: CSRF stance
-description: BoringStack relies on SameSite=Strict cookies plus a same-origin deployment topology instead of CSRF tokens. Trade-offs, excluded topologies, and how to add tokens if you need them.
+description: Lendlog relies on SameSite=Strict cookies plus a same-origin deployment topology instead of CSRF tokens. Trade-offs, excluded topologies, and how to add tokens if you need them.
 ---
 
 import { Aside } from "@astrojs/starlight/components";
 
-BoringStack ships **without CSRF token middleware**. Session cookies are `SameSite=Strict` in production, and the default deployment topology keeps the API and the SPA on one origin, `app.<domain>`. With both in place, a CSRF attack can't reach the surface we ship.
+Lendlog ships **without CSRF token middleware**. Session cookies are `SameSite=Strict` in production, and the default deployment topology keeps the API and the SPA on one origin, `app.<domain>`. With both in place, a CSRF attack can't reach the surface we ship.
 
 This page exists because SameSite=Strict is a deployment constraint. It disallows certain topologies, and operators forking the template need to know that before they ship.
 

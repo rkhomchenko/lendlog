@@ -246,8 +246,8 @@ async function owned(
   const value = parseRecord(labels);
 
   if (
-    value["xyz.boringstack.agent.owner"] !== state.owner ||
-    value["xyz.boringstack.agent.sandbox"] !== state.id
+    value["xyz.lendlog.agent.owner"] !== state.owner ||
+    value["xyz.lendlog.agent.sandbox"] !== state.id
   ) {
     throw new Error("Container ownership mismatch");
   }
@@ -343,9 +343,9 @@ export async function downSandbox(root: string, id: string): Promise<void> {
     "-aq",
     "--no-trunc",
     "--filter",
-    `label=xyz.boringstack.agent.owner=${state.owner}`,
+    `label=xyz.lendlog.agent.owner=${state.owner}`,
     "--filter",
-    `label=xyz.boringstack.agent.sandbox=${state.id}`,
+    `label=xyz.lendlog.agent.sandbox=${state.id}`,
   ]);
 
   for (const cid of found.split("\n").filter(Boolean)) {
@@ -376,9 +376,9 @@ export async function upSandbox(root: string): Promise<ISandbox> {
   try {
     const labels = [
       "--label",
-      `xyz.boringstack.agent.owner=${state.owner}`,
+      `xyz.lendlog.agent.owner=${state.owner}`,
       "--label",
-      `xyz.boringstack.agent.sandbox=${state.id}`,
+      `xyz.lendlog.agent.sandbox=${state.id}`,
     ];
 
     state.postgres = await docker(root, [

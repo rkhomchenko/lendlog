@@ -6,7 +6,7 @@ import { endJourney, startJourney } from "./journeys";
 import { paceContext, takeTurn, waitForRoom } from "./pace";
 
 /** The reserved domain the API treats as the robot's (apps/api/src/lib/synthetic). */
-export const ROBOT_EMAIL_DOMAIN = "robot.boringstack.invalid";
+export const ROBOT_EMAIL_DOMAIN = "robot.lendlog.invalid";
 
 const SECRET_HEADER = "x-synthetic-secret";
 

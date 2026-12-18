@@ -77,7 +77,7 @@ describe("Health probes", () => {
       throw new Error("root response missing name/status");
     }
 
-    expect(body.name).toBe("boringstack-api");
+    expect(body.name).toBe("lendlog-api");
     expect(body.status).toBe("ok");
   });
 

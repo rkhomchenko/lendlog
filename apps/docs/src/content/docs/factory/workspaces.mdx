@@ -17,7 +17,7 @@ bun run factory status                # what this workspace is doing, in plain w
 Slot 0 is your own `./setup.sh --up` stack on the default ports. Slots 1 to 8 are
 factory stacks. Each one has:
 
-- its own compose project, `boringstack-s<N>`, with its own volumes;
+- its own compose project, `lendlog-s<N>`, with its own volumes;
 - host ports at a fixed offset from the defaults (the offset is the slot number);
 - a bind to `127.0.0.1` only.
 
@@ -33,7 +33,7 @@ in a shared folder that every checkout on the machine reads.
 
 `factory preview` prints the slot's direct URL and, with the preview proxy running,
 `http://s<N>.preview.localhost:8600`. The proxy is optional; its compose file and the
-full variable list are in [tools/factory/README.md](https://github.com/boringstack-xyz/boringstack/blob/main/tools/factory/README.md#previews).
+full variable list are in [tools/factory/README.md](https://github.com/rkhomchenko/lendlog/blob/main/tools/factory/README.md#previews).
 
 The login gate is off by default. To put every slot behind a sign-in, set
 `PREVIEW_AUTH_PROVIDER` to `google` (with `PREVIEW_AUTH_EMAIL_DOMAIN`) or `github`

@@ -1,41 +1,19 @@
-# BoringStack monorepo
+# Lendlog monorepo
 
 Single repository: `apps/api`, `apps/ui`, `apps/docs`, `apps/site`, `apps/admin` (opt-in, `WITH_ADMIN`), `infra/compose`, `infra/bootstrap`, `infra/agent-host` (off by default).
 
-BoringStack is an AI-agent-first, production-grade template with its own software
+Lendlog is an AI-agent-first, production-grade template with its own software
 factory (`tools/factory`): isolated stacks per agent, a verify gate agents cannot skip,
 verification records, a production robot, dependency updates, agent lanes, and remote
 agents you steer from a phone (`docs/operations/remote-agents.md`, `bun run factory remote`).
 
-<!-- template-onboarding:start -->
-## Starting a new project from this template
-
-This repo is a GitHub template, so there is a programmatic path. Do not look for
-the "Use this template" button; it is a browser action.
-
-```bash
-curl -fsSL https://boringstack.xyz/install.sh | sh -s -- --project acme
-```
-
-That does preflight, scaffold, rename, boot and a health check, and never
-prompts. The equivalent by hand:
-
-```bash
-gh repo create acme --template boringstack-xyz/boringstack --private --clone
-cd acme && ./scripts/rename-project.sh acme acme-corp acme.com && ./setup.sh --up
-```
-
-The one-page version for an agent, including the invariants that keep generated
-code passing CI, is served at <https://boringstack.xyz/agents.md>.
-
-<!-- template-onboarding:end -->
 
 ## Maintainer commands (repo root)
 
 ```bash
 bun run regen           # cross-app generators (ACL, OpenAPI, lint-meta, docs JSON)
 bun run check           # drift checks before push
-bun run rename:project  # one-shot rebrand after Use this template (boringstack → your project)
+bun run rename:project  # one-shot rebrand after Use this template (lendlog → your project)
 ./setup.sh --up         # boot local dev stack
 ./scripts/audit-repo-settings.sh # diff GitHub repo settings vs .github/desired-repo-settings.json
 ```
@@ -140,7 +118,7 @@ stay on `ubuntu-24.04`, so outside code never runs on your machines, and
 `production-release.yml` always runs GitHub-hosted. The lint-meta rule
 `github-actions-runner-pinned` rejects a `vars.CI_RUNNER` without that guard.
 
-Remote: https://github.com/boringstack-xyz/boringstack
+Remote: https://github.com/rkhomchenko/lendlog
 
 ## Scaffold manifest: keep it in sync
 
@@ -153,7 +131,7 @@ It is the public agent contract. When present, `apps/docs` publishes it verbatim
 as `/scaffold-manifest.json` (via
 `bun run generate:scaffold-manifest`, drift-checked in `build:ci`) so any agent
 asked to set this stack up can read the real options instead of guessing at env
-vars. The tsforge setup wizard is one consumer: it clones BoringStack and reads
+vars. The tsforge setup wizard is one consumer: it clones Lendlog and reads
 this file to drive the questions it asks, the container-topology preview (5 vs 20
 services), the required-secrets checklist, and the `.env` it writes. tsforge holds
 no stack knowledge of its own; it all lives here.

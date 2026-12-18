@@ -47,7 +47,7 @@ output "next_steps" {
 
        Image tags are not rendered by tofu. dev.sh refuses to start prod until
        API_IMAGE_TAG, UI_IMAGE_TAG and SITE_IMAGE_TAG are set (never latest).
-       Append them to /opt/boringstack/infra/compose/compose/.env, then run
+       Append them to /opt/lendlog/infra/compose/compose/.env, then run
        docker compose up -d there. Do not re-run bootstrap.sh: it rewrites .env.
 
     3. Manual steps that stay manual (none of these block the deploy, but the
@@ -61,7 +61,7 @@ output "next_steps" {
        - Stripe products + prices: create in the Stripe dashboard, then
          configure STRIPE_PRICE_ID_* in compose/api.prod.env on the server.
 
-    See https://boringstack.xyz/topics/provisioning-with-tofu/ for the full
+    See https://lendlog.xyz/topics/provisioning-with-tofu/ for the full
     picture.
   EOT
 }

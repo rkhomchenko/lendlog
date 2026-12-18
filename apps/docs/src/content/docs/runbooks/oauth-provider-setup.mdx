@@ -1,6 +1,6 @@
 ---
 title: OAuth provider setup
-description: Create Google, GitHub, and LinkedIn OAuth apps and wire them to your BoringStack instance.
+description: Create Google, GitHub, and LinkedIn OAuth apps and wire them to your Lendlog instance.
 ---
 
 Set up OAuth with Google, GitHub, and/or LinkedIn so users can sign in with their existing accounts. This runbook walks through each provider console.
@@ -65,7 +65,7 @@ echo 'GOOGLE_OAUTH_CLIENT_SECRET=your-secret' >> compose/.env
 
 6. Restart the API.
 
-Google requests scopes `openid`, `email`, and `profile` automatically. BoringStack handles the flow.
+Google requests scopes `openid`, `email`, and `profile` automatically. Lendlog handles the flow.
 
 ## GitHub
 
@@ -90,7 +90,7 @@ echo 'GITHUB_OAUTH_CLIENT_SECRET=your-secret' >> compose/.env
 
 6. Restart the API.
 
-BoringStack requests `read:user` and `user:email` scopes.
+Lendlog requests `read:user` and `user:email` scopes.
 
 ## LinkedIn
 
@@ -113,7 +113,7 @@ echo 'LINKEDIN_OAUTH_CLIENT_SECRET=your-secret' >> compose/.env
 
 5. Restart the API.
 
-BoringStack requests `openid`, `profile`, and `email` scopes.
+Lendlog requests `openid`, `profile`, and `email` scopes.
 
 ## Verify
 
@@ -135,7 +135,7 @@ linkedin_oauth_client_id     = "op://Production/LinkedIn-OAuth/client_id"
 linkedin_oauth_client_secret = "op://Production/LinkedIn-OAuth/client_secret"
 ```
 
-See [`terraform.tfvars.example`](https://github.com/boringstack-xyz/boringstack/blob/main/infra/bootstrap/terraform.tfvars.example) for the complete example.
+See [`terraform.tfvars.example`](https://github.com/rkhomchenko/lendlog/blob/main/infra/bootstrap/terraform.tfvars.example) for the complete example.
 
 ## Related
 

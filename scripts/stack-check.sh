@@ -23,8 +23,8 @@ run_check() {
 require_dir "api" "$BORINGSTACK_API_DIR"
 require_dir "ui" "$BORINGSTACK_UI_DIR"
 
-# `docs` is TEMPLATE-ONLY. The boringstack repo ships apps/docs (its own docs site)
-# and checks it here; a product scaffolded FROM boringstack strips apps/docs (see
+# `docs` is TEMPLATE-ONLY. The lendlog repo ships apps/docs (its own docs site)
+# and checks it here; a product scaffolded FROM lendlog strips apps/docs (see
 # .tsforge/scaffold-manifest.json `strip`), so its docs checks are skipped rather
 # than hard-failing. Present ⇒ run them (the template); absent ⇒ this is a product.
 HAS_DOCS=0

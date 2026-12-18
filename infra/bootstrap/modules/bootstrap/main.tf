@@ -4,22 +4,22 @@
 # Renders a cloud-init YAML payload that:
 #   1. Installs Docker, the compose plugin, git, and a couple of utilities.
 #   2. Writes the rendered compose/.env contents to disk.
-#   3. Writes the bootstrap.sh script to /opt/boringstack/bootstrap.sh.
+#   3. Writes the bootstrap.sh script to /opt/lendlog/bootstrap.sh.
 #   4. Runs the script once (clones the monorepo, then kicks off
 #      `STACK=prod ./scripts/compose-up.sh`).
 #
 # Cloud-init handles ONLY the bare-minimum install + run-once. The actual
 # stack wiring lives in bootstrap.sh — readable bash, easy to test, versioned
 # in this repo. When something fails on first boot, the operator can ssh in
-# and `bash -x /opt/boringstack/bootstrap.sh` to debug.
+# and `bash -x /opt/lendlog/bootstrap.sh` to debug.
 # ============================================================================
 
 locals {
   # Derive the GHCR namespace and image names from the monorepo URL. Release
   # workflows publish distinct packages from the same repo:
   # ghcr.io/<owner>/<repo>-api and ghcr.io/<owner>/<repo>-ui.
-  # e.g. "https://github.com/boringstack-xyz/boringstack" →
-  # ("boringstack-xyz", "boringstack-api", "boringstack-ui")
+  # e.g. "https://github.com/rkhomchenko/lendlog" →
+  # ("rkhomchenko", "lendlog-api", "lendlog-ui")
   # ghcr.io paths are case-insensitive but conventionally lowercase.
   _normalized_monorepo_repo = trimsuffix(
     replace(replace(var.monorepo_repo, "https://github.com/", ""), "git@github.com:", ""),
