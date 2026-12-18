@@ -82,7 +82,7 @@ const ItemRow: FC<IItemRowProps> = (props) => {
       {canWrite && mode === "edit" ? (
         <ItemForm accountId={accountId} item={item} onDone={onClose} />
       ) : null}
-      {canWrite && mode === "checkOut" && loan === null ? (
+      {canWrite && mode === "checkOut" ? (
         <CheckOutForm accountId={accountId} itemId={item.id} onDone={onClose} />
       ) : null}
       {canWrite && mode === "delete" ? (

@@ -21,9 +21,11 @@ export async function renderItems(element: ReactElement) {
     defaultOptions: { queries: { retry: false } }
   });
 
-  return render(
-    <QueryClientProvider client={client}>
-      <I18nextProvider i18n={i18n}>{element}</I18nextProvider>
-    </QueryClientProvider>
-  );
+  return render(element, {
+    wrapper: ({ children }) => (
+      <QueryClientProvider client={client}>
+        <I18nextProvider i18n={i18n}>{children}</I18nextProvider>
+      </QueryClientProvider>
+    )
+  });
 }

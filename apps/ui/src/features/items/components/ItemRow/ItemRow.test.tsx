@@ -66,3 +66,20 @@ it("offers a reader no actions", async () => {
   await renderItems(<ItemRow accountId='demo' item={item} canWrite={false} />);
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
 });
+
+it("can be closed when someone else lends the item first", async () => {
+  const page = await renderItems(
+    <ItemRow accountId='demo' item={item} canWrite />
+  );
+
+  await userEvent.click(screen.getByRole("button", { name: "Check out" }));
+  page.rerender(
+    <ItemRow
+      accountId='demo'
+      item={{ ...item, borrowerName: "Alex", dueDate: "2030-01-31" }}
+      canWrite
+    />
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(screen.getByRole("button", { name: "Check in" })).toBeInTheDocument();
+});
