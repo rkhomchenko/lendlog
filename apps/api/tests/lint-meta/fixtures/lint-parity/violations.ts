@@ -97,4 +97,4 @@ export enum LegacyEnum {
   A = "a",
 }
 
-export const spacingViolation = 1;
+export const   spacingViolation=1;
