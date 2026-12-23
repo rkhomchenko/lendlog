@@ -46,7 +46,8 @@
     "fflate": "0.8.3",
     "fast-uri": "3.1.9",
     "yaml": "2.9.1",
-    "smol-toml": "1.9.1"
+    "smol-toml": "1.9.1",
+    "domutils": "4.1.0"
   },
   "//overrides": {
     "_": "Pins patched transitive versions, mirroring apps/docs. Build-time tooling only: the deployed site is static nginx output.",
@@ -57,7 +58,8 @@
     "fflate": "Patched fflate (GHSA-px8p-9vwx-vf98, infinite loop on malformed ZIP64 archives). 0.7.3 is vulnerable; 0.8.3 patches it. satori pins fflate exactly to 0.7.3 in every release, so this forces the patched line for the OG image renderer. Build-time social-card rendering only.",
     "fast-uri": "Pin patched fast-uri (GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-333x-w4r6-6crp, GHSA-xhq7-xmqj-769h). 3.1.8 is vulnerable; 3.1.9 patches them. Transitive via ajv in build tooling.",
     "yaml": "Pin patched yaml (GHSA-48c2-rrv3-qjmp). 2.0.0 to 2.8.2 are vulnerable; 2.8.3 patches it. A lint plugin pins 2.4.1 exactly; config loading at build and lint time only.",
-    "smol-toml": "Pin patched smol-toml (GHSA-r4xh-jqrq-34v2). 1.8.0 is vulnerable; 1.9.0 patches it. Transitive via knip (lint-time only). Mirrored in every app by the override-parity rule."
+    "smol-toml": "Pin patched smol-toml (GHSA-r4xh-jqrq-34v2). 1.8.0 is vulnerable; 1.9.0 patches it. Transitive via knip (lint-time only). Mirrored in every app by the override-parity rule.",
+    "domutils": "Pin patched domutils (GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w). 3.2.2 is vulnerable; 4.1.0 patches it."
   },
   "//devDependencies": {
     "@emnapi/runtime": "Direct pin, not used by site code. Keeps the hoisted @emnapi/runtime on the 1.x line that @emnapi/core 1.11.3 expects. vite 8.3.8's unused wasm32 rolldown binding otherwise hoists 2.0.0-beta.2, and @astrojs/astro2tsx then fails to load, so `astro check` cannot start."
